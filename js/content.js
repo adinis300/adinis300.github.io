@@ -1610,7 +1610,7 @@ window.SITE = {
       items: [
         { title: "1st Place, MathWorks Skidpad Simulation Challenge", where: "Formula Bharat", year: "2025" },
         { title: "1st Place, Vehicle Engineering Design (VED) among 52 teams", where: "Formula Bharat", year: "2024" },
-        { title: "MathWorks Modelling Award", where: "Formula Bharat", year: "2024" },
+        { title: "3rd Place, MathWorks Modelling", where: "Formula Bharat", year: "2024" },
         { title: "1st Place, Engineering Design (Asian teams) and Cost Event (Indian teams)", where: "Formula Student UK, Silverstone", year: "2023" },
         { title: "MathWorks Modelling Award", where: "Formula Bharat", year: "2023" },
         { title: "3rd Place, Concept Goals Management Report (national)", where: "Formula Bharat", year: "2023" },

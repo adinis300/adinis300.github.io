@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -100,7 +101,39 @@ function heroMedia(it) {
 const readouts = (r, cls) =>
   r && r.length ? `<ul class="${cls}">${r.map((x) => `<li><span class="v">${esc(x.value)}</span><span class="l">${esc(x.label)}</span></li>`).join("")}</ul>` : "";
 
-function headCommon({ title, desc, canonical, ogType = "website" }) {
+/* ---- per-page share images (assets/og/<id>.jpg, made by build_og.py) ----
+   Source: the item's real cover if the site has one, otherwise its first real figure.
+   AI covers are never used. Items with no images at all (Rowship) keep assets/share.jpg. */
+const exists = (f) => fs.existsSync(path.join(ROOT, f));
+const ogLabel = (it) => (kindOf(it) === "Experience" ? `${it.title}, ${it.org}` : it.title);
+function ogSource(it) {
+  if (!it.coverAI && it.cover !== false && exists(`assets/img/${it.cover || `covers/${it.id}`}.webp`)) return `assets/img/${it.cover || `covers/${it.id}`}.webp`;
+  // a landscape video poster is real media and shows the project best
+  if (it.video && SIZES[it.video.poster] && SIZES[it.video.poster][0] > SIZES[it.video.poster][1]) return `assets/img/${it.video.poster}.webp`;
+  for (const s of it.sections || []) for (const b of s.body) {
+    const f = b && (b.img || (b.imgs && b.imgs[0].img));
+    if (f && exists(`assets/img/${f}.webp`)) return `assets/img/${f}.webp`;
+  }
+  return null;
+}
+function buildOgImages(items) {
+  const spec = items.map((it) => ({ id: it.id, title: ogLabel(it), src: ogSource(it) })).filter((x) => x.src);
+  const tmp = path.join(ROOT, ".og-spec.json");
+  fs.writeFileSync(tmp, JSON.stringify(spec));
+  let ok = false;
+  for (const py of ["python", "py", "python3"]) {
+    const r = spawnSync(py, [path.join(ROOT, "build_og.py"), tmp], { stdio: "inherit" });
+    if (r.status === 0) { ok = true; break; }
+  }
+  fs.rmSync(tmp, { force: true });
+  if (!ok) console.warn("Could not run build_og.py (needs Python with Pillow and fonttools): keeping the existing share images.");
+}
+const ogFor = (it) =>
+  exists(`assets/og/${it.id}.jpg`) && ogSource(it)
+    ? { url: `${SITE_URL}/assets/og/${it.id}.jpg`, alt: `${ogLabel(it)}: project image with title` }
+    : { url: `${SITE_URL}/assets/share.jpg`, alt: SHARE_ALT };
+
+function headCommon({ title, desc, canonical, ogType = "website", og = { url: `${SITE_URL}/assets/share.jpg`, alt: SHARE_ALT } }) {
   return `<meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   ${CSP}
@@ -114,15 +147,15 @@ function headCommon({ title, desc, canonical, ogType = "website" }) {
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${SITE_URL}/assets/share.jpg">
+  <meta property="og:image" content="${og.url}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${SHARE_ALT}">
+  <meta property="og:image:alt" content="${esc(og.alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(desc)}">
-  <meta name="twitter:image" content="${SITE_URL}/assets/share.jpg">
-  <meta name="twitter:image:alt" content="${SHARE_ALT}">
+  <meta name="twitter:image" content="${og.url}">
+  <meta name="twitter:image:alt" content="${esc(og.alt)}">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
@@ -158,7 +191,7 @@ function workPage(it, i) {
   return `<!doctype html>
 <html lang="en">
 <head>
-  ${headCommon({ title, desc, canonical: url, ogType: "article" })}
+  ${headCommon({ title, desc, canonical: url, ogType: "article", og: ogFor(it) })}
   <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2)}
   </script>
@@ -222,7 +255,8 @@ ${JSON.stringify(ld, null, 2)}
 `;
 }
 
-/* ---- 1. work pages ---- */
+/* ---- 1. share images, then work pages ---- */
+buildOgImages(ITEMS);
 fs.rmSync(path.join(ROOT, "work"), { recursive: true, force: true });
 ITEMS.forEach((it, i) => write(`work/${it.id}/index.html`, workPage(it, i)));
 
