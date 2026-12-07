@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aditya Phadnis · Mechanical Engineer</title>
+  <meta name="description" content="Portfolio of Aditya Tushar Phadnis, Master of Science in Engineering student in Mechanical Engineering at the University of Michigan, focused on design, thermal, CFD and structural analysis. Projects, internships, research and Formula Student work.">
+  <link rel="canonical" href="https://adityaphadnis.com/">
+  <meta name="theme-color" content="#0E1115">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aditya Phadnis">
+  <meta property="og:title" content="Aditya Phadnis · Mechanical Engineer">
+  <meta property="og:description" content="Design, thermal, CFD and structural analysis. Projects, internships, research and Formula Student work.">
+  <meta property="og:url" content="https://adityaphadnis.com/">
+  <meta property="og:image" content="https://adityaphadnis.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aditya Phadnis · Mechanical Engineer">
+  <meta name="twitter:description" content="Design, thermal, CFD and structural analysis. Projects, internships, research and Formula Student work.">
+  <meta name="twitter:image" content="https://adityaphadnis.com/assets/share.jpg">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="nav-mark" href="#top" aria-label="Back to top">
+        <img src="assets/img/profile/logo_ap_light.png" alt="AP monogram" width="40" height="35">
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <nav id="nav-links" class="nav-links" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO: drawing title block -->
+    <section class="hero" aria-label="Introduction">
+      <div class="deco deco-car" aria-hidden="true"><img src="assets/svg/car.svg" alt=""></div>
+      <div class="wrap hero-grid">
+        <div class="hero-left">
+          <p class="mono eyebrow">DWG NO. AP-2027 · SHEET 1 OF 1</p>
+          <h1 id="hero-name"></h1>
+          <p class="hero-tag" id="hero-tag"></p>
+          <div class="hero-actions" id="hero-actions"></div>
+          <table class="title-block" id="title-block" aria-label="Quick facts"></table>
+        </div>
+        <figure class="hero-photo">
+          <div class="crop">
+            <img id="hero-photo" alt="Portrait of Aditya Phadnis" width="768" height="1024">
+            <i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i>
+          </div>
+          <figcaption class="mono">FIG. 01 · ANN ARBOR, MI</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="about" class="section alt">
+      <div class="wrap">
+        <header class="sec-head"><h2><span class="idx">01 /</span>About</h2></header>
+        <div class="about-grid">
+          <div class="about-text" id="about-text"></div>
+          <div class="frame fill reveal">
+            <img src="assets/img/profile/lake-sm.webp" alt="Aditya outdoors by a lake" loading="lazy" width="640" height="480">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="deco" aria-hidden="true" style="width:640px;right:-160px;top:40px"><img src="assets/svg/gear.svg" alt=""></div>
+      <div class="wrap">
+        <header class="sec-head"><h2><span class="idx">02 /</span>Experience</h2></header>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <section id="research" class="section alt">
+      <div class="wrap">
+        <header class="sec-head"><h2><span class="idx">03 /</span>Research</h2></header>
+        <div class="cards cards-2" id="research-cards"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="deco" aria-hidden="true" style="width:1100px;left:-220px;top:20px"><img src="assets/svg/airfoil.svg" alt=""></div>
+      <div class="wrap">
+        <header class="sec-head"><h2><span class="idx">04 /</span>Projects</h2></header>
+        <div class="filter-bar">
+          <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
+          <div class="skill-active" id="skill-active" hidden></div>
+        </div>
+        <h3 class="sub-head" id="featured-head">Featured</h3>
+        <div class="cards" id="featured-cards"></div>
+        <h3 class="sub-head" id="more-head">More projects</h3>
+        <div class="cards" id="more-cards"></div>
+        <p class="empty mono" id="no-match" hidden>Nothing in this category yet.</p>
+      </div>
+    </section>
+
+    <section id="leadership" class="section alt">
+      <div class="wrap">
+        <header class="sec-head"><h2><span class="idx">05 /</span>Leadership</h2></header>
+        <div id="leadership-body"></div>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="deco" aria-hidden="true" style="width:760px;right:-200px;bottom:-40px"><img src="assets/svg/section.svg" alt=""></div>
+      <div class="wrap">
+        <header class="sec-head"><h2><span class="idx">06 /</span>Education &amp; Honors</h2></header>
+        <div class="edu-grid" id="edu"></div>
+        <h3 class="sub-head" id="honors-head">Honors &amp; Awards</h3>
+        <div class="honor-groups" id="honors"></div>
+      </div>
+    </section>
+
+    <section id="skills" class="section alt">
+      <div class="wrap">
+        <header class="sec-head"><h2><span class="idx">07 /</span>Skills &amp; Toolkit</h2></header>
+        <p class="skill-note">Click a skill to see the projects and roles where I used it.</p>
+        <div class="skills-grid" id="skills-body"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="wrap">
+        <header class="sec-head"><h2><span class="idx">08 /</span>Contact</h2></header>
+        <div class="contact-body" id="contact-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner mono">
+      <span>© <span id="year"></span> Aditya Tushar Phadnis</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Detail view -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <article class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-content" id="modal-content"></div>
+    </article>
+  </div>
+
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# adityaphadnis.com
+
+Plain HTML, CSS and JavaScript. No build step.
+
+## Where things are
+- `js/content.js`: **all the text, numbers and image lists.** This is the only file you normally edit.
+- `index.html`: page skeleton (section order, meta tags).
+- `css/style.css`: colors and layout. Colors are at the top (`--accent` is the cyan).
+- `js/app.js`: builds the page from `content.js`. You shouldn't need to touch it.
+- `assets/img/`: web images (WebP). `assets/img/covers/` holds the card covers.
+- Old-site addresses (e.g. `/crash-test-analysis`) are small redirect folders. Leave them in place.
+
+## Common edits
+**Change text or a number:** open `js/content.js`, find the project, edit the words between the quotes, save. Avoid em dashes.
+
+**Add a photo to a project:**
+1. Put the original in `photos/<project>/` (outside this folder).
+2. From the parent folder run `python _working/build_images.py`. This creates `<name>.webp` and `<name>-sm.webp` in `site/assets/img/<project>/`.
+3. In `content.js`, add to a section's `body`: `{ img: "<project>/<name>", cap: "Caption." }`
+   (or `{ imgs: [ {img, cap}, {img, cap} ] }` for a side-by-side pair).
+
+**Add a project:** copy an existing project block in `content.js` (from `{` to the matching `},`), give it a new `id` (this becomes the link, e.g. `adityaphadnis.com/#my-project`), a new `code`, and fill in the fields. For a cover image, add a line to `COVERS` in `_working/build_covers.py` and run it, or set `cover: "<project>/<image>"`.
+
+**Skill filter:** a skill chip counts every item whose `tools` list contains exactly the same name (e.g. `"SolidWorks"`).
+
+**Resume button:** save the PDF as `assets/Aditya_Phadnis_Resume.pdf`. The button appears automatically.
+
+## Preview locally
+In this folder: `python -m http.server 8000`, then open http://localhost:8000
+
+## Publish
+In this folder:
+```
+git add -A
+git commit -m "Describe the change"
+git push
+```
+GitHub Pages updates the live site in about a minute.

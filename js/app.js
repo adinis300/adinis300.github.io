@@ -1,0 +1,529 @@
+/* Renders the page from window.SITE (js/content.js). You shouldn't need to edit this file for content changes. */
+(function () {
+  "use strict";
+  const S = window.SITE;
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
+  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const src = (p, sm) => `assets/img/${p}${sm ? "-sm" : ""}.webp`;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const BRK = '<i class="brk tl"></i><i class="brk tr"></i><i class="brk bl"></i><i class="brk br"></i>';
+
+  const byFeatured = (a, b) => (a.featured || 99) - (b.featured || 99) || S.projects.indexOf(a) - S.projects.indexOf(b);
+  const PROJECTS = S.projects.slice().sort(byFeatured);
+  // Page order, used for previous/next in the detail view
+  const ITEMS = [...S.experience, ...S.research, ...PROJECTS];
+  const BY_ID = Object.fromEntries(ITEMS.map((x) => [x.id, x]));
+  const kindOf = (it) => (S.projects.includes(it) ? "Project" : S.research.includes(it) ? "Research" : "Experience");
+
+  /* ---------------- Icons ---------------- */
+  const ICON = {
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>',
+    in: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4v11H3v-11Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.6 4.77 5.98v5.48h-4v-4.86c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.26-1.87 2.57v4.94h-4v-11Z"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+  };
+
+  /* Neutral abstract graphic for confidential work (no hint of the design) */
+  const NEUTRAL = `<svg class="neutral-graphic" viewBox="0 0 320 200" role="img" aria-label="Confidential project: images withheld">
+    <rect width="320" height="200" fill="#1b222b"/>
+    <g fill="none" stroke="#4fd1e8" stroke-width="1.4">
+      <path d="M160 52 L204 77 V127 L160 152 L116 127 V77 Z"/>
+      <path d="M160 52 V102 M116 77 L160 102 L204 77" opacity=".6"/>
+    </g>
+    <g stroke="#8a97a3" stroke-width="1" fill="none" opacity=".8">
+      <path d="M100 168 H220 M100 162 v12 M220 162 v12"/>
+      <path d="M86 40 l14 0 M86 40 l0 14 M234 40 l-14 0 M234 40 l0 14"/>
+    </g>
+    <text x="160" y="190" fill="#8a97a3" font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle" letter-spacing="1">CONFIDENTIAL · IMAGES WITHHELD</text>
+  </svg>`;
+  const NEUTRAL_ICON = '<svg viewBox="0 0 32 32" fill="none" stroke="#4fd1e8" stroke-width="1.4" aria-hidden="true"><path d="M16 4 L27 10 V22 L16 28 L5 22 V10 Z"/><path d="M16 4 V16 M5 10 L16 16 L27 10" opacity=".6"/></svg>';
+
+  const coverOf = (it) => (it.cover === false ? null : it.cover || `covers/${it.id}`);
+  function mediaFrame(it, { sm = true, video = false, cls = "" } = {}) {
+    if (video && it.video) {
+      return `<div class="frame ${cls} ${it.video.fit === "cover" ? "fill" : ""}"><video muted loop playsinline preload="none" poster="${src(it.video.poster, sm)}" data-autoplay aria-label="${esc(it.title)} video"><source src="assets/img/${esc(it.video.src)}" type="video/mp4"></video></div>`;
+    }
+    const c = coverOf(it);
+    if (!c) return `<div class="frame ${cls}" style="padding:0">${NEUTRAL}</div>`;
+    return `<div class="frame ${cls}" style="padding:0"><img src="${src(c, sm)}" alt="${esc(it.title)}" loading="lazy" width="640" height="400"></div>`;
+  }
+  const readoutsHTML = (r, cls = "readouts") =>
+    r && r.length ? `<ul class="${cls}">${r.map((x) => `<li><span class="v">${esc(x.value)}</span><span class="l">${esc(x.label)}</span></li>`).join("")}</ul>` : "";
+
+  /* ---------------- Hero ---------------- */
+  function renderHero() {
+    const p = S.person;
+    const parts = p.name.split(" ");
+    $("#hero-name").innerHTML = `${esc(parts.slice(0, -1).join(" "))} <span class="last">${esc(parts.at(-1))}</span>`;
+    const i = p.tagline.indexOf(". ");
+    $("#hero-tag").innerHTML = i > 0 ? `${esc(p.tagline.slice(0, i + 1))}<span class="sub">${esc(p.tagline.slice(i + 2))}</span>` : esc(p.tagline);
+    $("#hero-photo").src = src(p.headshot);
+    $("#hero-actions").innerHTML = `
+      <a class="btn primary resume-btn" href="${esc(p.resume)}" target="_blank" rel="noopener" hidden>${ICON.doc}Resume</a>
+      <a class="btn primary email-btn" href="mailto:${esc(p.email)}">${ICON.mail}Email</a>
+      <a class="btn" href="${esc(p.linkedin)}" target="_blank" rel="noopener">${ICON.in}LinkedIn</a>`;
+    const cells = S.stats.map((s) => `<td><span class="tb-label">${esc(s.label)}</span><span class="tb-value">${esc(s.value)}</span></td>`).join("");
+    $("#title-block").innerHTML = `<tbody>
+      <tr class="tb-head"><td colspan="4">TITLE BLOCK · <span>A. T. PHADNIS</span> · MECHANICAL ENGINEERING</td></tr>
+      <tr class="tb-row">${cells}</tr></tbody>`;
+    // The Resume button appears automatically once assets/Aditya_Phadnis_Resume.pdf exists.
+    fetch(p.resume, { method: "HEAD" })
+      .then((r) => {
+        if (!r.ok) return;
+        $$(".resume-btn").forEach((b) => (b.hidden = false));
+        $$(".hero .email-btn").forEach((b) => b.classList.remove("primary"));
+      })
+      .catch(() => {});
+  }
+
+  function renderAbout() {
+    $("#about-text").innerHTML = S.about.map((t) => `<p class="reveal">${esc(t)}</p>`).join("");
+  }
+
+  /* ---------------- Experience timeline ---------------- */
+  function renderTimeline() {
+    $("#timeline").innerHTML = S.experience
+      .map(
+        (e) => `<li class="tl-item reveal">
+        <button class="tl-card" data-open="${e.id}" aria-label="Open details: ${esc(e.title)} at ${esc(e.org)}">
+          ${BRK}
+          <div>
+            <div class="tl-top">
+              ${e.logo ? `<span class="logo-tile"><img src="${src(e.logo)}" alt="${esc(e.org)} logo" loading="lazy"></span>` : `<span class="logo-tile blank">${NEUTRAL_ICON}</span>`}
+              <div>
+                <div class="meta-row"><span class="code">${esc(e.code)}</span><span>${esc(e.dates)}</span><span>${esc(e.location)}</span></div>
+                <h3>${esc(e.title)}</h3>
+                <p class="org">${esc(e.org)}</p>
+              </div>
+            </div>
+            <p class="sum">${esc(e.summary)}</p>
+            ${readoutsHTML(e.readouts)}
+            <span class="open-hint">Open details →</span>
+          </div>
+          ${mediaFrame(e, { video: true })}
+        </button></li>`
+      )
+      .join("");
+  }
+
+  /* ---------------- Cards ---------------- */
+  function card(p) {
+    const chips = (p.tags || []).map((t) => `<span class="chip">${esc(t)}</span>`).join("");
+    const kind = kindOf(p);
+    const meta = kind === "Experience" ? `${p.org} · ${p.dates}` : `${p.org} · ${p.dates}`;
+    return `<button class="card reveal" data-open="${p.id}" data-tags="${esc((p.tags || []).join("|"))}" aria-label="Open ${kind.toLowerCase()}: ${esc(p.title)}">
+      ${BRK}
+      <span class="tag-id">${esc(p.code)}</span>
+      ${mediaFrame(p)}
+      <div class="card-body">
+        ${chips ? `<div class="chips">${chips}</div>` : ""}
+        <h3>${esc(p.title)}</h3>
+        <p class="card-meta">${esc(meta)}</p>
+        <p class="sum">${esc(p.summary)}</p>
+        ${readoutsHTML((p.readouts || []).slice(0, 2))}
+      </div>
+    </button>`;
+  }
+  function renderResearch() {
+    $("#research-cards").innerHTML = S.research.map(card).join("");
+  }
+
+  /* Projects: category filters + skill filter */
+  let category = "All";
+  let skill = null;
+  function renderProjects() {
+    $("#filters").innerHTML = ["All", ...S.filters]
+      .map((f) => `<button class="filter" aria-pressed="${f === "All"}" data-filter="${esc(f)}">${esc(f)}</button>`)
+      .join("");
+    $("#filters").addEventListener("click", (ev) => {
+      const b = ev.target.closest(".filter");
+      if (!b) return;
+      skill = null;
+      category = b.dataset.filter;
+      drawProjects();
+    });
+    $("#skill-active").addEventListener("click", (ev) => {
+      if (ev.target.closest("button")) {
+        skill = null;
+        drawProjects();
+        const chip = $(`.skill[data-skill="${CSS.escape(lastSkill)}"]`);
+        if (chip) chip.focus({ preventScroll: true });
+      }
+    });
+    drawProjects();
+  }
+  let lastSkill = "";
+  const usesSkill = (it, s) => (it.tools || []).some((t) => t.toLowerCase() === s.toLowerCase());
+  function drawProjects() {
+    $$(".filter").forEach((x) => x.setAttribute("aria-pressed", !skill && x.dataset.filter === category));
+    const fh = $("#featured-head"), mh = $("#more-head"), fc = $("#featured-cards"), mc = $("#more-cards");
+    const sa = $("#skill-active");
+    let list;
+    if (skill) {
+      list = ITEMS.filter((it) => usesSkill(it, skill));
+      sa.hidden = false;
+      sa.innerHTML = `Used <b>${esc(skill)}</b> · ${list.length} item${list.length === 1 ? "" : "s"}<button aria-label="Clear skill filter">✕</button>`;
+      fh.hidden = true; fc.hidden = true; fc.innerHTML = "";
+      mh.hidden = false;
+      mh.innerHTML = `Work using ${esc(skill)} <span class="n">${list.length}</span>`;
+      mc.innerHTML = list.map(card).join("");
+    } else if (category === "All") {
+      sa.hidden = true;
+      fh.hidden = false; fc.hidden = false; mh.hidden = false;
+      fh.innerHTML = `Featured <span class="n">${PROJECTS.filter((p) => p.featured).length}</span>`;
+      mh.innerHTML = `More projects <span class="n">${PROJECTS.filter((p) => !p.featured).length}</span>`;
+      fc.innerHTML = PROJECTS.filter((p) => p.featured).map(card).join("");
+      mc.innerHTML = PROJECTS.filter((p) => !p.featured).map(card).join("");
+      list = PROJECTS;
+    } else {
+      sa.hidden = true;
+      list = [...PROJECTS, ...S.research].filter((p) => (p.tags || []).includes(category));
+      fh.hidden = true; fc.hidden = true; fc.innerHTML = "";
+      mh.hidden = false;
+      mh.innerHTML = `${esc(category)} <span class="n">${list.length}</span>`;
+      mc.innerHTML = list.map(card).join("");
+    }
+    $("#no-match").hidden = list.length > 0;
+    $$("#projects .card").forEach((c) => c.classList.add("in"));
+    bindVideos($("#projects"));
+  }
+
+  /* ---------------- Leadership / education / skills / contact ---------------- */
+  function renderLeadership() {
+    const L = S.leadership;
+    $("#leadership-body").innerHTML = `
+      <div class="lead-top reveal">
+        <div>
+          <div class="meta-row"><span class="code">LDR-01</span><span>${esc(L.dates)}</span><span>${esc(L.location)}</span></div>
+          <h3>${esc(L.role)}, ${esc(L.org)}</h3>
+          ${readoutsHTML(L.readouts)}
+        </div>
+        <ul>${L.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+      </div>
+      <div class="gallery">${L.photos
+        .map((ph, i) => `<button class="reveal" data-gallery="${i}" aria-label="Enlarge photo: ${esc(ph.cap)}"><div class="frame"><img src="${src(ph.img, true)}" alt="${esc(ph.cap)}" loading="lazy" width="640" height="400"></div><span>${esc(ph.cap)}</span></button>`)
+        .join("")}</div>`;
+    $("#leadership-body").addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-gallery]");
+      if (b) openLightbox(L.photos, +b.dataset.gallery);
+    });
+  }
+  function renderEducation() {
+    $("#edu").innerHTML = S.education
+      .map(
+        (e) => `<article class="edu reveal">
+        <span class="logo-tile"><img src="${src(e.logo)}" alt="${esc(e.school)} logo" loading="lazy"></span>
+        <div class="meta-row"><span>${esc(e.dates)}</span><span>${esc(e.location)}</span></div>
+        <h3>${esc(e.school)}</h3>
+        <p class="deg">${esc(e.degree)}</p>
+        ${readoutsHTML(e.readouts)}
+        ${(e.badges || []).map((b) => `<span class="badge">${esc(b)}</span>`).join("")}
+        <p class="cw-label">Coursework</p>
+        <div class="chips">${e.coursework.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+      </article>`
+      )
+      .join("");
+    $("#honors").innerHTML = S.honors
+      .map(
+        (g) => `<div class="honor-group ${g.items.length > 3 ? "wide" : ""}">
+          <h4>${esc(g.group)}</h4>
+          <div class="honor-list">${g.items
+            .map((h) => `<div class="honor reveal"><span class="yr">${esc(h.year)}</span><div><div class="t">${esc(h.title)}</div><div class="w">${esc(h.where)}</div></div></div>`)
+            .join("")}</div>
+        </div>`
+      )
+      .join("");
+  }
+  function renderSkills() {
+    const count = (s) => ITEMS.filter((it) => usesSkill(it, s)).length;
+    $("#skills-body").innerHTML = S.skills
+      .map(
+        (g) => `<div class="skill-group reveal"><h3>${esc(g.group)}</h3><div class="chips">${g.items
+          .map((i) => {
+            const n = count(i);
+            return `<button class="skill" data-skill="${esc(i)}" ${n ? "" : "disabled"} aria-label="${esc(i)}${n ? `: show ${n} item${n === 1 ? "" : "s"}` : ""}">${esc(i)}<span class="c">${n}</span></button>`;
+          })
+          .join("")}</div></div>`
+      )
+      .join("");
+    $("#skills-body").addEventListener("click", (ev) => {
+      const b = ev.target.closest(".skill");
+      if (!b || b.disabled) return;
+      skill = lastSkill = b.dataset.skill;
+      drawProjects();
+      $("#projects").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
+  function renderContact() {
+    const p = S.person;
+    $("#contact-body").innerHTML = `${BRK}
+      <div>
+        <h3>Hiring for design, CAE, thermal, CFD or analysis roles?</h3>
+        <p>I'm available for full-time roles starting after I graduate in May 2027. Email is the fastest way to reach me.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn primary" href="mailto:${esc(p.email)}">${ICON.mail}<span class="sub">${esc(p.email)}</span></a>
+        <a class="btn" href="${esc(p.linkedin)}" target="_blank" rel="noopener">${ICON.in}<span class="sub">linkedin.com/in/aditya-phadnis10</span></a>
+        <span class="loc">${esc(p.location)}</span>
+      </div>`;
+    $("#year").textContent = new Date().getFullYear();
+  }
+
+  /* =====================================================================
+     Detail view
+     ===================================================================== */
+  const modal = $("#modal");
+  const panel = $(".modal-panel", modal);
+  let current = null;
+  let lastFocus = null;
+  let openedByPush = false;
+
+  const figure = (f) =>
+    `<figure class="fig"><button data-zoom="${esc(f.img)}" data-cap="${esc(f.cap)}" aria-label="Enlarge figure: ${esc(f.cap)}"><div class="frame"><img src="${src(f.img)}" alt="${esc(f.cap)}" loading="lazy"></div></button><figcaption><b>FIG.</b>${esc(f.cap)}</figcaption></figure>`;
+  function blocks(body) {
+    return body
+      .map((b) => {
+        if (typeof b === "string") return `<p>${b}</p>`;
+        if (Array.isArray(b)) return `<ul>${b.map((li) => `<li>${li}</li>`).join("")}</ul>`;
+        if (b.imgs) return `<div class="fig-row">${b.imgs.map(figure).join("")}</div>`;
+        if (b.img) return figure(b);
+        return "";
+      })
+      .join("");
+  }
+  const neighbors = (it) => {
+    const i = ITEMS.indexOf(it);
+    return [ITEMS[(i - 1 + ITEMS.length) % ITEMS.length], ITEMS[(i + 1) % ITEMS.length]];
+  };
+
+  function detailHTML(it) {
+    const kind = kindOf(it);
+    const [prev, next] = neighbors(it);
+    const ro = (it.detailReadouts || it.readouts || []).slice(0, 3);
+    const secs = it.sections || [];
+    const n = (i) => String(i + 1).padStart(2, "0");
+    const toolsSec = `<section class="d-sec"><h3><span class="n">${n(secs.length)}</span>Tools &amp; Methods</h3><div class="d-tools">${(it.tools || []).map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div></section>`;
+    return `
+      <div class="d-top">
+        <p class="d-eyebrow">${esc(it.code)} · ${kind.toUpperCase()}${it.tags ? " · " + it.tags.map(esc).join(" · ").toUpperCase() : ""}</p>
+        <div class="d-tools-top">
+          <button class="icon-btn" data-goto="${prev.id}" aria-label="Previous: ${esc(prev.title)}" title="Previous (←)">←</button>
+          <button class="icon-btn" data-goto="${next.id}" aria-label="Next: ${esc(next.title)}" title="Next (→)">→</button>
+          <button class="icon-btn" data-close aria-label="Close details" title="Close (Esc)">✕</button>
+        </div>
+      </div>
+      <h2 class="d-title" id="modal-title">${esc(it.title)}</h2>
+      <p class="d-org">${esc(it.org)}${it.location ? " · " + esc(it.location) : ""}</p>
+      <div class="d-short"><p class="k">In short</p><p>${esc(it.inShort || it.summary)}</p></div>
+      <div class="d-grid">
+        <div class="d-main">
+          ${mediaFrame(it, { sm: false, video: true })}
+          ${it.callout ? `<div class="callout"><p class="k">${esc(it.callout.label)}</p><p class="t">"${esc(it.callout.title)}"</p><p>${esc(it.callout.where)}</p><p>Authors: ${esc(it.callout.authors)}</p></div>` : ""}
+          ${secs.map((s, i) => `<section class="d-sec"><h3><span class="n">${n(i)}</span>${esc(s.h)}</h3>${blocks(s.body)}</section>`).join("")}
+          ${toolsSec}
+        </div>
+        <aside class="d-aside" aria-label="Key facts">
+          <div class="d-box">
+            <span class="k">Role</span><span class="v">${esc(it.role || it.title)}</span>
+            <span class="k">Dates</span><span class="v">${esc(it.dates)}</span>
+            ${kind === "Experience" ? `<span class="k">Company</span><span class="v">${esc(it.org)}</span>` : ""}
+            <span class="k">Tools</span>
+            <div class="chips">${(it.tools || []).slice(0, 6).map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+          </div>
+          ${readoutsHTML(ro, "d-readouts")}
+          <nav class="d-nav" aria-label="More work">
+            <button data-goto="${prev.id}"><span class="k">← Previous</span><span class="t">${esc(prev.title)}</span></button>
+            <button class="nx" data-goto="${next.id}"><span class="k">Next →</span><span class="t">${esc(next.title)}</span></button>
+          </nav>
+          <p class="d-hint">← → keys · Esc to close</p>
+        </aside>
+      </div>`;
+  }
+
+  function openItem(id, push) {
+    const it = BY_ID[id];
+    if (!it) return false;
+    if (!current) lastFocus = document.activeElement;
+    current = it;
+    $("#modal-content").innerHTML = detailHTML(it);
+    modal.hidden = false;
+    document.body.classList.add("locked");
+    modal.scrollTop = 0;
+    panel.focus({ preventScroll: true });
+    bindVideos(modal);
+    document.title = `${it.title} · Aditya Phadnis`;
+    if (push) {
+      history.pushState({ item: id }, "", "#" + id);
+      openedByPush = true;
+    }
+    return true;
+  }
+  function go(id) {
+    history.replaceState({ item: id }, "", "#" + id);
+    openItem(id, false);
+  }
+  function closeModal(fromHistory) {
+    if (!current) return;
+    current = null;
+    modal.hidden = true;
+    $("#modal-content").innerHTML = "";
+    document.body.classList.remove("locked");
+    document.title = "Aditya Phadnis · Mechanical Engineer";
+    if (!fromHistory) {
+      if (openedByPush) history.back();
+      else history.replaceState(null, "", location.pathname + location.search);
+    }
+    openedByPush = false;
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  }
+
+  modal.addEventListener("click", (ev) => {
+    if (ev.target.closest("[data-close]")) return closeModal(false);
+    const g = ev.target.closest("[data-goto]");
+    if (g) return go(g.dataset.goto);
+    const z = ev.target.closest("[data-zoom]");
+    if (z) {
+      const figs = $$("[data-zoom]", modal).map((b) => ({ img: b.dataset.zoom, cap: b.dataset.cap }));
+      openLightbox(figs, figs.findIndex((f) => f.img === z.dataset.zoom));
+    }
+  });
+  document.addEventListener("click", (ev) => {
+    const o = ev.target.closest("[data-open]");
+    if (o) openItem(o.dataset.open, true);
+  });
+
+  /* Hash routing: #<id> opens a detail view; the back button closes it */
+  function route() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (BY_ID[id]) {
+      if (!current || current.id !== id) openItem(id, false);
+    } else if (current) {
+      closeModal(true);
+    }
+  }
+  window.addEventListener("popstate", () => { openedByPush = false; route(); });
+  window.addEventListener("hashchange", route);
+
+  /* Keyboard: Esc closes, ←/→ move between items (or images in the lightbox), focus stays inside */
+  document.addEventListener("keydown", (ev) => {
+    if (!lb.hidden) {
+      if (ev.key === "Escape") closeLightbox();
+      else if (ev.key === "ArrowLeft") lbStep(-1);
+      else if (ev.key === "ArrowRight") lbStep(1);
+      else if (ev.key === "Tab") { ev.preventDefault(); $(".lb-close", lb).focus(); }
+      return;
+    }
+    if (!current) return;
+    if (ev.key === "Escape") return closeModal(false);
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
+      ev.preventDefault();
+      const [prev, next] = neighbors(current);
+      go(ev.key === "ArrowLeft" ? prev.id : next.id);
+      return;
+    }
+    if (ev.key === "Tab") {
+      const f = $$('button, a[href], [tabindex="0"]', panel).filter((x) => x.offsetParent !== null);
+      if (!f.length) return;
+      if (ev.shiftKey && (document.activeElement === f[0] || document.activeElement === panel)) { ev.preventDefault(); f.at(-1).focus(); }
+      else if (!ev.shiftKey && document.activeElement === f.at(-1)) { ev.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  /* ---------------- Lightbox ---------------- */
+  const lb = document.createElement("div");
+  lb.className = "lightbox";
+  lb.hidden = true;
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.setAttribute("aria-label", "Enlarged image");
+  lb.innerHTML = `<button class="icon-btn lb-close" aria-label="Close image">✕</button><button class="icon-btn lb-prev" aria-label="Previous image">←</button><img alt=""><p></p><button class="icon-btn lb-next" aria-label="Next image">→</button>`;
+  document.body.appendChild(lb);
+  let lbList = [], lbI = 0, lbFocus = null;
+  function openLightbox(list, i) {
+    lbList = list; lbI = Math.max(0, i);
+    lbFocus = document.activeElement;
+    lb.hidden = false;
+    document.body.classList.add("locked");
+    $(".lb-prev", lb).hidden = $(".lb-next", lb).hidden = list.length < 2;
+    lbShow();
+    $(".lb-close", lb).focus();
+  }
+  function lbShow() {
+    const f = lbList[lbI];
+    $("img", lb).src = src(f.img);
+    $("img", lb).alt = f.cap;
+    $("p", lb).textContent = f.cap;
+  }
+  function lbStep(d) { lbI = (lbI + d + lbList.length) % lbList.length; lbShow(); }
+  function closeLightbox() {
+    lb.hidden = true;
+    if (!current) document.body.classList.remove("locked");
+    if (lbFocus) lbFocus.focus({ preventScroll: true });
+  }
+  lb.addEventListener("click", (e) => {
+    if (e.target.closest(".lb-close") || e.target === lb) closeLightbox();
+    else if (e.target.closest(".lb-prev")) lbStep(-1);
+    else if (e.target.closest(".lb-next")) lbStep(1);
+  });
+
+  /* ---------------- Videos: play only while visible ---------------- */
+  const vio = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting && !reduceMotion) en.target.play().catch(() => {});
+          else en.target.pause();
+        });
+      }, { threshold: 0.35 })
+    : null;
+  function bindVideos(root = document) {
+    $$("video[data-autoplay]", root).forEach((v) => {
+      if (v.dataset.bound) return;
+      v.dataset.bound = "1";
+      v.muted = true;
+      if (vio) vio.observe(v);
+    });
+  }
+
+  /* ---------------- Reveal on scroll + nav ---------------- */
+  function reveal() {
+    const els = $$(".reveal");
+    if (reduceMotion || !("IntersectionObserver" in window)) return els.forEach((e) => e.classList.add("in"));
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -6% 0px" });
+    els.forEach((e) => io.observe(e));
+  }
+  function nav() {
+    const t = $(".nav-toggle"), links = $("#nav-links");
+    t.addEventListener("click", () => {
+      const open = t.getAttribute("aria-expanded") !== "true";
+      t.setAttribute("aria-expanded", open);
+      t.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      links.classList.toggle("open", open);
+    });
+    links.addEventListener("click", (e) => {
+      if (e.target.closest("a")) { t.setAttribute("aria-expanded", "false"); links.classList.remove("open"); }
+    });
+    const map = new Map($$("a", links).map((a) => [a.getAttribute("href").slice(1), a]));
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { map.forEach((a) => a.classList.remove("active")); const a = map.get(en.target.id); if (a) a.classList.add("active"); }
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    $$("main section[id]").forEach((s) => io.observe(s));
+  }
+
+  /* ---------------- Boot ---------------- */
+  renderHero();
+  renderAbout();
+  renderTimeline();
+  renderResearch();
+  renderProjects();
+  renderLeadership();
+  renderEducation();
+  renderSkills();
+  renderContact();
+  bindVideos();
+  reveal();
+  nav();
+  route();
+})();
