@@ -757,15 +757,27 @@ if (window.top !== window.self) {
       t.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       links.classList.toggle("open", open);
     });
+    const closeMenu = () => { t.setAttribute("aria-expanded", "false"); t.setAttribute("aria-label", "Open menu"); links.classList.remove("open"); };
     links.addEventListener("click", (e) => {
-      if (e.target.closest("a")) { t.setAttribute("aria-expanded", "false"); links.classList.remove("open"); }
+      if (e.target.closest("a")) closeMenu();
+    });
+    // "Back to top" (logo and footer link): scroll to the very top, drop the hash, keep focus sensible
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href="#top"]');
+      if (!a) return;
+      e.preventDefault();
+      closeMenu();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      $("#main").focus({ preventScroll: true });
     });
     const map = new Map($$("a", links).map((a) => [a.getAttribute("href").slice(1), a]));
     if (!("IntersectionObserver" in window)) return;
+    // the hero has no nav link, so reaching it clears the highlight
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (en.isIntersecting) { map.forEach((a) => a.classList.remove("active")); const a = map.get(en.target.id); if (a) a.classList.add("active"); }
     }), { rootMargin: "-45% 0px -50% 0px" });
-    $$("main section[id]").forEach((s) => io.observe(s));
+    $$("main > section").forEach((s) => io.observe(s));
   }
 
   /* ---------------- Hero: CFD-style streamlines bending around the headshot frame ----------------

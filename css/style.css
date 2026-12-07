@@ -49,6 +49,7 @@ button { font: inherit; color: inherit; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); position: relative; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--bg); padding: 8px 12px; z-index: 100; }
 .skip:focus { left: 8px; }
+main:focus { outline: none; }
 body.locked { overflow: hidden; }
 
 /* ---------- Background: very faint dot grid ---------- */
