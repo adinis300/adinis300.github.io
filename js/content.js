@@ -465,7 +465,7 @@ window.SITE = {
       featured: 1,
       title: "Formula Student EV: Powertrain Thermal Management",
       org: "IIT Roorkee Motorsports",
-      dates: "May 2022 to Apr 2025",
+      dates: "Apr 2022 to Apr 2025",
       location: "Roorkee, India",
       tags: ["Thermal/CFD"],
       role: "Battery cooling design, thermal modeling and coolant loop sizing",
@@ -487,7 +487,7 @@ window.SITE = {
         {
           h: "Project Context",
           body: [
-            "IIT Roorkee Motorsports designs, builds and races a Formula Student electric car. From May 2022 to April 2025 I owned powertrain thermal management: keeping the battery pack (the accumulator), the motor and the motor controller (inverter) inside their temperature limits through the endurance event, the longest race of the competition.",
+            "IIT Roorkee Motorsports designs, builds and races a Formula Student electric car. From April 2022 to April 2025 I owned powertrain thermal management: keeping the battery pack (the accumulator), the motor and the motor controller (inverter) inside their temperature limits through the endurance event, the longest race of the competition.",
           ],
         },
         {
@@ -560,7 +560,7 @@ window.SITE = {
       featured: 2,
       title: "Formula Student EV: Aerodynamics & Composites",
       org: "IIT Roorkee Motorsports",
-      dates: "May 2022 to Apr 2025",
+      dates: "Apr 2022 to Apr 2025",
       location: "Roorkee, India",
       tags: ["Aerodynamics", "Experimental"],
       role: "Aerodynamic design, CFD, wind tunnel testing and composite bodywork",
