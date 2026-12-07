@@ -135,8 +135,10 @@ function workPage(it, i) {
   const prev = ITEMS[(i - 1 + ITEMS.length) % ITEMS.length];
   const next = ITEMS[(i + 1) % ITEMS.length];
   const url = `${SITE_URL}/work/${it.id}/`;
-  const title = `${it.title} | Aditya Phadnis`;
-  const desc = describe(it.summary);
+  // Experience pages name the company in the title, and lead the description with it unless the summary already does
+  const isExp = kind === "Experience";
+  const title = isExp ? `${it.title}, ${it.org} | Aditya Phadnis` : `${it.title} | Aditya Phadnis`;
+  const desc = describe(isExp && !it.summary.toLowerCase().includes(it.org.toLowerCase()) ? `${it.org}: ${it.summary}` : it.summary);
   const ro = (it.detailReadouts || it.readouts || []).slice(0, 3);
   const secs = it.sections || [];
   const n = (k) => String(k + 1).padStart(2, "0");
