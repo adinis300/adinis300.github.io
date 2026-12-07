@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://adityaphadnis.goatcounter.com; media-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com https://adityaphadnis.goatcounter.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>IR-Controlled Light Switch Actuator | Aditya Phadnis</title>
+  <meta name="description" content="Designed a servo-driven linkage that flips a wall light switch from an IR remote, with CAD checks, a torque model, firmware and wiring.">
+  <link rel="canonical" href="https://adityaphadnis.com/work/light-switch-actuator/">
+  <meta name="theme-color" content="#0E1115">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aditya Phadnis">
+  <meta property="og:title" content="IR-Controlled Light Switch Actuator | Aditya Phadnis">
+  <meta property="og:description" content="Designed a servo-driven linkage that flips a wall light switch from an IR remote, with CAD checks, a torque model, firmware and wiring.">
+  <meta property="og:url" content="https://adityaphadnis.com/work/light-switch-actuator/">
+  <meta property="og:image" content="https://adityaphadnis.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aditya Phadnis, Mechanical Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IR-Controlled Light Switch Actuator | Aditya Phadnis">
+  <meta name="twitter:description" content="Designed a servo-driven linkage that flips a wall light switch from an IR remote, with CAD checks, a torque model, firmware and wiring.">
+  <meta name="twitter:image" content="https://adityaphadnis.com/assets/share.jpg">
+  <meta name="twitter:image:alt" content="Aditya Phadnis, Mechanical Engineer">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "IR-Controlled Light Switch Actuator",
+  "description": "Designed a servo-driven linkage that flips a wall light switch from an IR remote, with CAD checks, a torque model, firmware and wiring.",
+  "url": "https://adityaphadnis.com/work/light-switch-actuator/",
+  "author": {
+    "@type": "Person",
+    "name": "Aditya Tushar Phadnis",
+    "url": "https://adityaphadnis.com"
+  }
+}
+  </script>
+  <script data-goatcounter="https://adityaphadnis.goatcounter.com/count" async src="/js/count.js"></script>
+  <script src="/js/page.js" defer></script>
+</head>
+<body class="work">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-mark" href="/" aria-label="Aditya Phadnis, home"><img src="/assets/img/profile/logo_ap_light.png" alt="AP monogram" width="40" height="35"></a>
+      <a class="nav-back" href="/#light-switch-actuator">← Back to portfolio</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="work-main">
+    <article class="wrap work-page">
+      <p class="d-eyebrow">PRJ-07 · PROJECT · DESIGN &AMP; MECHANISMS</p>
+      <h1 class="d-title">IR-Controlled Light Switch Actuator</h1>
+      <p class="d-org">Personal Project · Oct 2026</p>
+      <div class="d-short"><p class="k">In short</p><p>I designed a 3D-printable, servo-driven parallelogram linkage that flips a wall toggle switch from an IR remote, checked it in CAD and with a torque model, and wrote the Arduino firmware and wiring plan.</p></div>
+      <div class="d-mob">
+        <ul class="d-mob-ro"><li><span class="v">0.17 N·m</span><span class="l">peak servo torque, lowest of 4 concepts (predicted)</span></li><li><span class="v">≥ 1.58 mm</span><span class="l">parked clearance for hand use, 9 CAD cases (1.5 mm target)</span></li></ul>
+        <p class="d-mob-meta"><b>Mechanism design, analysis, firmware and wiring</b> · Oct 2026<br><span>Tools: FreeCAD, Python, C++, Engineering drawings, GD&amp;T, Linkage design, Tolerance analysis</span></p>
+        
+      </div>
+      <div class="d-grid">
+        <div class="d-main">
+          <div class="d-hero"><img src="/assets/img/covers/light-switch-actuator.webp" alt="IR-Controlled Light Switch Actuator"></div>
+          
+          <section class="d-sec"><h2><span class="n">01</span>Project Context</h2>
+<p>The goal was to switch a room light on and off from bed using the IR remote from an Arduino kit, with a 3D-printed mechanism beside the wall switch. No drilling, nothing touching the switch wiring, and the switch had to stay usable by hand.</p>
+</section>
+<section class="d-sec"><h2><span class="n">02</span>Engineering Problem</h2>
+<ul><li>The lever tip swings ±10 mm on an arc around a pivot hidden behind the plate, so the design was checked for pivots 5, 8 and 11 mm behind the plate face.</li><li>Separate ON and OFF commands, so repeating a command is harmless.</li><li>A small SG90 hobby servo has limited torque and travel, which makes the drive geometry critical.</li></ul>
+</section>
+<section class="d-sec"><h2><span class="n">03</span>Approach &amp; Methodology</h2>
+<ul><li>Compared 4 drive concepts with one contact model; the parallelogram linkage needed the lowest servo torque.</li><li>Chose the parallelogram linkage: its coupler moves without rotating, so two fingers bracket the lever and push it up or down, then return to park.</li><li>Built a parametric FreeCAD model driven by a 126-parameter table, with interference, clearance and motion checks run by script.</li><li>Wrote Arduino firmware with a calibration console, a ±72° push limit and a servo that switches off after each push.</li></ul>
+<div class="fig-row" style="--rowmax:801px"><figure class="fig" style="--a:1.4545;--nw:1600px"><a href="/assets/img/light_switch_actuator/03_pushing_down_on_to_off.webp" aria-label="Open full-size figure: Pushing ON to OFF at the lever's snap-over point."><img src="/assets/img/light_switch_actuator/03_pushing_down_on_to_off.webp" alt="Pushing ON to OFF at the lever's snap-over point." loading="lazy" width="1600" height="1100"></a><figcaption><b>FIG.</b>Pushing ON to OFF at the lever's snap-over point.</figcaption></figure><figure class="fig" style="--a:1.4545;--nw:1600px"><a href="/assets/img/light_switch_actuator/04_pushing_up_off_to_on.webp" aria-label="Open full-size figure: Pushing OFF to ON."><img src="/assets/img/light_switch_actuator/04_pushing_up_off_to_on.webp" alt="Pushing OFF to ON." loading="lazy" width="1600" height="1100"></a><figcaption><b>FIG.</b>Pushing OFF to ON.</figcaption></figure></div>
+</section>
+<section class="d-sec"><h2><span class="n">04</span>Engineering Judgement &amp; Tradeoffs</h2>
+<ul><li>Energy, not leverage, is the real limit: pushing 6 N through the tip's travel takes about 70 N·mm of work, and the servo's limited swing caps the work it can deliver whatever the gearing.</li><li>Kept the SG90 over a stronger MG996R servo, because the kit's power module can't safely supply the bigger servo's stall current.</li><li>Brittle resin: the lowest stress safety factor is about 11 (at least 5 even after halving the resin's strength), so the parts are strong enough.</li></ul>
+<figure class="fig one" style="--nw:1080px;--a:1.4400"><a href="/assets/img/light_switch_actuator/09_torque_vs_crank_angle.webp" aria-label="Open full-size figure: Torque needed to flip the switch against what an SG90 can give, across crank angle."><img src="/assets/img/light_switch_actuator/09_torque_vs_crank_angle.webp" alt="Torque needed to flip the switch against what an SG90 can give, across crank angle." loading="lazy" width="1080" height="750"></a><figcaption><b>FIG.</b>Torque needed to flip the switch against what an SG90 can give, across crank angle.</figcaption></figure>
+</section>
+<section class="d-sec"><h2><span class="n">05</span>Key Results</h2>
+<ul><li>Peak servo torque of 0.17 N·m at a 6 N switch force, the lowest of the 4 concepts (predicted).</li><li>0 mm³ static interference across 19 part pairs, and no overlap through a −80° to +80° motion sweep (CAD checks).</li><li>At least 1.58 mm parked clearance across 9 pivot and tape cases, against a 1.5 mm target.</li><li>Repeated commands stop at least 0.75 mm short of the lever at the 72° firmware limit, so the servo never stalls against the switch.</li></ul>
+<div class="fig-row" style="--rowmax:823px"><figure class="fig" style="--a:1.4545;--nw:1600px"><a href="/assets/img/light_switch_actuator/06_exploded_assembly.webp" aria-label="Open full-size figure: Exploded view in assembly order."><img src="/assets/img/light_switch_actuator/06_exploded_assembly.webp" alt="Exploded view in assembly order." loading="lazy" width="1600" height="1100"></a><figcaption><b>FIG.</b>Exploded view in assembly order.</figcaption></figure><figure class="fig" style="--a:1.5349;--nw:1541px"><a href="/assets/img/light_switch_actuator/08_wiring_diagram.webp" aria-label="Open full-size figure: Wiring diagram: the servo runs from the power module, never from the Arduino's 5 V pin."><img src="/assets/img/light_switch_actuator/08_wiring_diagram.webp" alt="Wiring diagram: the servo runs from the power module, never from the Arduino's 5 V pin." loading="lazy" width="1541" height="1004"></a><figcaption><b>FIG.</b>Wiring diagram: the servo runs from the power module, never from the Arduino's 5 V pin.</figcaption></figure></div>
+</section>
+<section class="d-sec"><h2><span class="n">06</span>Outcomes &amp; Takeaways</h2>
+<p>The result is a complete design package: parametric CAD, printable parts, dimensioned drawings, firmware, wiring and an acceptance test plan. Comparing concepts with one shared contact model made the choice clear.</p>
+</section>
+          <section class="d-sec"><h2><span class="n">07</span>Tools &amp; Methods</h2><div class="d-tools"><span class="chip">FreeCAD</span><span class="chip">Python</span><span class="chip">C++</span><span class="chip">Engineering drawings</span><span class="chip">GD&amp;T</span><span class="chip">Linkage design</span><span class="chip">Tolerance analysis</span></div></section>
+        </div>
+        <aside class="d-aside" aria-label="Key facts">
+          <div class="d-box">
+            <span class="k">Role</span><span class="v">Mechanism design, analysis, firmware and wiring</span>
+            <span class="k">Dates</span><span class="v">Oct 2026</span>
+            
+            <span class="k">Tools</span>
+            <div class="chips"><span class="chip">FreeCAD</span><span class="chip">Python</span><span class="chip">C++</span><span class="chip">Engineering drawings</span><span class="chip">GD&amp;T</span><span class="chip">Linkage design</span></div>
+          </div>
+          
+          <ul class="d-readouts"><li><span class="v">0.17 N·m</span><span class="l">peak servo torque, lowest of 4 concepts (predicted)</span></li><li><span class="v">≥ 1.58 mm</span><span class="l">parked clearance for hand use, 9 CAD cases (1.5 mm target)</span></li></ul>
+        </aside>
+      </div>
+      <nav class="work-nav" aria-label="More work">
+        <a href="/work/rail-section/" rel="prev"><span class="k">← Previous</span><span class="t">Thin-Walled Rail Section Mass Optimization</span></a>
+        <a href="/work/morphing-kite/" rel="next" class="nx"><span class="k">Next →</span><span class="t">Multidisciplinary Optimization of Morphing Energy Harvesting Kite</span></a>
+      </nav>
+      <p class="work-back"><a class="btn" href="/#light-switch-actuator">← Back to portfolio</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner mono">
+      <span>© 2026 Aditya Tushar Phadnis</span>
+      <a href="/">adityaphadnis.com</a>
+    </div>
+  </footer>
+</body>
+</html>

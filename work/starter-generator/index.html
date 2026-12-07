@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://adityaphadnis.goatcounter.com; media-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com https://adityaphadnis.goatcounter.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Thermal Design and Optimization of Starter-Generator | Aditya Phadnis</title>
+  <meta name="description" content="Found why a helicopter starter-generator's brushes overheat using conjugate heat transfer CFD, then sized an axial-fan redesign.">
+  <link rel="canonical" href="https://adityaphadnis.com/work/starter-generator/">
+  <meta name="theme-color" content="#0E1115">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aditya Phadnis">
+  <meta property="og:title" content="Thermal Design and Optimization of Starter-Generator | Aditya Phadnis">
+  <meta property="og:description" content="Found why a helicopter starter-generator's brushes overheat using conjugate heat transfer CFD, then sized an axial-fan redesign.">
+  <meta property="og:url" content="https://adityaphadnis.com/work/starter-generator/">
+  <meta property="og:image" content="https://adityaphadnis.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aditya Phadnis, Mechanical Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thermal Design and Optimization of Starter-Generator | Aditya Phadnis">
+  <meta name="twitter:description" content="Found why a helicopter starter-generator's brushes overheat using conjugate heat transfer CFD, then sized an axial-fan redesign.">
+  <meta name="twitter:image" content="https://adityaphadnis.com/assets/share.jpg">
+  <meta name="twitter:image:alt" content="Aditya Phadnis, Mechanical Engineer">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Thermal Design and Optimization of Starter-Generator",
+  "description": "Found why a helicopter starter-generator's brushes overheat using conjugate heat transfer CFD, then sized an axial-fan redesign.",
+  "url": "https://adityaphadnis.com/work/starter-generator/",
+  "author": {
+    "@type": "Person",
+    "name": "Aditya Tushar Phadnis",
+    "url": "https://adityaphadnis.com"
+  }
+}
+  </script>
+  <script data-goatcounter="https://adityaphadnis.goatcounter.com/count" async src="/js/count.js"></script>
+  <script src="/js/page.js" defer></script>
+</head>
+<body class="work">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-mark" href="/" aria-label="Aditya Phadnis, home"><img src="/assets/img/profile/logo_ap_light.png" alt="AP monogram" width="40" height="35"></a>
+      <a class="nav-back" href="/#starter-generator">← Back to portfolio</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="work-main">
+    <article class="wrap work-page">
+      <p class="d-eyebrow">PRJ-05 · PROJECT · THERMAL/CFD</p>
+      <h1 class="d-title">Thermal Design and Optimization of Starter-Generator</h1>
+      <p class="d-org">IIT Roorkee, with Hindustan Aeronautics Ltd. (HAL) · Roorkee, India · Jan 2024 to May 2024</p>
+      <div class="d-short"><p class="k">In short</p><p>A helicopter starter-generator's brushes were overheating. I used conjugate heat transfer CFD to find a 602°C hot spot with the stock fan, and an axial-fan redesign cut the predicted peak to 321°C.</p></div>
+      <div class="d-mob">
+        <ul class="d-mob-ro"><li><span class="v">602 → 321°C</span><span class="l">predicted peak brush temperature: stock fan vs axial fan at 100 m/s</span></li></ul>
+        <p class="d-mob-meta"><b>CFD analysis and axial fan redesign</b> · Jan 2024 to May 2024<br><span>Tools: ANSYS Fluent, Conjugate heat transfer CFD, Poly-hexcore meshing, Mesh independence study, Axial fan design</span></p>
+        
+      </div>
+      <div class="d-grid">
+        <div class="d-main">
+          <div class="d-hero"><img src="/assets/img/covers/starter-generator.webp" alt="Thermal Design and Optimization of Starter-Generator"></div>
+          
+          <section class="d-sec"><h2><span class="n">01</span>Project Context</h2>
+<p>A starter-generator starts a helicopter's engine and then generates its electrical power. It cools itself with a fan on its own shaft. Hindustan Aeronautics Ltd. (HAL) reported sparking and overheating near the brushes during continuous operation of a 7.5 kW unit rated at 11,700 rpm, and supplied the 3D model and heat loads.</p>
+<figure class="fig one" style="--nw:611px;--a:1.9214"><a href="/assets/img/starter_generator_hal/03_cooling_airflow_schematic.webp" aria-label="Open full-size figure: Cooling air path: in through the inlet duct, past the brushes and windings, and out radially."><img src="/assets/img/starter_generator_hal/03_cooling_airflow_schematic.webp" alt="Cooling air path: in through the inlet duct, past the brushes and windings, and out radially." loading="lazy" width="611" height="318"></a><figcaption><b>FIG.</b>Cooling air path: in through the inlet duct, past the brushes and windings, and out radially.</figcaption></figure>
+</section>
+<section class="d-sec"><h2><span class="n">02</span>Engineering Problem</h2>
+<p>The machine sheds about 30% of its input power as heat. The stock centrifugal fan pulls air in axially and throws it out radially, and that air has to carry the heat away from the brushes, commutator and windings. The goal: find where and why the brushes overheat, and improve cooling without adding weight or size.</p>
+</section>
+<section class="d-sec"><h2><span class="n">03</span>Approach &amp; Methodology</h2>
+<ul><li>Simplified HAL's 3D model to the internal air domain and used a quarter model by symmetry.</li><li>Built a poly-hexcore mesh of about 3.9 million cells with wall inflation layers, and ran a mesh independence study.</li><li>Ran conjugate heat transfer CFD in ANSYS Fluent with a realizable k-epsilon turbulence model, air properties at 3,000 m altitude and HAL's heat loads on the brushes, commutator, rotor and windings.</li><li>Simulated the stock centrifugal fan to locate the hot spots, then replaced it with an axial fan sized from fan design relations and ran a 16-case parametric sweep of axial inflow velocity.</li></ul>
+<div class="fig-row" style="--rowmax:1071px"><figure class="fig" style="--a:1.7485;--nw:577px"><a href="/assets/img/starter_generator_hal/06_cfd_air_domain.webp" aria-label="Open full-size figure: Quarter-model air domain used for CFD."><img src="/assets/img/starter_generator_hal/06_cfd_air_domain.webp" alt="Quarter-model air domain used for CFD." loading="lazy" width="577" height="330"></a><figcaption><b>FIG.</b>Quarter-model air domain used for CFD.</figcaption></figure><figure class="fig" style="--a:2.1604;--nw:633px"><a href="/assets/img/starter_generator_hal/07_mesh.webp" aria-label="Open full-size figure: Poly-hexcore mesh with inflation layers in the narrow passages."><img src="/assets/img/starter_generator_hal/07_mesh.webp" alt="Poly-hexcore mesh with inflation layers in the narrow passages." loading="lazy" width="633" height="293"></a><figcaption><b>FIG.</b>Poly-hexcore mesh with inflation layers in the narrow passages.</figcaption></figure></div>
+</section>
+<section class="d-sec"><h2><span class="n">04</span>Engineering Judgement &amp; Tradeoffs</h2>
+<ul><li>Fan sizing: a smaller hub-to-tip ratio and a larger outlet blade angle both raise flow. I sized a 0.3 hub-to-tip ratio (40.8 mm hub) and a 75° average outlet blade angle, inside the stock fan's space.</li><li>Where to quote results: the model treats air as incompressible, which holds only below a Mach number of about 0.33. Above roughly 108 m/s that assumption fails, so results are quoted at 100 m/s, inside the model's limits.</li><li>Quarter model: symmetry cut the cell count and run time substantially, at the cost of not capturing flow that isn't symmetric.</li></ul>
+</section>
+<section class="d-sec"><h2><span class="n">05</span>Key Results</h2>
+<ul><li>Located a 602°C brush hot spot with the stock centrifugal fan, with a vortex forming on the inlet-facing side of the brushes.</li><li>The axial-fan redesign cut the predicted peak brush temperature from 602°C to 321°C at 100 m/s axial inflow.</li></ul>
+<div class="fig-row" style="--rowmax:1143px"><figure class="fig" style="--a:1.9149;--nw:743px"><a href="/assets/img/starter_generator_hal/09_base_case_temperature_section.webp" aria-label="Open full-size figure: Stock fan: temperature on a section through the machine. The brushes run hottest."><img src="/assets/img/starter_generator_hal/09_base_case_temperature_section.webp" alt="Stock fan: temperature on a section through the machine. The brushes run hottest." loading="lazy" width="743" height="388"></a><figcaption><b>FIG.</b>Stock fan: temperature on a section through the machine. The brushes run hottest.</figcaption></figure><figure class="fig" style="--a:2.2586;--nw:786px"><a href="/assets/img/starter_generator_hal/15_axial_case_velocity_section.webp" aria-label="Open full-size figure: Axial-fan redesign: velocity field through the machine."><img src="/assets/img/starter_generator_hal/15_axial_case_velocity_section.webp" alt="Axial-fan redesign: velocity field through the machine." loading="lazy" width="786" height="348"></a><figcaption><b>FIG.</b>Axial-fan redesign: velocity field through the machine.</figcaption></figure></div>
+</section>
+<section class="d-sec"><h2><span class="n">06</span>Outcomes &amp; Takeaways</h2>
+<p>The study gave HAL a clear cause for the overheating and a fan concept that fits the same envelope with a much lower predicted brush temperature. The natural next steps are detailed blade design and a test on the real unit.</p>
+<p>My biggest takeaway was to check every result against the model's own assumptions before quoting it.</p>
+</section>
+          <section class="d-sec"><h2><span class="n">07</span>Tools &amp; Methods</h2><div class="d-tools"><span class="chip">ANSYS Fluent</span><span class="chip">Conjugate heat transfer CFD</span><span class="chip">Poly-hexcore meshing</span><span class="chip">Mesh independence study</span><span class="chip">Axial fan design</span></div></section>
+        </div>
+        <aside class="d-aside" aria-label="Key facts">
+          <div class="d-box">
+            <span class="k">Role</span><span class="v">CFD analysis and axial fan redesign</span>
+            <span class="k">Dates</span><span class="v">Jan 2024 to May 2024</span>
+            
+            <span class="k">Tools</span>
+            <div class="chips"><span class="chip">ANSYS Fluent</span><span class="chip">Conjugate heat transfer CFD</span><span class="chip">Poly-hexcore meshing</span><span class="chip">Mesh independence study</span><span class="chip">Axial fan design</span></div>
+          </div>
+          
+          <ul class="d-readouts"><li><span class="v">602 → 321°C</span><span class="l">predicted peak brush temperature: stock fan vs axial fan at 100 m/s</span></li></ul>
+        </aside>
+      </div>
+      <nav class="work-nav" aria-label="More work">
+        <a href="/work/smallsat-panel/" rel="prev"><span class="k">← Previous</span><span class="t">SmallSat Payload Equipment Panel Topology Optimization</span></a>
+        <a href="/work/rail-section/" rel="next" class="nx"><span class="k">Next →</span><span class="t">Thin-Walled Rail Section Mass Optimization</span></a>
+      </nav>
+      <p class="work-back"><a class="btn" href="/#starter-generator">← Back to portfolio</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner mono">
+      <span>© 2026 Aditya Tushar Phadnis</span>
+      <a href="/">adityaphadnis.com</a>
+    </div>
+  </footer>
+</body>
+</html>

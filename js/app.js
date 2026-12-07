@@ -47,7 +47,7 @@ if (window.top !== window.self) {
       <path d="M100 168 H220 M100 162 v12 M220 162 v12"/>
       <path d="M86 40 l14 0 M86 40 l0 14 M234 40 l-14 0 M234 40 l0 14"/>
     </g>
-    <text x="160" y="190" fill="#8a97a3" font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle" letter-spacing="1">CONFIDENTIAL · IMAGES WITHHELD</text>
+    <text x="160" y="190" fill="#8a97a3" font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle" letter-spacing="1">CONFIDENTIAL · IMAGES WITHHELD</text>
   </svg>`;
   const NEUTRAL_ICON = '<svg viewBox="0 0 32 32" fill="none" stroke="#4fd1e8" stroke-width="1.4" aria-hidden="true"><path d="M16 4 L27 10 V22 L16 28 L5 22 V10 Z"/><path d="M16 4 V16 M5 10 L16 16 L27 10" opacity=".6"/></svg>';
 
@@ -120,7 +120,7 @@ if (window.top !== window.self) {
     $("#timeline").innerHTML = S.experience
       .map(
         (e) => `<li class="tl-item reveal">
-        <button class="tl-card" data-open="${e.id}" aria-label="Open details: ${esc(e.title)} at ${esc(e.org)}">
+        <a class="tl-card" href="/work/${e.id}/" data-open="${e.id}" aria-label="Open details: ${esc(e.title)} at ${esc(e.org)}">
           ${BRK}
           <div>
             <div class="tl-top">
@@ -136,7 +136,7 @@ if (window.top !== window.self) {
             <span class="open-hint">Open details →</span>
           </div>
           ${mediaFrame(e)}
-        </button></li>`
+        </a></li>`
       )
       .join("");
   }
@@ -146,7 +146,7 @@ if (window.top !== window.self) {
     const chips = (p.tags || []).map((t) => `<span class="chip">${esc(t)}</span>`).join("");
     const kind = kindOf(p);
     const meta = kind === "Experience" ? `${p.org} · ${p.dates}` : `${p.org} · ${p.dates}`;
-    return `<button class="card reveal" data-open="${p.id}" data-tags="${esc((p.tags || []).join("|"))}" aria-label="Open ${kind.toLowerCase()}: ${esc(p.title)}">
+    return `<a class="card reveal" href="/work/${p.id}/" data-open="${p.id}" data-tags="${esc((p.tags || []).join("|"))}" aria-label="Open ${kind.toLowerCase()}: ${esc(p.title)}">
       ${BRK}
       <span class="tag-id">${esc(p.code)}</span>
       ${mediaFrame(p)}
@@ -157,7 +157,7 @@ if (window.top !== window.self) {
         <p class="sum">${esc(p.summary)}</p>
         ${readoutsHTML((p.readouts || []).slice(0, 2))}
       </div>
-    </button>`;
+    </a>`;
   }
   function renderResearch() {
     $("#research-cards").innerHTML = S.research.map(card).join("");
@@ -496,6 +496,7 @@ if (window.top !== window.self) {
   /* =====================================================================
      Detail view
      ===================================================================== */
+  const HOME_TITLE = document.title;
   const modal = $("#modal");
   const panel = $(".modal-panel", modal);
   let current = null;
@@ -555,7 +556,7 @@ if (window.top !== window.self) {
         </div>
       </div>
       <h2 class="d-title" id="modal-title">${esc(it.title)}</h2>
-      <p class="d-org">${esc(it.org)}${it.location ? " · " + esc(it.location) : ""}</p>
+      <p class="d-org">${esc(it.org)}${it.location ? " · " + esc(it.location) : ""}<a class="d-page" href="/work/${it.id}/" target="_blank" rel="noopener">Open as page ↗</a></p>
       <div class="d-short"><p class="k">In short</p><p>${esc(it.inShort || it.summary)}</p></div>
       <div class="d-mob">
         ${ro.length ? `<ul class="d-mob-ro">${ro.map((x) => `<li><span class="v">${esc(x.value)}</span><span class="l">${esc(x.label)}</span></li>`).join("")}</ul>` : ""}
@@ -617,7 +618,7 @@ if (window.top !== window.self) {
     modal.hidden = true;
     $("#modal-content").innerHTML = "";
     document.body.classList.remove("locked");
-    document.title = "Aditya Phadnis · Mechanical Engineer";
+    document.title = HOME_TITLE;
     if (!fromHistory) {
       if (openedByPush) history.back();
       else history.replaceState(null, "", location.pathname + location.search);
@@ -643,9 +644,14 @@ if (window.top !== window.self) {
       openLightbox(figs, figs.findIndex((f) => f.img === z.dataset.zoom));
     }
   });
+  /* Cards are real links to /work/<id>/. A plain click opens the detail view here;
+     Ctrl/Cmd/Shift-click and middle-click keep the browser's normal "open the page" behaviour. */
   document.addEventListener("click", (ev) => {
     const o = ev.target.closest("[data-open]");
-    if (o) openItem(o.dataset.open, true);
+    if (!o) return;
+    if (ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    openItem(o.dataset.open, true);
   });
 
   /* Hash routing: #<id> opens a detail view; the back button closes it */

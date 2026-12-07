@@ -11,6 +11,8 @@ Plain HTML, CSS and JavaScript. No build step.
 - Old-site addresses (e.g. `/crash-test-analysis`) are small redirect folders. Leave them in place.
 
 ## Common edits
+**After any content change, run `node build.mjs`, then commit.** It regenerates the 19 pages in `work/<id>/`, `sitemap.xml`, the name/tagline/About text written into `index.html`, and the old redirect folders, all from `js/content.js`. Never edit files in `work/` by hand.
+
 **Change text or a number:** open `js/content.js`, find the project, edit the words between the quotes, save. Avoid em dashes.
 
 **Add a photo to a project:**

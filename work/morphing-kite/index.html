@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://adityaphadnis.goatcounter.com; media-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com https://adityaphadnis.goatcounter.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Multidisciplinary Optimization of Morphing Energy Harvesting Kite | Aditya Phadnis</title>
+  <meta name="description" content="Built a multidisciplinary optimization framework to maximize power and cut cost for a tethered energy-harvesting kite.">
+  <link rel="canonical" href="https://adityaphadnis.com/work/morphing-kite/">
+  <meta name="theme-color" content="#0E1115">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aditya Phadnis">
+  <meta property="og:title" content="Multidisciplinary Optimization of Morphing Energy Harvesting Kite | Aditya Phadnis">
+  <meta property="og:description" content="Built a multidisciplinary optimization framework to maximize power and cut cost for a tethered energy-harvesting kite.">
+  <meta property="og:url" content="https://adityaphadnis.com/work/morphing-kite/">
+  <meta property="og:image" content="https://adityaphadnis.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aditya Phadnis, Mechanical Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Multidisciplinary Optimization of Morphing Energy Harvesting Kite | Aditya Phadnis">
+  <meta name="twitter:description" content="Built a multidisciplinary optimization framework to maximize power and cut cost for a tethered energy-harvesting kite.">
+  <meta name="twitter:image" content="https://adityaphadnis.com/assets/share.jpg">
+  <meta name="twitter:image:alt" content="Aditya Phadnis, Mechanical Engineer">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Multidisciplinary Optimization of Morphing Energy Harvesting Kite",
+  "description": "Built a multidisciplinary optimization framework to maximize power and cut cost for a tethered energy-harvesting kite.",
+  "url": "https://adityaphadnis.com/work/morphing-kite/",
+  "author": {
+    "@type": "Person",
+    "name": "Aditya Tushar Phadnis",
+    "url": "https://adityaphadnis.com"
+  }
+}
+  </script>
+  <script data-goatcounter="https://adityaphadnis.goatcounter.com/count" async src="/js/count.js"></script>
+  <script src="/js/page.js" defer></script>
+</head>
+<body class="work">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-mark" href="/" aria-label="Aditya Phadnis, home"><img src="/assets/img/profile/logo_ap_light.png" alt="AP monogram" width="40" height="35"></a>
+      <a class="nav-back" href="/#morphing-kite">← Back to portfolio</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="work-main">
+    <article class="wrap work-page">
+      <p class="d-eyebrow">PRJ-08 · PROJECT · OPTIMIZATION · AERODYNAMICS</p>
+      <h1 class="d-title">Multidisciplinary Optimization of Morphing Energy Harvesting Kite</h1>
+      <p class="d-org">Multidisciplinary Design Optimization Course Project, University of Michigan · Ann Arbor, MI · Jan 2026 to Apr 2026</p>
+      <div class="d-short"><p class="k">In short</p><p>I built coupled MATLAB models of a tethered kite's aerodynamics, structure, tether and power, ran sampling and two optimizers, and found a predicted 12 kW, $3,000 design at 39% below baseline cost.</p></div>
+      <div class="d-mob">
+        <ul class="d-mob-ro"><li><span class="v">$3,000 at 12 kW</span><span class="l">predicted design, 39% below baseline cost</span></li><li><span class="v">~6x</span><span class="l">faster SQP solves after design-variable scaling</span></li><li><span class="v">within 0.1%</span><span class="l">simulated annealing vs SQP optima</span></li></ul>
+        <p class="d-mob-meta"><b>Coupled models, sensitivity analysis and optimization</b> · Jan 2026 to Apr 2026<br><span>Tools: MATLAB, SQP (fmincon), Simulated annealing, Latin Hypercube sampling, Sensitivity analysis, Pareto analysis</span></p>
+        
+      </div>
+      <div class="d-grid">
+        <div class="d-main">
+          
+          
+          <section class="d-sec"><h2><span class="n">01</span>Project Context</h2>
+<p>In airborne wind energy, a tethered kite flies in strong winds at altitude and pulls its tether off a ground drum to generate power. This Multidisciplinary Design Optimization course project (Jan to Apr 2026) asked how to design such a kite for the most power at the lowest cost.</p>
+</section>
+<section class="d-sec"><h2><span class="n">02</span>Engineering Problem</h2>
+<p>Maximize power and minimize cost across 6 design variables: chord, tether length, angle of attack, elevation angle, beam thickness and airfoil (NACA 2412, 4412 or 6412). Constraints: stress within yield with a 1.5 factor of safety, tip deflection within 10 mm, a tether tension limit and an aspect ratio of 4 to 20, at a fixed 12 m/s wind.</p>
+<figure class="fig one" style="--nw:658px;--a:1.8177"><a href="/assets/img/morphing_kite_mdo/02_mdo_architecture.webp" aria-label="Open full-size figure: MDO architecture: aerodynamics, structures, tether, power and cost models and how they connect."><img src="/assets/img/morphing_kite_mdo/02_mdo_architecture.webp" alt="MDO architecture: aerodynamics, structures, tether, power and cost models and how they connect." loading="lazy" width="658" height="362"></a><figcaption><b>FIG.</b>MDO architecture: aerodynamics, structures, tether, power and cost models and how they connect.</figcaption></figure>
+</section>
+<section class="d-sec"><h2><span class="n">03</span>Approach &amp; Methodology</h2>
+<ul><li>Built coupled MATLAB models: a drag polar with stall, an Euler-Bernoulli wing beam, Loyd-type tether tension and power from spool speed and tension.</li><li>Sampled 10,000 designs by Latin Hypercube to rank which variables drive power.</li><li>Optimized with Simulated Annealing and SQP (fmincon), using multi-start runs.</li><li>Scaled the design variables using the Hessian to speed up SQP.</li><li>Built weighted-sum power-cost Pareto fronts for each airfoil and merged them into one front.</li></ul>
+<div class="fig-row" style="--rowmax:818px"><figure class="fig" style="--a:1.4469;--nw:450px"><a href="/assets/img/morphing_kite_mdo/06_global_sensitivity_pie.webp" aria-label="Open full-size figure: Global sensitivity from 10,000 samples: elevation angle drives power most."><img src="/assets/img/morphing_kite_mdo/06_global_sensitivity_pie.webp" alt="Global sensitivity from 10,000 samples: elevation angle drives power most." loading="lazy" width="450" height="311"></a><figcaption><b>FIG.</b>Global sensitivity from 10,000 samples: elevation angle drives power most.</figcaption></figure><figure class="fig" style="--a:1.5227;--nw:536px"><a href="/assets/img/morphing_kite_mdo/09_optimizer_convergence.webp" aria-label="Open full-size figure: Optimizer convergence for each airfoil."><img src="/assets/img/morphing_kite_mdo/09_optimizer_convergence.webp" alt="Optimizer convergence for each airfoil." loading="lazy" width="536" height="352"></a><figcaption><b>FIG.</b>Optimizer convergence for each airfoil.</figcaption></figure></div>
+</section>
+<section class="d-sec"><h2><span class="n">04</span>Engineering Judgement &amp; Tradeoffs</h2>
+<ul><li>One-way coupling: running the models in sequence kept each evaluation fast enough for 10,000 samples and many optimizer runs. Aero-structural feedback is the next fidelity step.</li><li>Finite differences: a forward-difference step of 1e-3 stepped over noise from table look-ups that would otherwise stall SQP.</li><li>Active constraint: tip deflection, not stress, limited the span. The limit is reached near 3.45 m, so the 3.0 m baseline sits inside the feasible region.</li></ul>
+<figure class="fig one" style="--nw:527px;--a:1.5100"><a href="/assets/img/morphing_kite_mdo/04_span_vs_deflection_constraint.webp" aria-label="Open full-size figure: Span sweep: deflection reaches its limit near 3.45 m."><img src="/assets/img/morphing_kite_mdo/04_span_vs_deflection_constraint.webp" alt="Span sweep: deflection reaches its limit near 3.45 m." loading="lazy" width="527" height="349"></a><figcaption><b>FIG.</b>Span sweep: deflection reaches its limit near 3.45 m.</figcaption></figure>
+</section>
+<section class="d-sec"><h2><span class="n">05</span>Key Results</h2>
+<ul><li>Identified a predicted 12 kW, $3,000 design (NACA 6412, 14° angle of attack, 49.4 m tether): 9% more power and 39% lower cost than the 10.96 kW, $4,942 baseline.</li><li>Elevation angle is the top power driver, followed by angle of attack.</li><li>Simulated Annealing and SQP converged to optima within 0.1% of each other.</li><li>Scaling the design variables cut SQP solve time ~6x (1.73 to 0.30 s).</li></ul>
+<figure class="fig one" style="--nw:655px;--a:1.6540"><a href="/assets/img/morphing_kite_mdo/12_merged_pareto_front.webp" aria-label="Open full-size figure: Merged power-cost Pareto front across the three airfoils."><img src="/assets/img/morphing_kite_mdo/12_merged_pareto_front.webp" alt="Merged power-cost Pareto front across the three airfoils." loading="lazy" width="655" height="396"></a><figcaption><b>FIG.</b>Merged power-cost Pareto front across the three airfoils.</figcaption></figure>
+</section>
+<section class="d-sec"><h2><span class="n">06</span>Outcomes &amp; Takeaways</h2>
+<p>The Pareto front gives a designer clear choices instead of one answer. Next steps would be a dynamic figure-eight flight path, control, and higher-fidelity CFD and FEA.</p>
+</section>
+          <section class="d-sec"><h2><span class="n">07</span>Tools &amp; Methods</h2><div class="d-tools"><span class="chip">MATLAB</span><span class="chip">SQP (fmincon)</span><span class="chip">Simulated annealing</span><span class="chip">Latin Hypercube sampling</span><span class="chip">Sensitivity analysis</span><span class="chip">Pareto analysis</span></div></section>
+        </div>
+        <aside class="d-aside" aria-label="Key facts">
+          <div class="d-box">
+            <span class="k">Role</span><span class="v">Coupled models, sensitivity analysis and optimization</span>
+            <span class="k">Dates</span><span class="v">Jan 2026 to Apr 2026</span>
+            
+            <span class="k">Tools</span>
+            <div class="chips"><span class="chip">MATLAB</span><span class="chip">SQP (fmincon)</span><span class="chip">Simulated annealing</span><span class="chip">Latin Hypercube sampling</span><span class="chip">Sensitivity analysis</span><span class="chip">Pareto analysis</span></div>
+          </div>
+          
+          <ul class="d-readouts"><li><span class="v">$3,000 at 12 kW</span><span class="l">predicted design, 39% below baseline cost</span></li><li><span class="v">~6x</span><span class="l">faster SQP solves after design-variable scaling</span></li><li><span class="v">within 0.1%</span><span class="l">simulated annealing vs SQP optima</span></li></ul>
+        </aside>
+      </div>
+      <nav class="work-nav" aria-label="More work">
+        <a href="/work/light-switch-actuator/" rel="prev"><span class="k">← Previous</span><span class="t">IR-Controlled Light Switch Actuator</span></a>
+        <a href="/work/lid-driven-cavity/" rel="next" class="nx"><span class="k">Next →</span><span class="t">Lid-Driven Cavity Flow Simulation</span></a>
+      </nav>
+      <p class="work-back"><a class="btn" href="/#morphing-kite">← Back to portfolio</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner mono">
+      <span>© 2026 Aditya Tushar Phadnis</span>
+      <a href="/">adityaphadnis.com</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://adityaphadnis.goatcounter.com; media-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com https://adityaphadnis.goatcounter.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Lid-Driven Cavity Flow Simulation | Aditya Phadnis</title>
+  <meta name="description" content="Wrote a 2D CFD solver from scratch in Python for lid-driven cavity flow and mapped its stability and run-time limits.">
+  <link rel="canonical" href="https://adityaphadnis.com/work/lid-driven-cavity/">
+  <meta name="theme-color" content="#0E1115">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aditya Phadnis">
+  <meta property="og:title" content="Lid-Driven Cavity Flow Simulation | Aditya Phadnis">
+  <meta property="og:description" content="Wrote a 2D CFD solver from scratch in Python for lid-driven cavity flow and mapped its stability and run-time limits.">
+  <meta property="og:url" content="https://adityaphadnis.com/work/lid-driven-cavity/">
+  <meta property="og:image" content="https://adityaphadnis.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aditya Phadnis, Mechanical Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lid-Driven Cavity Flow Simulation | Aditya Phadnis">
+  <meta name="twitter:description" content="Wrote a 2D CFD solver from scratch in Python for lid-driven cavity flow and mapped its stability and run-time limits.">
+  <meta name="twitter:image" content="https://adityaphadnis.com/assets/share.jpg">
+  <meta name="twitter:image:alt" content="Aditya Phadnis, Mechanical Engineer">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Lid-Driven Cavity Flow Simulation",
+  "description": "Wrote a 2D CFD solver from scratch in Python for lid-driven cavity flow and mapped its stability and run-time limits.",
+  "url": "https://adityaphadnis.com/work/lid-driven-cavity/",
+  "author": {
+    "@type": "Person",
+    "name": "Aditya Tushar Phadnis",
+    "url": "https://adityaphadnis.com"
+  }
+}
+  </script>
+  <script data-goatcounter="https://adityaphadnis.goatcounter.com/count" async src="/js/count.js"></script>
+  <script src="/js/page.js" defer></script>
+</head>
+<body class="work">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-mark" href="/" aria-label="Aditya Phadnis, home"><img src="/assets/img/profile/logo_ap_light.png" alt="AP monogram" width="40" height="35"></a>
+      <a class="nav-back" href="/#lid-driven-cavity">← Back to portfolio</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="work-main">
+    <article class="wrap work-page">
+      <p class="d-eyebrow">PRJ-09 · PROJECT · THERMAL/CFD</p>
+      <h1 class="d-title">Lid-Driven Cavity Flow Simulation</h1>
+      <p class="d-org">Computational Fluid Dynamics Course Project, IIT Roorkee · Roorkee, India · Jan 2025 to May 2025</p>
+      <div class="d-short"><p class="k">In short</p><p>I wrote a vorticity-stream function CFD solver in Python, derived its wall conditions by hand, and mapped how lid speed and grid size change stability and run time.</p></div>
+      <div class="d-mob">
+        
+        <p class="d-mob-meta"><b>Solver development and parametric studies</b> · Jan 2025 to May 2025<br><span>Tools: Python, NumPy, Vorticity-stream function, SOR solver, Finite differences</span></p>
+        
+      </div>
+      <div class="d-grid">
+        <div class="d-main">
+          <div class="d-hero"><img src="/assets/img/covers/lid-driven-cavity.webp" alt="Lid-Driven Cavity Flow Simulation"></div>
+          
+          <section class="d-sec"><h2><span class="n">01</span>Project Context</h2>
+<p>The lid-driven cavity is a classic CFD test case: a square box of fluid whose top wall slides sideways, driving a large recirculating vortex. This CFD course project at IIT Roorkee (Jan to May 2025) built a solver for it from scratch.</p>
+</section>
+<section class="d-sec"><h2><span class="n">02</span>Engineering Problem</h2>
+<p>The class's baseline code lost lid velocity over time, which gave unphysical results. The solver needed correct wall conditions, and its limits on speed and grid size needed mapping.</p>
+</section>
+<section class="d-sec"><h2><span class="n">03</span>Approach &amp; Methodology</h2>
+<ul><li>Wrote a vorticity-stream function solver in Python for a 1 m x 1 m cavity on a 50 x 50 grid.</li><li>Used successive over-relaxation (SOR) for the stream function step and central differences for vorticity transport.</li><li>Derived the wall conditions by hand and updated the wall values of stream function, vorticity and velocity separately from the interior, which fixed the lost-lid-velocity problem.</li><li>Swept lid velocity from 1 to 20 m/s and compared grid sizes.</li></ul>
+</section>
+<section class="d-sec"><h2><span class="n">04</span>Engineering Judgement &amp; Tradeoffs</h2>
+<p>Faster lids and finer grids both demand smaller time steps. Above 20 m/s the Courant number exceeds 1 and the explicit scheme goes unstable, so that set the practical speed limit. Finer grids resolve the corner eddies but cost run time steeply.</p>
+<div class="fig-row" style="--rowmax:945px"><figure class="fig" style="--a:1.7386;--nw:572px"><a href="/assets/img/lid_driven_cavity/06_runtime_vs_lid_velocity.webp" aria-label="Open full-size figure: Run time grows roughly linearly with lid velocity."><img src="/assets/img/lid_driven_cavity/06_runtime_vs_lid_velocity.webp" alt="Run time grows roughly linearly with lid velocity." loading="lazy" width="572" height="329"></a><figcaption><b>FIG.</b>Run time grows roughly linearly with lid velocity.</figcaption></figure><figure class="fig" style="--a:1.7006;--nw:585px"><a href="/assets/img/lid_driven_cavity/09_runtime_vs_cells.webp" aria-label="Open full-size figure: Run time grows steeply with the number of cells."><img src="/assets/img/lid_driven_cavity/09_runtime_vs_cells.webp" alt="Run time grows steeply with the number of cells." loading="lazy" width="585" height="344"></a><figcaption><b>FIG.</b>Run time grows steeply with the number of cells.</figcaption></figure></div>
+</section>
+<section class="d-sec"><h2><span class="n">05</span>Key Results</h2>
+<ul><li>Stable solutions from 1 to 20 m/s, with the CFL limit (Courant number above 1) capping stable runs at 20 m/s.</li><li>Run time grows linearly with lid velocity and steeply with mesh size, as finer grids resolve the corner eddies.</li></ul>
+<div class="fig-row" style="--rowmax:566px"><figure class="fig" style="--a:1.0279;--nw:590px"><a href="/assets/img/lid_driven_cavity/02_lid_1ms.webp" aria-label="Open full-size figure: Streamlines at a lid velocity of 1 m/s."><img src="/assets/img/lid_driven_cavity/02_lid_1ms.webp" alt="Streamlines at a lid velocity of 1 m/s." loading="lazy" width="590" height="574"></a><figcaption><b>FIG.</b>Streamlines at a lid velocity of 1 m/s.</figcaption></figure><figure class="fig" style="--a:1.0103;--nw:590px"><a href="/assets/img/lid_driven_cavity/05_lid_20ms.webp" aria-label="Open full-size figure: Streamlines at 20 m/s, the stable limit."><img src="/assets/img/lid_driven_cavity/05_lid_20ms.webp" alt="Streamlines at 20 m/s, the stable limit." loading="lazy" width="590" height="584"></a><figcaption><b>FIG.</b>Streamlines at 20 m/s, the stable limit.</figcaption></figure></div>
+</section>
+<section class="d-sec"><h2><span class="n">06</span>Outcomes &amp; Takeaways</h2>
+<p>Writing a solver from scratch showed how much depends on boundary conditions: the bug in the baseline code was entirely in how the walls were updated.</p>
+</section>
+          <section class="d-sec"><h2><span class="n">07</span>Tools &amp; Methods</h2><div class="d-tools"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">Vorticity-stream function</span><span class="chip">SOR solver</span><span class="chip">Finite differences</span></div></section>
+        </div>
+        <aside class="d-aside" aria-label="Key facts">
+          <div class="d-box">
+            <span class="k">Role</span><span class="v">Solver development and parametric studies</span>
+            <span class="k">Dates</span><span class="v">Jan 2025 to May 2025</span>
+            
+            <span class="k">Tools</span>
+            <div class="chips"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">Vorticity-stream function</span><span class="chip">SOR solver</span><span class="chip">Finite differences</span></div>
+          </div>
+          
+          
+        </aside>
+      </div>
+      <nav class="work-nav" aria-label="More work">
+        <a href="/work/morphing-kite/" rel="prev"><span class="k">← Previous</span><span class="t">Multidisciplinary Optimization of Morphing Energy Harvesting Kite</span></a>
+        <a href="/work/airfoil-study/" rel="next" class="nx"><span class="k">Next →</span><span class="t">Airfoil Angle of Attack and Shape Study</span></a>
+      </nav>
+      <p class="work-back"><a class="btn" href="/#lid-driven-cavity">← Back to portfolio</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner mono">
+      <span>© 2026 Aditya Tushar Phadnis</span>
+      <a href="/">adityaphadnis.com</a>
+    </div>
+  </footer>
+</body>
+</html>

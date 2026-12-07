@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://adityaphadnis.goatcounter.com; media-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com https://adityaphadnis.goatcounter.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>AI Data Center Chip Cooling Cold Plate Design | Aditya Phadnis</title>
+  <meta name="description" content="Sized a copper microchannel cold plate for a 2 kW AI chip with MATLAB models, validated against ANSYS Fluent CFD.">
+  <link rel="canonical" href="https://adityaphadnis.com/work/cold-plate/">
+  <meta name="theme-color" content="#0E1115">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aditya Phadnis">
+  <meta property="og:title" content="AI Data Center Chip Cooling Cold Plate Design | Aditya Phadnis">
+  <meta property="og:description" content="Sized a copper microchannel cold plate for a 2 kW AI chip with MATLAB models, validated against ANSYS Fluent CFD.">
+  <meta property="og:url" content="https://adityaphadnis.com/work/cold-plate/">
+  <meta property="og:image" content="https://adityaphadnis.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aditya Phadnis, Mechanical Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Data Center Chip Cooling Cold Plate Design | Aditya Phadnis">
+  <meta name="twitter:description" content="Sized a copper microchannel cold plate for a 2 kW AI chip with MATLAB models, validated against ANSYS Fluent CFD.">
+  <meta name="twitter:image" content="https://adityaphadnis.com/assets/share.jpg">
+  <meta name="twitter:image:alt" content="Aditya Phadnis, Mechanical Engineer">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "AI Data Center Chip Cooling Cold Plate Design",
+  "description": "Sized a copper microchannel cold plate for a 2 kW AI chip with MATLAB models, validated against ANSYS Fluent CFD.",
+  "url": "https://adityaphadnis.com/work/cold-plate/",
+  "author": {
+    "@type": "Person",
+    "name": "Aditya Tushar Phadnis",
+    "url": "https://adityaphadnis.com"
+  }
+}
+  </script>
+  <script data-goatcounter="https://adityaphadnis.goatcounter.com/count" async src="/js/count.js"></script>
+  <script src="/js/page.js" defer></script>
+</head>
+<body class="work">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-mark" href="/" aria-label="Aditya Phadnis, home"><img src="/assets/img/profile/logo_ap_light.png" alt="AP monogram" width="40" height="35"></a>
+      <a class="nav-back" href="/#cold-plate">← Back to portfolio</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="work-main">
+    <article class="wrap work-page">
+      <p class="d-eyebrow">PRJ-03 · PROJECT · THERMAL/CFD</p>
+      <h1 class="d-title">AI Data Center Chip Cooling Cold Plate Design</h1>
+      <p class="d-org">Advanced Heat Transfer Course Project, University of Michigan · Ann Arbor, MI · Sep 2026 to Dec 2026</p>
+      <div class="d-short"><p class="k">In short</p><p>I built MATLAB thermal models to size a 75-channel copper cold plate for a 2 kW chip, validated them with Fluent CFD, and found a design with 31% lower predicted thermal resistance and 70% less pumping power.</p></div>
+      <div class="d-mob">
+        <ul class="d-mob-ro"><li><span class="v">31%</span><span class="l">lower thermal resistance than the 0.0075 K/W baseline (predicted)</span></li><li><span class="v">70%</span><span class="l">less plate pumping power, with 66% less flow</span></li><li><span class="v">within 4%</span><span class="l">model vs Fluent, pressure drop and heat transfer coefficient</span></li></ul>
+        <p class="d-mob-meta"><b>Thermal modeling, CFD validation and design sweeps</b> · Sep 2026 to Dec 2026<br><span>Tools: MATLAB, ANSYS Fluent, Thermal resistance networks, Conjugate heat transfer CFD, Parametric sweeps</span></p>
+        
+      </div>
+      <div class="d-grid">
+        <div class="d-main">
+          
+          
+          <section class="d-sec"><h2><span class="n">01</span>Project Context</h2>
+<p>AI accelerators in data centers now dissipate kilowatts per chip, and liquid cold plates carry that heat into the coolant. This Advanced Heat Transfer course project (Sep to Dec 2026) designed one for a 2 kW chip.</p>
+</section>
+<section class="d-sec"><h2><span class="n">02</span>Engineering Problem</h2>
+<p>Design a single-phase copper cold plate that carries 2 kW from the chip to the coolant, keeps the junction at or below 95°C, and beats the 0.0075 K/W baseline thermal resistance without a large pumping penalty.</p>
+<figure class="fig one" style="--nw:1371px;--a:1.4311"><a href="/assets/img/cold_plate_data_center/01_cold_plate_control_volume.webp" aria-label="Open full-size figure: Control volume: heat flows from the die through the lid and base into 75 coolant channels."><img src="/assets/img/cold_plate_data_center/01_cold_plate_control_volume.webp" alt="Control volume: heat flows from the die through the lid and base into 75 coolant channels." loading="lazy" width="1371" height="958"></a><figcaption><b>FIG.</b>Control volume: heat flows from the die through the lid and base into 75 coolant channels.</figcaption></figure>
+</section>
+<section class="d-sec"><h2><span class="n">03</span>Approach &amp; Methodology</h2>
+<ul><li>Built a MATLAB thermal-resistance model to size the channels, matching the 0.0075 K/W baseline at 1.1 kPa pressure drop with 75 copper microchannels.</li><li>Built a 2-D marching channel model that solves the flow channel by channel along its length.</li><li>Validated both models with ANSYS Fluent conjugate heat transfer CFD of one channel cell.</li><li>Swept channel width and coolant conditions to find better designs.</li></ul>
+<figure class="fig one" style="--nw:1060px;--a:0.8314"><a href="/assets/img/cold_plate_data_center/02_channel_cross_section.webp" aria-label="Open full-size figure: Channel cross-section: channel and fin widths and channel depth."><img src="/assets/img/cold_plate_data_center/02_channel_cross_section.webp" alt="Channel cross-section: channel and fin widths and channel depth." loading="lazy" width="1060" height="1275"></a><figcaption><b>FIG.</b>Channel cross-section: channel and fin widths and channel depth.</figcaption></figure><figure class="fig one" style="--nw:1582px;--a:2.1465"><a href="/assets/img/cold_plate_data_center/03_fluent_midplane_temperature.webp" aria-label="Open full-size figure: Fluent mid-plane temperature along one channel, flow left to right."><img src="/assets/img/cold_plate_data_center/03_fluent_midplane_temperature.webp" alt="Fluent mid-plane temperature along one channel, flow left to right." loading="lazy" width="1582" height="737"></a><figcaption><b>FIG.</b>Fluent mid-plane temperature along one channel, flow left to right.</figcaption></figure>
+</section>
+<section class="d-sec"><h2><span class="n">04</span>Engineering Judgement &amp; Tradeoffs</h2>
+<ul><li>Narrower channels raise the heat transfer coefficient and lower thermal resistance, but they raise pressure drop. The sweep showed how far to go before pumping cost climbs.</li><li>Warmer coolant: allowing a hotter outlet means less flow is needed. That cuts pumping power and makes the waste heat more useful, as long as the junction stays under 95°C.</li></ul>
+<figure class="fig one" style="--nw:1600px;--a:2.5276"><a href="/assets/img/cold_plate_data_center/05_channel_width_sweep.webp" aria-label="Open full-size figure: Channel width sweep: narrower channels lower thermal resistance but raise pressure drop."><img src="/assets/img/cold_plate_data_center/05_channel_width_sweep.webp" alt="Channel width sweep: narrower channels lower thermal resistance but raise pressure drop." loading="lazy" width="1600" height="633"></a><figcaption><b>FIG.</b>Channel width sweep: narrower channels lower thermal resistance but raise pressure drop.</figcaption></figure>
+</section>
+<section class="d-sec"><h2><span class="n">05</span>Key Results</h2>
+<ul><li>Sized a 75-channel copper microchannel cold plate that matches the 0.0075 K/W baseline at 1.1 kPa.</li><li>Models matched Fluent within 4% on pressure drop and heat transfer coefficient.</li><li>Narrowing the channels from 0.5 to 0.3 mm cut predicted thermal resistance 31% below the baseline.</li><li>Raised the allowable coolant outlet temperature from 64°C to 69°C at the 95°C junction limit with 66% less flow, cutting plate pumping power by 70%.</li></ul>
+<figure class="fig one" style="--nw:1344px;--a:2.6880"><a href="/assets/img/cold_plate_data_center/04_model_vs_fluent_validation.webp" aria-label="Open full-size figure: Heated-face temperature along the channel: MATLAB model against Fluent."><img src="/assets/img/cold_plate_data_center/04_model_vs_fluent_validation.webp" alt="Heated-face temperature along the channel: MATLAB model against Fluent." loading="lazy" width="1344" height="500"></a><figcaption><b>FIG.</b>Heated-face temperature along the channel: MATLAB model against Fluent.</figcaption></figure>
+</section>
+<section class="d-sec"><h2><span class="n">06</span>Outcomes &amp; Takeaways</h2>
+<p>The design supports warm-water cooling and waste-heat reuse, two of the main levers for data center efficiency. Validating fast MATLAB models against CFD first made it possible to sweep many designs quickly and with confidence.</p>
+</section>
+          <section class="d-sec"><h2><span class="n">07</span>Tools &amp; Methods</h2><div class="d-tools"><span class="chip">MATLAB</span><span class="chip">ANSYS Fluent</span><span class="chip">Thermal resistance networks</span><span class="chip">Conjugate heat transfer CFD</span><span class="chip">Parametric sweeps</span></div></section>
+        </div>
+        <aside class="d-aside" aria-label="Key facts">
+          <div class="d-box">
+            <span class="k">Role</span><span class="v">Thermal modeling, CFD validation and design sweeps</span>
+            <span class="k">Dates</span><span class="v">Sep 2026 to Dec 2026</span>
+            
+            <span class="k">Tools</span>
+            <div class="chips"><span class="chip">MATLAB</span><span class="chip">ANSYS Fluent</span><span class="chip">Thermal resistance networks</span><span class="chip">Conjugate heat transfer CFD</span><span class="chip">Parametric sweeps</span></div>
+          </div>
+          
+          <ul class="d-readouts"><li><span class="v">31%</span><span class="l">lower thermal resistance than the 0.0075 K/W baseline (predicted)</span></li><li><span class="v">70%</span><span class="l">less plate pumping power, with 66% less flow</span></li><li><span class="v">within 4%</span><span class="l">model vs Fluent, pressure drop and heat transfer coefficient</span></li></ul>
+        </aside>
+      </div>
+      <nav class="work-nav" aria-label="More work">
+        <a href="/work/fsae-aero-composites/" rel="prev"><span class="k">← Previous</span><span class="t">Formula Student EV: Aerodynamics &amp; Composites</span></a>
+        <a href="/work/smallsat-panel/" rel="next" class="nx"><span class="k">Next →</span><span class="t">SmallSat Payload Equipment Panel Topology Optimization</span></a>
+      </nav>
+      <p class="work-back"><a class="btn" href="/#cold-plate">← Back to portfolio</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner mono">
+      <span>© 2026 Aditya Tushar Phadnis</span>
+      <a href="/">adityaphadnis.com</a>
+    </div>
+  </footer>
+</body>
+</html>
