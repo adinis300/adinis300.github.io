@@ -25,6 +25,14 @@ Plain HTML, CSS and JavaScript. No build step.
 
 **Resume button:** save the PDF as `assets/Aditya_Phadnis_Resume.pdf`. The button appears automatically.
 
+**Email:** change `person.email` in `content.js`. Every button, link and message reads it from there.
+
+**Recommendations:** add real quotes to `recommendations` in `content.js` as `{ quote, name, title, relationship, link }`. While the list is empty, the section and its menu link stay hidden.
+
+**Contact form:** messages go through Web3Forms to the inbox tied to `contact.web3formsKey`. Set the key to `""` to remove the form.
+
+**Visitor counts:** see them at https://adityaphadnis.goatcounter.com (page views, plus events such as `open/<id>`, `click/email` and `form/sent`). Set `analytics.goatcounter` to `""` to turn counting off.
+
 ## Preview locally
 In this folder: `python -m http.server 8000`, then open http://localhost:8000
 

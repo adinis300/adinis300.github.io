@@ -28,7 +28,7 @@ window.SITE = {
     name: "Aditya Tushar Phadnis",
     tagline:
       "Mechanical engineer focused on design, thermal, CFD and structural analysis. Master of Science in Engineering student at the University of Michigan (4.0 GPA, graduating May 2027).",
-    email: "aphadnis@umich.edu",
+    email: "aditya.tushar.phadnis@gmail.com", // the only place the email is written; every link and message reads it from here
     linkedin: "https://www.linkedin.com/in/aditya-phadnis10",
     location: "Ann Arbor, MI",
     resume: "assets/Aditya_Phadnis_Resume.pdf",
@@ -44,7 +44,7 @@ window.SITE = {
 
   about: [
     "I'm a Master of Science in Engineering (MSE) student in Mechanical Engineering at the University of Michigan (4.0 GPA, May 2027). My work centers on design, thermal, CFD and structural analysis: I have built and validated simulation models for EV battery cooling, data center cold plates and lightweight vehicle structures.",
-    "Before Michigan, I earned my B.Tech in Mechanical Engineering at IIT Roorkee, studied turbulent flows and boundary layer theory at the Technical University of Munich, and raced with IIT Roorkee Motorsports, finishing as captain of its 110+ member Formula Student electric car team. Today I run particle-tracking experiments on a robot-driven inner-ear model in the Erinin Research Group.",
+    "Before Michigan, I earned my B.Tech in Mechanical Engineering at IIT Roorkee, studied turbulent flows, boundary layer theory and spacecraft technology at the Technical University of Munich, and raced with IIT Roorkee Motorsports, finishing as captain of its 110+ member Formula Student electric car team. Today I run particle-tracking experiments on a robot-driven inner-ear model in the Erinin Research Group.",
     "I'm looking for full-time roles in design, CAE, thermal, CFD and analysis engineering, starting after I graduate in May 2027.",
   ],
 
@@ -1600,17 +1600,19 @@ window.SITE = {
       location: "Munich, Germany",
       readouts: [],
       badges: [],
-      coursework: ["Turbulent Flows", "Boundary Layer Theory"],
+      coursework: ["Turbulent Flows", "Boundary Layer Theory", "Spacecraft Technology"],
     },
   ],
 
   honors: [
     {
-      group: "Academic & Recognition",
+      group: "Academic Recognition",
       items: [
         { title: "Tau Beta Pi Engineering Honor Society", where: "University of Michigan", year: "2026" },
         { title: "Ajit Singh Yadav Memorial Proficiency Prize for academic excellence in Mechanical Engineering", where: "IIT Roorkee", year: "2024" },
         { title: "Most Electrifying Presenter Award", where: "Uttarakhand Udyog Mahotsav", year: "2023" },
+        { title: "JEE Advanced: All India Rank 2,887 of 141,699 candidates", where: "IIT entrance exam, India", year: "2021" },
+        { title: "JEE Main: All India Rank 5,293 of ~939,000 candidates (top 0.6%)", where: "National engineering entrance exam, India", year: "2021" },
       ],
     },
     {
@@ -1618,12 +1620,27 @@ window.SITE = {
       items: [
         { title: "1st Place, MathWorks Skidpad Simulation Challenge", where: "Formula Bharat", year: "2025" },
         { title: "1st Place, Vehicle Engineering Design (VED) among 52 teams", where: "Formula Bharat", year: "2024" },
-        { title: "MathWorks Modelling Award", where: "Formula Bharat", year: "2023 · 2024" },
+        { title: "MathWorks Modelling Award", where: "Formula Bharat", year: "2024" },
         { title: "1st Place, Engineering Design (Asian teams) and Cost Event (Indian teams)", where: "Formula Student UK, Silverstone", year: "2023" },
+        { title: "MathWorks Modelling Award", where: "Formula Bharat", year: "2023" },
         { title: "3rd Place, Concept Goals Management Report (national)", where: "Formula Bharat", year: "2023" },
       ],
     },
   ],
+
+  /* Recommendations: real quotes only. Leave the list empty to hide the section and its nav link.
+     Example: { quote: "...", name: "Jane Doe", title: "Senior Engineer, Company", relationship: "Managed Aditya at Company", link: "https://www.linkedin.com/in/..." } */
+  recommendations: [],
+
+  contact: {
+    heading: "Hiring for design, CAE, thermal, CFD or analysis roles?",
+    text: "I'm available for full-time roles post-graduating in May 2027. Email is the fastest way to reach me.",
+    // Web3Forms access key (public by design). Leave empty ("") to hide the contact form.
+    web3formsKey: "64df48db-756d-4794-93a3-3628e25adecc",
+  },
+
+  // GoatCounter site code (adityaphadnis.goatcounter.com). Leave empty ("") to turn visitor counting off.
+  analytics: { goatcounter: "adityaphadnis" },
 
   skills: [
     {

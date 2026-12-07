@@ -38,6 +38,14 @@
   </svg>`;
   const NEUTRAL_ICON = '<svg viewBox="0 0 32 32" fill="none" stroke="#4fd1e8" stroke-width="1.4" aria-hidden="true"><path d="M16 4 L27 10 V22 L16 28 L5 22 V10 Z"/><path d="M16 4 V16 M5 10 L16 16 L27 10" opacity=".6"/></svg>';
 
+  /* Event counter; does nothing if GoatCounter is off or blocked */
+  function track(path, title) {
+    try {
+      const g = window.goatcounter;
+      if (g && typeof g.count === "function") g.count({ path, title: title || path, event: true });
+    } catch (e) { /* never break the page over analytics */ }
+  }
+
   const SIZES = window.IMG_SIZES || {};
   const coverOf = (it) => (it.cover === false ? null : it.cover || `covers/${it.id}`);
   const videoTag = (v, label, sm) =>
@@ -75,9 +83,7 @@
       <a class="btn primary email-btn" href="mailto:${esc(p.email)}">${ICON.mail}Email</a>
       <a class="btn" href="${esc(p.linkedin)}" target="_blank" rel="noopener">${ICON.in}LinkedIn</a>`;
     const cells = S.stats.map((s) => `<td><span class="tb-label">${esc(s.label)}</span><span class="tb-value">${esc(s.value)}</span></td>`).join("");
-    $("#title-block").innerHTML = `<tbody>
-      <tr class="tb-head"><td colspan="4">TITLE BLOCK · <span>A. T. PHADNIS</span> · MECHANICAL ENGINEERING</td></tr>
-      <tr class="tb-row">${cells}</tr></tbody>`;
+    $("#title-block").innerHTML = `<tbody><tr class="tb-row">${cells}</tr></tbody>`;
     // The Resume button appears automatically once assets/Aditya_Phadnis_Resume.pdf exists.
     fetch(p.resume, { method: "HEAD" })
       .then((r) => {
@@ -162,39 +168,79 @@
         if (chip) chip.focus({ preventScroll: true });
       }
     });
+    $("#projects").addEventListener("click", (ev) => {
+      const t = ev.target.closest(".grp-toggle");
+      if (!t) return;
+      const body = document.getElementById(t.getAttribute("aria-controls"));
+      setGroup(body, body.dataset.state !== "open", true);
+    });
     drawProjects();
   }
   let lastSkill = "";
   const usesSkill = (it, s) => (it.tools || []).some((t) => t.toLowerCase() === s.toLowerCase());
+  /* Collapsible groups ("Featured", "More projects"): the whole header row is a toggle button */
+  const grpHead = (label, n, body) =>
+    `<button class="grp-toggle" aria-expanded="true" aria-controls="${body}"><span class="pm" aria-hidden="true">−</span><span class="lbl">${label}</span> <span class="n">${n}</span></button>`;
+  function setGroup(body, open, animate) {
+    const btn = $(`.grp-toggle[aria-controls="${body.id}"]`);
+    if (btn) {
+      btn.setAttribute("aria-expanded", open);
+      $(".pm", btn).textContent = open ? "−" : "+";
+    }
+    body.dataset.state = open ? "open" : "shut";
+    body.inert = !open;
+    clearTimeout(body._t);
+    if (!animate || reduceMotion) {
+      body.classList.remove("anim");
+      body.classList.toggle("shut", !open);
+      body.style.height = open ? "" : "0px";
+      return;
+    }
+    const full = body.scrollHeight;
+    body.classList.add("anim");
+    body.style.height = (body.classList.contains("shut") ? 0 : body.offsetHeight) + "px";
+    body.classList.remove("shut");
+    void body.offsetHeight; // start the transition from the current height
+    body.style.height = (open ? full : 0) + "px";
+    body._t = setTimeout(() => {
+      body.classList.remove("anim");
+      if (body.dataset.state === "open") body.style.height = "";
+      else body.classList.add("shut");
+    }, 320);
+  }
   function drawProjects() {
     $$(".filter").forEach((x) => x.setAttribute("aria-pressed", !skill && x.dataset.filter === category));
     const fh = $("#featured-head"), mh = $("#more-head"), fc = $("#featured-cards"), mc = $("#more-cards");
+    const fb = $("#featured-body"), mb = $("#more-body");
     const sa = $("#skill-active");
     let list;
     if (skill) {
       list = ITEMS.filter((it) => usesSkill(it, skill));
       sa.hidden = false;
       sa.innerHTML = `Used <b>${esc(skill)}</b> · ${list.length} item${list.length === 1 ? "" : "s"}<button aria-label="Clear skill filter">✕</button>`;
-      fh.hidden = true; fc.hidden = true; fc.innerHTML = "";
+      fh.hidden = true; fb.hidden = true; fc.innerHTML = "";
       mh.hidden = false;
-      mh.innerHTML = `Work using ${esc(skill)} <span class="n">${list.length}</span>`;
+      mh.innerHTML = grpHead(`Work using ${esc(skill)}`, list.length, "more-body");
       mc.innerHTML = list.map(card).join("");
     } else if (category === "All") {
       sa.hidden = true;
-      fh.hidden = false; fc.hidden = false; mh.hidden = false;
-      fh.innerHTML = `Featured <span class="n">${PROJECTS.filter((p) => p.featured).length}</span>`;
-      mh.innerHTML = `More projects <span class="n">${PROJECTS.filter((p) => !p.featured).length}</span>`;
+      fh.hidden = false; fb.hidden = false; mh.hidden = false;
+      fh.innerHTML = grpHead("Featured", PROJECTS.filter((p) => p.featured).length, "featured-body");
+      mh.innerHTML = grpHead("More projects", PROJECTS.filter((p) => !p.featured).length, "more-body");
       fc.innerHTML = PROJECTS.filter((p) => p.featured).map(card).join("");
       mc.innerHTML = PROJECTS.filter((p) => !p.featured).map(card).join("");
       list = PROJECTS;
     } else {
       sa.hidden = true;
       list = [...PROJECTS, ...S.research].filter((p) => (p.tags || []).includes(category));
-      fh.hidden = true; fc.hidden = true; fc.innerHTML = "";
+      fh.hidden = true; fb.hidden = true; fc.innerHTML = "";
       mh.hidden = false;
-      mh.innerHTML = `${esc(category)} <span class="n">${list.length}</span>`;
+      mh.innerHTML = grpHead(esc(category), list.length, "more-body");
       mc.innerHTML = list.map(card).join("");
     }
+    // a filter always shows its results: open any group that was collapsed
+    setGroup(fb, true, false);
+    setGroup(mb, true, false);
     $("#no-match").hidden = list.length > 0;
     $$("#projects .card").forEach((c) => c.classList.add("in"));
     bindVideos($("#projects"));
@@ -266,12 +312,41 @@
       $("#projects").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
+  function renderRecs() {
+    const R = S.recommendations || [];
+    if (!R.length) {
+      // nothing to show: remove the section and its nav link entirely
+      $("#recommendations").remove();
+      $("#nav-recs").remove();
+      return;
+    }
+    $("#recs").innerHTML = R.map(
+      (r) => `<figure class="rec reveal">
+        <blockquote>“${esc(r.quote)}”</blockquote>
+        <figcaption>
+          <b>${esc(r.name)}</b>
+          ${r.title ? `<span class="rt">${esc(r.title)}</span>` : ""}
+          ${r.relationship ? `<span class="rt">${esc(r.relationship)}</span>` : ""}
+          ${r.link ? `<a class="rl" href="${esc(r.link)}" target="_blank" rel="noopener">${ICON.in}LinkedIn</a>` : ""}
+        </figcaption>
+      </figure>`
+    ).join("");
+  }
+  /* Section numbers and alternating backgrounds follow the sections that are actually shown */
+  function numberSections() {
+    $$("main > section.section").forEach((sec, i) => {
+      const idx = $(".sec-head .idx", sec);
+      if (idx) idx.textContent = `${String(i + 1).padStart(2, "0")} /`;
+      sec.classList.toggle("alt", i % 2 === 0);
+    });
+  }
   function renderContact() {
     const p = S.person;
+    const C = S.contact || {};
     $("#contact-body").innerHTML = `${BRK}
       <div>
-        <h3>Hiring for design, CAE, thermal, CFD or analysis roles?</h3>
-        <p>I'm available for full-time roles starting after I graduate in May 2027. Email is the fastest way to reach me.</p>
+        <h3>${esc(C.heading)}</h3>
+        <p>${esc(C.text)}</p>
       </div>
       <div class="contact-actions">
         <a class="btn primary" href="mailto:${esc(p.email)}">${ICON.mail}<span class="sub">${esc(p.email)}</span></a>
@@ -279,6 +354,86 @@
         <span class="loc">${esc(p.location)}</span>
       </div>`;
     $("#year").textContent = new Date().getFullYear();
+    if (C.web3formsKey) contactForm(C.web3formsKey, p.email);
+  }
+
+  /* Contact form: sends to Web3Forms as JSON, no page reload */
+  function contactForm(key, email) {
+    $("#contact-body").insertAdjacentHTML(
+      "afterend",
+      `<form class="cform reveal" id="cform">
+        <p class="cform-head">Or send a message</p>
+        <div class="cform-row">
+          <label>Name<input name="name" type="text" required maxlength="120" autocomplete="name"></label>
+          <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+        </div>
+        <label>Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cform-foot">
+          <button class="btn primary" type="submit">Send</button>
+          <p class="cform-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>`
+    );
+    const f = $("#cform"), field = (n) => f.elements.namedItem(n), btn = $("button[type=submit]", f), status = $(".cform-status", f);
+    f.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      if (!f.reportValidity()) return;
+      const data = {
+        access_key: key,
+        subject: "New message from adityaphadnis.com",
+        from_name: "Portfolio site",
+        name: field("name").value.trim(),
+        email: field("email").value.trim(),
+        message: field("message").value.trim(),
+      };
+      if (field("botcheck").checked) data.botcheck = true;
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      status.className = "cform-status";
+      status.textContent = "";
+      let ok = false;
+      try {
+        const r = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(data),
+        });
+        const j = await r.json().catch(() => ({}));
+        ok = r.ok && j.success !== false;
+      } catch (e) {
+        ok = false;
+      }
+      btn.disabled = false;
+      btn.textContent = "Send";
+      if (ok) {
+        f.reset();
+        status.classList.add("ok");
+        status.textContent = "Thanks, I'll get back to you soon.";
+        track("form/sent", "Contact form sent");
+      } else {
+        status.classList.add("err");
+        status.innerHTML = `Something went wrong. Please email me directly at <a href="mailto:${esc(email)}">${esc(email)}</a>.`;
+      }
+    });
+  }
+
+  /* ---------------- Visitor counts (GoatCounter: no cookies, no banner) ---------------- */
+  function analytics() {
+    const code = S.analytics && S.analytics.goatcounter;
+    if (!code) return;
+    const sc = document.createElement("script");
+    sc.async = true;
+    sc.src = "https://gc.zgo.at/count.js";
+    sc.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+    document.head.appendChild(sc);
+    document.addEventListener("click", (ev) => {
+      const a = ev.target.closest("a[href]");
+      if (!a) return;
+      const h = a.getAttribute("href");
+      const name = h.startsWith("mailto:") ? "email" : /linkedin\.com/i.test(h) ? "linkedin" : /github\.com/i.test(h) ? "github" : /resume/i.test(h) ? "resume" : "";
+      if (name) track("click/" + name, a.textContent.trim() || name);
+    });
   }
 
   /* =====================================================================
@@ -383,6 +538,7 @@
     panel.focus({ preventScroll: true });
     bindVideos(modal);
     document.title = `${it.title} · Aditya Phadnis`;
+    track("open/" + it.id, it.title);
     if (push) {
       history.pushState({ item: id }, "", "#" + id);
       openedByPush = true;
@@ -634,7 +790,10 @@
   renderLeadership();
   renderEducation();
   renderSkills();
+  renderRecs();
   renderContact();
+  numberSections();
+  analytics();
   bindVideos();
   reveal();
   nav();

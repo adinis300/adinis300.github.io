@@ -44,25 +44,25 @@
         <span></span><span></span>
       </button>
       <nav id="nav-links" class="nav-links" aria-label="Sections">
-        <a href="#about">About</a>
+        <a href="#about">About me</a>
         <a href="#experience">Experience</a>
         <a href="#research">Research</a>
         <a href="#projects">Projects</a>
         <a href="#leadership">Leadership</a>
         <a href="#education">Education</a>
         <a href="#skills">Skills</a>
+        <a href="#recommendations" id="nav-recs">Recommendations</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- HERO: drawing title block -->
+    <!-- HERO -->
     <section class="hero" aria-label="Introduction">
       <canvas class="flow" id="flow" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
         <div class="hero-left">
-          <p class="mono eyebrow">DWG NO. AP-2027 · SHEET 1 OF 1</p>
           <h1 id="hero-name"></h1>
           <p class="hero-tag" id="hero-tag"></p>
           <div class="hero-actions" id="hero-actions"></div>
@@ -73,18 +73,17 @@
             <img id="hero-photo" alt="Portrait of Aditya Phadnis" width="768" height="1024">
             <i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i>
           </div>
-          <figcaption class="mono">FIG. 01 · ANN ARBOR, MI</figcaption>
         </figure>
       </div>
     </section>
 
     <section id="about" class="section alt">
       <div class="wrap">
-        <header class="sec-head"><h2><span class="idx">01 /</span>About</h2></header>
+        <header class="sec-head"><h2><span class="idx">01 /</span>About me</h2></header>
         <div class="about-grid">
           <div class="about-text" id="about-text"></div>
-          <div class="frame fill reveal">
-            <img src="assets/img/profile/lake-sm.webp" alt="Aditya outdoors by a lake" loading="lazy" width="640" height="480">
+          <div class="frame fill portrait reveal">
+            <img src="assets/img/profile/car-sm.webp" srcset="assets/img/profile/car-sm.webp 480w, assets/img/profile/car.webp 722w" sizes="(max-width: 960px) 90vw, 380px" alt="Aditya working on the IIT Roorkee Motorsports electric car" loading="lazy" width="480" height="640">
           </div>
         </div>
       </div>
@@ -111,10 +110,10 @@
           <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
           <div class="skill-active" id="skill-active" hidden></div>
         </div>
-        <h3 class="sub-head" id="featured-head">Featured</h3>
-        <div class="cards" id="featured-cards"></div>
-        <h3 class="sub-head" id="more-head">More projects</h3>
-        <div class="cards" id="more-cards"></div>
+        <h3 class="sub-head grp" id="featured-head"></h3>
+        <div class="grp-body" id="featured-body"><div class="cards" id="featured-cards"></div></div>
+        <h3 class="sub-head grp" id="more-head"></h3>
+        <div class="grp-body" id="more-body"><div class="cards" id="more-cards"></div></div>
         <p class="empty mono" id="no-match" hidden>Nothing in this category yet.</p>
       </div>
     </section>
@@ -128,7 +127,7 @@
 
     <section id="education" class="section">
       <div class="wrap">
-        <header class="sec-head"><h2><span class="idx">06 /</span>Education &amp; Honors</h2></header>
+        <header class="sec-head"><h2><span class="idx">06 /</span>Education</h2></header>
         <div class="edu-grid" id="edu"></div>
         <h3 class="sub-head" id="honors-head">Honors &amp; Awards</h3>
         <div class="honor-groups" id="honors"></div>
@@ -143,9 +142,16 @@
       </div>
     </section>
 
+    <section id="recommendations" class="section">
+      <div class="wrap">
+        <header class="sec-head"><h2><span class="idx">08 /</span>Recommendations</h2></header>
+        <div class="recs" id="recs"></div>
+      </div>
+    </section>
+
     <section id="contact" class="section">
       <div class="wrap">
-        <header class="sec-head"><h2><span class="idx">08 /</span>Contact</h2></header>
+        <header class="sec-head"><h2><span class="idx">09 /</span>Contact</h2></header>
         <div class="contact-body" id="contact-body"></div>
       </div>
     </section>
