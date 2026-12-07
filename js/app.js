@@ -38,14 +38,26 @@
   </svg>`;
   const NEUTRAL_ICON = '<svg viewBox="0 0 32 32" fill="none" stroke="#4fd1e8" stroke-width="1.4" aria-hidden="true"><path d="M16 4 L27 10 V22 L16 28 L5 22 V10 Z"/><path d="M16 4 V16 M5 10 L16 16 L27 10" opacity=".6"/></svg>';
 
+  const SIZES = window.IMG_SIZES || {};
   const coverOf = (it) => (it.cover === false ? null : it.cover || `covers/${it.id}`);
-  function mediaFrame(it, { sm = true, video = false, cls = "" } = {}) {
-    if (video && it.video) {
-      return `<div class="frame ${cls} ${it.video.fit === "cover" ? "fill" : ""}"><video muted loop playsinline preload="none" poster="${src(it.video.poster, sm)}" data-autoplay aria-label="${esc(it.title)} video"><source src="assets/img/${esc(it.video.src)}" type="video/mp4"></video></div>`;
+  const videoTag = (v, label, sm) =>
+    `<video muted loop playsinline preload="none" poster="${src(v.poster, sm)}" data-autoplay aria-label="${esc(label)} video" style="object-position:${esc(v.pos || "50% 50%")}"><source src="assets/img/${esc(v.src)}" type="video/mp4"></video>`;
+  /* Card / timeline media: one 16:10 frame. AI covers are labeled as illustrations. */
+  function mediaFrame(it, { sm = true } = {}) {
+    if (it.cardVideo && it.video) {
+      return `<div class="frame ${it.video.fit === "cover" ? "fill" : ""}">${videoTag(it.video, it.title, sm)}</div>`;
     }
     const c = coverOf(it);
-    if (!c) return `<div class="frame ${cls}" style="padding:0">${NEUTRAL}</div>`;
-    return `<div class="frame ${cls}" style="padding:0"><img src="${src(c, sm)}" alt="${esc(it.title)}" loading="lazy" width="640" height="400"></div>`;
+    if (!c) return `<div class="frame" style="padding:0">${NEUTRAL}</div>`;
+    const alt = it.coverAI || it.title;
+    return `<div class="frame fill"><img src="${src(c, sm)}" alt="${esc(alt)}" loading="lazy" width="640" height="400" style="object-position:${esc(it.coverPos || "50% 50%")}"></div>`;
+  }
+  /* Top of the detail view: real media only (never the AI illustrations), shown uncropped. */
+  function detailHero(it) {
+    if (it.video) return `<div class="d-hero">${videoTag(it.video, it.title, false)}</div>`;
+    if (it.coverAI) return "";
+    const c = coverOf(it);
+    return c ? `<div class="d-hero"><img src="${src(c)}" alt="${esc(it.title)}"></div>` : "";
   }
   const readoutsHTML = (r, cls = "readouts") =>
     r && r.length ? `<ul class="${cls}">${r.map((x) => `<li><span class="v">${esc(x.value)}</span><span class="l">${esc(x.label)}</span></li>`).join("")}</ul>` : "";
@@ -100,7 +112,7 @@
             ${readoutsHTML(e.readouts)}
             <span class="open-hint">Open details →</span>
           </div>
-          ${mediaFrame(e, { video: true })}
+          ${mediaFrame(e)}
         </button></li>`
       )
       .join("");
@@ -278,15 +290,30 @@
   let lastFocus = null;
   let openedByPush = false;
 
-  const figure = (f) =>
-    `<figure class="fig"><button data-zoom="${esc(f.img)}" data-cap="${esc(f.cap)}" aria-label="Enlarge figure: ${esc(f.cap)}"><div class="frame"><img src="${src(f.img)}" alt="${esc(f.cap)}" loading="lazy"></div></button><figcaption><b>FIG.</b>${esc(f.cap)}</figcaption></figure>`;
+  const dims = (p) => SIZES[p] || [800, 500];
+  const figInner = (f) =>
+    `<button data-zoom="${esc(f.img)}" data-cap="${esc(f.cap)}" aria-label="Enlarge figure: ${esc(f.cap)}"><img src="${src(f.img)}" alt="${esc(f.cap)}" loading="lazy" width="${dims(f.img)[0]}" height="${dims(f.img)[1]}"></button><figcaption><b>FIG.</b>${esc(f.cap)}</figcaption>`;
+  function single(f) {
+    const [w, h] = dims(f.img);
+    return `<figure class="fig one" style="--nw:${w}px;--a:${(w / h).toFixed(4)}">${figInner(f)}</figure>`;
+  }
+  function pair(list) {
+    const a = list.map((f) => dims(f.img)[0] / dims(f.img)[1]);
+    // a very tall image never sits beside a wide one
+    if (list.length !== 2 || Math.max(...a) / Math.min(...a) > 2.2) return list.map(single).join("");
+    const H = Math.min(270, ...list.map((f) => dims(f.img)[1])); // equal height, never upscaled
+    const max = Math.round(H * (a[0] + a[1]) + 16);
+    return `<div class="fig-row" style="--rowmax:${max}px">${list
+      .map((f, i) => `<figure class="fig" style="--a:${a[i].toFixed(4)};--nw:${dims(f.img)[0]}px">${figInner(f)}</figure>`)
+      .join("")}</div>`;
+  }
   function blocks(body) {
     return body
       .map((b) => {
         if (typeof b === "string") return `<p>${b}</p>`;
         if (Array.isArray(b)) return `<ul>${b.map((li) => `<li>${li}</li>`).join("")}</ul>`;
-        if (b.imgs) return `<div class="fig-row">${b.imgs.map(figure).join("")}</div>`;
-        if (b.img) return figure(b);
+        if (b.imgs) return pair(b.imgs);
+        if (b.img) return single(b);
         return "";
       })
       .join("");
@@ -315,9 +342,13 @@
       <h2 class="d-title" id="modal-title">${esc(it.title)}</h2>
       <p class="d-org">${esc(it.org)}${it.location ? " · " + esc(it.location) : ""}</p>
       <div class="d-short"><p class="k">In short</p><p>${esc(it.inShort || it.summary)}</p></div>
+      <div class="d-mob">
+        ${ro.length ? `<ul class="d-mob-ro">${ro.map((x) => `<li><span class="v">${esc(x.value)}</span><span class="l">${esc(x.label)}</span></li>`).join("")}</ul>` : ""}
+        <p class="d-mob-meta"><b>${esc(it.role || it.title)}</b> · ${esc(it.dates)}<br><span>Tools: ${(it.tools || []).map(esc).join(", ")}</span></p>
+      </div>
       <div class="d-grid">
         <div class="d-main">
-          ${mediaFrame(it, { sm: false, video: true })}
+          ${detailHero(it)}
           ${it.callout ? `<div class="callout"><p class="k">${esc(it.callout.label)}</p><p class="t">"${esc(it.callout.title)}"</p><p>${esc(it.callout.where)}</p><p>Authors: ${esc(it.callout.authors)}</p></div>` : ""}
           ${secs.map((s, i) => `<section class="d-sec"><h3><span class="n">${n(i)}</span>${esc(s.h)}</h3>${blocks(s.body)}</section>`).join("")}
           ${toolsSec}
@@ -512,8 +543,80 @@
     $$("main section[id]").forEach((s) => io.observe(s));
   }
 
+  /* ---------------- Hero: faint CFD-style particle traces (flow past a cylinder) ---------------- */
+  function flowField() {
+    const cv = $("#flow");
+    if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext("2d");
+    let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 0, parts = [], running = false, raf = 0;
+    const U = 0.6;
+    function vel(x, y) {
+      const dx = x - cx, dy = y - cy, r2 = dx * dx + dy * dy;
+      if (r2 < R * R) return null;
+      const r4 = r2 * r2, R2 = R * R;
+      return [U * (1 - (R2 * (dx * dx - dy * dy)) / r4), (-U * 2 * R2 * dx * dy) / r4];
+    }
+    const seed = (p, anywhere) => {
+      p.x = anywhere ? Math.random() * W : -20 - Math.random() * 80;
+      p.y = Math.random() * H;
+      p.life = 400 + Math.random() * 600;
+      return p;
+    };
+    function size() {
+      const r = cv.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const wide = W > 900;
+      cx = wide ? W * 0.74 : W * 0.7; cy = H * (wide ? 0.45 : 0.22); R = Math.min(W, H) * (wide ? 0.2 : 0.16);
+      const n = Math.round(Math.min(220, (W * H) / 5200));
+      parts = Array.from({ length: n }, () => seed({}, true));
+    }
+    function drawStatic() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(79,209,232,.55)"; ctx.lineWidth = 1;
+      for (let k = 0; k < 34; k++) {
+        let x = -10, y = (H * (k + 0.5)) / 34;
+        ctx.beginPath(); ctx.moveTo(x, y);
+        for (let i = 0; i < 900 && x < W + 10; i++) {
+          const v = vel(x, y); if (!v) break;
+          x += v[0] * 2; y += v[1] * 2; ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+    function step() {
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0,0,0,.035)";
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = "rgba(79,209,232,.8)"; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (const p of parts) {
+        const v = vel(p.x, p.y);
+        if (!v || p.x > W + 20 || --p.life < 0) { seed(p, false); continue; }
+        const nx = p.x + v[0] * 1.4, ny = p.y + v[1] * 1.4;
+        ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny);
+        p.x = nx; p.y = ny;
+      }
+      ctx.stroke();
+      if (running) raf = requestAnimationFrame(step);
+    }
+    const start = () => { if (!running && !reduceMotion) { running = true; raf = requestAnimationFrame(step); } };
+    const stop = () => { running = false; cancelAnimationFrame(raf); };
+    size();
+    if (reduceMotion) drawStatic();
+    let t;
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { size(); if (reduceMotion) drawStatic(); }, 200); });
+    if ("IntersectionObserver" in window) new IntersectionObserver((e) => (e[0].isIntersecting ? start() : stop())).observe(cv);
+    else start();
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  }
+
   /* ---------------- Boot ---------------- */
   renderHero();
+  flowField();
   renderAbout();
   renderTimeline();
   renderResearch();

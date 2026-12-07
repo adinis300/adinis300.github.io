@@ -56,20 +56,20 @@ window.SITE = {
   experience: [
     {
       id: "rowship",
+      coverAI: "Illustration of generic two-part casting molds",
       code: "EXP-01",
       title: "Mechanical Engineering Intern",
       org: "Rowship Venture Studio",
       dates: "May 2026 to Aug 2026",
       location: "Ann Arbor, MI",
       logo: null,
-      cover: false, // confidential: neutral graphic, no images
       role: "Product design, prototyping and testing",
       summary:
         "Owned design, prototyping and testing of an adhesive-free, suction-based nasal dilator, working with the founders.",
       inShort:
         "Startup internship: I owned the design, prototyping and testing of an adhesive-free, suction-based nasal dilator. I built the molds and casting process, chose the final cup geometry and documented the work behind the patent filing.",
       readouts: [],
-      tools: ["3D printing", "Silicone casting", "Vacuum degassing", "Mold design", "Prototype testing"],
+      tools: ["Onshape", "3D printing", "GD&T", "Silicone casting", "Vacuum degassing", "Mold design", "Prototype testing"],
       sections: [
         {
           h: "Context & Scope",
@@ -118,13 +118,14 @@ window.SITE = {
       location: "Gujarat, India (Remote)",
       logo: "01_logos/org_deploynxt",
       video: { src: "deploynxt/01_petal_opening_loop.mp4", poster: "deploynxt/02_petal_opening_poster", fit: "cover" },
+      cardVideo: true,
       role: "Mechanism design, kinematics and FEA",
       summary:
         "Designed deployable mechanism concepts for a petal-style solar array that stows compactly and opens in a controlled, synchronized motion.",
       inShort:
         "Product design internship: I modeled deployable petal mechanisms in SolidWorks, verified sequencing and interference-free motion with kinematic studies, and refined the petal structure with FEA.",
       readouts: [],
-      tools: ["SolidWorks", "Kinematic studies", "FEA", "Planetary gears", "Cam-slot linkages", "DFM/DFA"],
+      tools: ["SolidWorks", "Kinematic studies", "FEA", "GD&T", "Planetary gears", "Cam-slot linkages", "DFM/DFA"],
       sections: [
         {
           h: "Context & Scope",
@@ -169,18 +170,14 @@ window.SITE = {
           h: "Engineering Considerations",
           body: [
             "I compared the options on backlash, cam wear, assembly complexity and reliability for high-cycle outdoor use. A slotted hub needs no separate stop for each petal, but it is costly to machine and adds resisting torque once a petal reaches the end of its slot. Gearing spreads the motion evenly and lets the gear ratio manage motor torque.",
-            {
-              imgs: [
-                { img: "deploynxt/05_petal_fea_deformation", cap: "First petal design: deformation under load, before the rib was added." },
-                { img: "deploynxt/09_hexagonal_petal_cad", cap: "Hexagonal petal CAD." },
-              ],
-            },
+            { img: "deploynxt/05_petal_fea_deformation", cap: "First petal design: deformation under load, before the rib was added." },
           ],
         },
       ],
     },
     {
       id: "khageshvara-aviation-technology",
+      coverAI: "Illustration of a V-tail UAV with distributed propellers",
       code: "EXP-03",
       title: "Aerodynamics Engineer Intern",
       org: "Khageshvara Aviation Technology",
@@ -232,12 +229,7 @@ window.SITE = {
               "Short-period and phugoid modes damp within ~1 s; roll and Dutch roll modes within 0.5 s.",
               "Recommended wing dihedral to fix the marginal spiral mode.",
             ],
-            {
-              imgs: [
-                { img: "khageshvara_uav/04_pitching_moment_vs_alpha", cap: "Pitching moment falls with angle of attack after the CG move, the sign of static stability." },
-                { img: "khageshvara_uav/05_stability_plots", cap: "Stability plots for the revised layout." },
-              ],
-            },
+            { img: "khageshvara_uav/04_pitching_moment_vs_alpha", cap: "Pitching moment falls with angle of attack after the CG move, the sign of static stability." },
           ],
         },
         {
@@ -251,6 +243,7 @@ window.SITE = {
     },
     {
       id: "forbes-marshall",
+      coverAI: "Illustration of a steam pipeline with a separator and gauges",
       code: "EXP-04",
       title: "Thermal Research Intern",
       org: "Forbes Marshall",
@@ -319,13 +312,14 @@ window.SITE = {
       org: "University of Michigan",
       dates: "Aug 2025 to Present",
       location: "Ann Arbor, MI",
-      video: { src: "erinin_research/05_ur5e_arm_moving_loop.mp4", poster: "erinin_research/06_ur5e_arm_poster" },
+      video: { src: "erinin_research/05_ur5e_arm_moving_loop.mp4", poster: "erinin_research/06_ur5e_arm_poster", fit: "cover", pos: "50% 14%" },
+      cardVideo: true,
       role: "Research Associate: experiments, automation and fixtures",
       tags: ["Experimental"],
       summary:
         "Run particle-tracking experiments on a robot-rotated, clear inner-ear canal model to study particle motion in positional vertigo.",
       inShort:
-        "Experimental fluids research: I automate a UR5e robot arm and camera to rotate a clear inner-ear canal model, track the particles inside, and produce data that validates CFD of the canal.",
+        "Experimental fluids research: I automate a UR5e robot arm and camera to rotate a clear inner-ear canal model, track the particles inside, and produce data that validates CFD simulations.",
       readouts: [{ value: "APS DFD 2026", label: "conference talk (co-author)" }],
       tools: ["MATLAB", "UR5e robot arm", "FLIR camera", "Particle tracking", "Fixture design"],
       callout: {
@@ -355,7 +349,7 @@ window.SITE = {
             [
               "Run particle-tracking experiments on the rotating canal model.",
               "Automate the UR5e robot arm and a FLIR camera in MATLAB to run repeatable elbow and wrist rotation sweeps.",
-              "Track particles with MATLAB cross-correlation, producing experimental data to validate diverging-channel CFD.",
+              "Track particles with MATLAB cross-correlation, producing experimental data to validate CFD simulations.",
               "Design and fabricate custom mounts and fixtures that improve camera alignment and particle tracking accuracy.",
             ],
             { img: "erinin_research/02_canal_and_camera_on_arm", cap: "Canal model and camera mounted together on the arm, so the camera rotates with the canal." },
@@ -418,7 +412,6 @@ window.SITE = {
               "Ran tension benchmarks: a single crack, and symmetric and asymmetric double cracks.",
               "Studied the effect of the length scale parameter and of mesh size on the force response.",
             ],
-            { img: "phase_field_thesis/04_custom_element_workflow", cap: "Workflow for converting a standard model to the custom phase-field element." },
           ],
         },
         {
@@ -442,8 +435,8 @@ window.SITE = {
             ],
             {
               imgs: [
-                { img: "phase_field_thesis/05_single_crack_damage_field-crop", cap: "Single crack: the damage field grows straight across the specimen." },
-                { img: "phase_field_thesis/10_asymmetric_double_crack_path-crop", cap: "Asymmetric double crack: the two cracks turn and join." },
+                { img: "phase_field_thesis/05_single_crack_damage_field", cap: "Single crack: the damage field grows straight across the specimen." },
+                { img: "phase_field_thesis/10_asymmetric_double_crack_path", cap: "Asymmetric double crack: the two cracks turn and join." },
               ],
             },
           ],
@@ -498,7 +491,6 @@ window.SITE = {
           body: [
             "On the previous car, cells overheated. Formula Student rules cap cell temperature at 60°C, so the new pack had to stay below that for a full 22 km endurance race.",
             "The new accumulator holds 756 cells (126 in series, 6 in parallel, 8.4 kWh). It is air cooled, and air can only reach the cells through the gaps between modules. The motor and inverter also needed a liquid loop that keeps coolant entering them at or below 50°C.",
-            { img: "fsae_powertrain_thermal/05_cooling_air_path", cap: "Cooling air enters the pack through the openings between modules." },
           ],
         },
         {
@@ -582,7 +574,7 @@ window.SITE = {
         { value: "30%", label: "structural mass cut vs the previous car" },
         { value: "within 7%", label: "Fluent vs measured wind tunnel forces" },
       ],
-      tools: ["ANSYS Fluent", "ANSYS ACP", "SolidWorks", "3D printing", "Composite manufacturing", "Wind tunnel testing", "Vacuum bagging", "Aero maps"],
+      tools: ["ANSYS Fluent", "ANSYS ACP", "SolidWorks", "3D printing", "Composite manufacturing", "Laser cutting", "Wind tunnel testing", "Vacuum bagging", "Aero maps"],
       sections: [
         {
           h: "Project Context",
@@ -624,12 +616,7 @@ window.SITE = {
               "Aero maps one parameter at a time: varying each attitude separately kept the number of runs practical while still covering what matters for lap time.",
               "Composites: carbon fiber takes more effort to build, but it delivered the mass saving while meeting stiffness and safety targets.",
             ],
-            {
-              imgs: [
-                { img: "fsae_aero_composites/33_composites_bodywork_wood_plug", cap: "Wooden plug used to make the bodywork mold." },
-                { img: "fsae_aero_composites/36_composites_carbon_bodywork_finished", cap: "Finished carbon fiber bodywork." },
-              ],
-            },
+            { img: "fsae_aero_composites/36_composites_carbon_bodywork_finished", cap: "Finished carbon fiber bodywork." },
           ],
         },
         {
@@ -661,6 +648,7 @@ window.SITE = {
 
     {
       id: "cold-plate",
+      coverAI: "Illustration of a copper microchannel cold plate on a chip",
       code: "PRJ-03",
       featured: 3,
       title: "AI Data Center Chip Cooling Cold Plate Design",
@@ -709,7 +697,7 @@ window.SITE = {
             {
               imgs: [
                 { img: "cold_plate_data_center/02_channel_cross_section", cap: "Channel cross-section: channel and fin widths and channel depth." },
-                { img: "cold_plate_data_center/03_fluent_midplane_temperature-crop", cap: "Fluent mid-plane temperature along one channel, flow left to right." },
+                { img: "cold_plate_data_center/03_fluent_midplane_temperature", cap: "Fluent mid-plane temperature along one channel, flow left to right." },
               ],
             },
           ],
@@ -911,6 +899,7 @@ window.SITE = {
 
     {
       id: "rail-section",
+      coverAI: "Illustration of a spot-welded thin-walled steel rail section",
       code: "PRJ-06",
       featured: 6,
       title: "Thin-Walled Rail Section Mass Optimization",
@@ -922,7 +911,7 @@ window.SITE = {
       summary:
         "Cut the cross-section area of a stamped, spot-welded steel rail 80% while meeting axial, bending and stiffness targets.",
       inShort:
-        "I took a stamped steel rail section through 10 design iterations, replaced beads with crowns to unlock 1,350 MPa steel, and cut its area 80% (2,107 to 428 sq mm) while meeting every load and manufacturing target.",
+        "I took a stamped steel rail section through 10 design iterations, replaced beads with crowns to unlock 1,350 MPa steel, and cut its area 80% (2,107 to 428 mm²) while meeting every load and manufacturing target.",
       readouts: [
         { value: "2,107 → 428 mm²", label: "section area, 80% cut" },
         { value: "498 kN", label: "axial capacity (450 kN minimum)" },
@@ -962,8 +951,8 @@ window.SITE = {
             ],
             {
               imgs: [
-                { img: "rail_section_optimization/03_beaded_iteration_section-clean", cap: "Beaded iteration: beads fight buckling but add forming stretch." },
-                { img: "rail_section_optimization/04_crowned_iteration_section-clean", cap: "Crowned iteration: similar buckling control with far less stretch." },
+                { img: "rail_section_optimization/03_beaded_iteration_section", cap: "Beaded iteration: beads fight buckling but add forming stretch." },
+                { img: "rail_section_optimization/04_crowned_iteration_section", cap: "Crowned iteration: similar buckling control with far less stretch." },
               ],
             },
           ],
@@ -983,11 +972,11 @@ window.SITE = {
           h: "Key Results",
           body: [
             [
-              "Cut section area 80% (2,107 to 428 sq mm) from the first load-compliant design over 10 iterations.",
+              "Cut section area 80% (2,107 to 428 mm²) from the first load-compliant design over 10 iterations.",
               "Met all targets: 498 kN axial (450 kN minimum), 27 kN·m bending (10 kN·m minimum) and effective Ixx of 2.006 x 10^6 mm⁴.",
               "Peak stretch of 7.8%, within the 10.4% limit for the dual-phase part, and no die lock in any of the 4 parts.",
             ],
-            { img: "rail_section_optimization/08_final_design_iteration_10-clean", cap: "Final design (iteration 10): four parts, 0.5 to 1.1 mm gauges." },
+            { img: "rail_section_optimization/08_final_design_iteration_10", cap: "Final design (iteration 10): four parts, 0.5 to 1.1 mm gauges." },
           ],
         },
         {
@@ -1001,6 +990,7 @@ window.SITE = {
 
     {
       id: "morphing-kite",
+      coverAI: "Illustration of a tethered energy-harvesting kite and its ground drum",
       code: "PRJ-07",
       title: "Multidisciplinary Optimization of Morphing Energy Harvesting Kite",
       org: "Multidisciplinary Design Optimization Course Project, University of Michigan",
@@ -1103,15 +1093,13 @@ window.SITE = {
       detailReadouts: [
         { value: "0.17 N·m", label: "peak servo torque, lowest of 4 concepts (predicted)" },
         { value: "≥ 1.58 mm", label: "parked clearance for hand use, 9 CAD cases (1.5 mm target)" },
-        { value: "0 mm³", label: "interference across a ±80° motion sweep (CAD check)" },
       ],
-      tools: ["FreeCAD", "Python", "C++", "Engineering drawings", "Linkage design", "Tolerance analysis"],
+      tools: ["FreeCAD", "Python", "C++", "Engineering drawings", "GD&T", "Linkage design", "Tolerance analysis"],
       sections: [
         {
           h: "Project Context",
           body: [
             "The goal was to switch a room light on and off from bed using the IR remote from an Arduino kit, with a 3D-printed mechanism beside the wall switch. No drilling, nothing touching the switch wiring, and the switch had to stay usable by hand.",
-            { img: "light_switch_actuator/02_front_parked_on", cap: "Front view, parked: the two fingers sit clear of the lever above and below." },
           ],
         },
         {
@@ -1128,7 +1116,7 @@ window.SITE = {
           h: "Approach & Methodology",
           body: [
             [
-              "Compared 4 drive concepts with one contact model (6 N at the lever tip, friction 0.3, three pivot depths and a range of tape thicknesses): a swing arm (at least 0.26 N·m), a rotating fork (0.34 N·m, best of more than 200,000 geometries), a rack-and-pinion slider (0.13 to 0.20 N·m, with a jamming risk) and a parallelogram linkage (0.17 N·m).",
+              "Compared 4 drive concepts with one contact model; the parallelogram linkage needed the lowest servo torque.",
               "Chose the parallelogram linkage: its coupler moves without rotating, so two fingers bracket the lever and push it up or down, then return to park.",
               "Built a parametric FreeCAD model driven by a 126-parameter table, with interference, clearance and motion checks run by script.",
               "Wrote Arduino firmware with a calibration console, a ±72° push limit and a servo that switches off after each push.",
@@ -1160,7 +1148,6 @@ window.SITE = {
               "0 mm³ static interference across 19 part pairs, and no overlap through a −80° to +80° motion sweep (CAD checks).",
               "At least 1.58 mm parked clearance across 9 pivot and tape cases, against a 1.5 mm target.",
               "Repeated commands stop at least 0.75 mm short of the lever at the 72° firmware limit, so the servo never stalls against the switch.",
-              "All three firmware sketches compile for the Arduino Uno with no warnings.",
             ],
             {
               imgs: [
@@ -1258,6 +1245,7 @@ window.SITE = {
 
     {
       id: "airfoil-study",
+      coverAI: "Illustration of an airfoil with flow streamlines",
       code: "PRJ-10",
       title: "Airfoil Angle of Attack and Shape Study",
       org: "Compressible Flow Course Project, IIT Roorkee",
@@ -1322,7 +1310,7 @@ window.SITE = {
                 { img: "airfoil_study/08_lift_vs_thickness", cap: "NACA 0010-34: lift rises with thickness." },
               ],
             },
-            { img: "airfoil_study/10_mach2_contour_a-crop", cap: "Mach 2: Mach number contour showing the bow shock ahead of the airfoil." },
+            { img: "airfoil_study/10_mach2_contour_a", cap: "Mach 2: Mach number contour showing the bow shock ahead of the airfoil." },
           ],
         },
         {
@@ -1371,7 +1359,6 @@ window.SITE = {
               "Derived the wall conditions by hand and updated the wall values of stream function, vorticity and velocity separately from the interior, which fixed the lost-lid-velocity problem.",
               "Swept lid velocity from 1 to 20 m/s and compared grid sizes.",
             ],
-            { img: "lid_driven_cavity/10_solver_code", cap: "Part of the Python solver loop." },
           ],
         },
         {
@@ -1404,7 +1391,7 @@ window.SITE = {
         {
           h: "Outcomes & Takeaways",
           body: [
-            "Writing a solver from scratch showed how much depends on boundary conditions: the bug in the baseline code was entirely in how the walls were updated. A comparison with published benchmark data is the natural next validation step.",
+            "Writing a solver from scratch showed how much depends on boundary conditions: the bug in the baseline code was entirely in how the walls were updated.",
           ],
         },
       ],
@@ -1484,6 +1471,7 @@ window.SITE = {
 
     {
       id: "bulletproof-vest",
+      coverAI: "Illustration of a layered armor panel stack-up",
       code: "PRJ-13",
       title: "Design and Analysis of a Bulletproof Vest",
       org: "Engineering Analysis and Design Course Project, IIT Roorkee",
@@ -1532,7 +1520,6 @@ window.SITE = {
           h: "Engineering Judgement & Tradeoffs",
           body: [
             "The chosen graphene stack-up is the heaviest option (70.1 g against 55.6 g for the lightest). It won on a points-based ranking across weight, impact and thermal criteria, because its deformation and temperature advantages outweighed the extra mass.",
-            { img: "bulletproof_vest/08_kinetic_energy_by_stackup", cap: "Kinetic energy absorbed by each stack-up (A to D)." },
           ],
         },
         {
@@ -1543,18 +1530,13 @@ window.SITE = {
               "Selected the graphene, boron carbide and Spectra stack-up: least deformation, 0.105 mm vs 0.195 mm for the Kevlar-based design.",
               "It also ran coolest in steady-state thermal analysis: 25.1°C average vs 32°C to 35°C for the others.",
             ],
-            {
-              imgs: [
-                { img: "bulletproof_vest/07_deformation_by_stackup", cap: "Inner-layer deformation by stack-up: C (chosen) is lowest." },
-                { img: "bulletproof_vest/09_temperature_contour", cap: "Steady-state temperature contour on the vest." },
-              ],
-            },
+            { img: "bulletproof_vest/09_temperature_contour", cap: "Steady-state temperature contour on the vest." },
           ],
         },
         {
           h: "Outcomes & Takeaways",
           body: [
-            "My only explicit dynamics project: it showed how to compare materials on several criteria at once instead of simply picking the strongest layer.",
+            "It showed how to compare materials on several criteria at once instead of simply picking the strongest layer.",
           ],
         },
       ],
@@ -1624,9 +1606,9 @@ window.SITE = {
 
   honors: [
     {
-      group: "Academic",
+      group: "Academic & Recognition",
       items: [
-        { title: "Tau Beta Pi Engineering Honor Society", where: "University of Michigan", year: "UMich" },
+        { title: "Tau Beta Pi Engineering Honor Society", where: "University of Michigan", year: "2026" },
         { title: "Ajit Singh Yadav Memorial Proficiency Prize for academic excellence in Mechanical Engineering", where: "IIT Roorkee", year: "2024" },
         { title: "Most Electrifying Presenter Award", where: "Uttarakhand Udyog Mahotsav", year: "2023" },
       ],
@@ -1646,11 +1628,11 @@ window.SITE = {
   skills: [
     {
       group: "Design & Simulation",
-      items: ["CATIA", "SolidWorks", "Onshape", "NX", "ANSYS Workbench", "ANSYS Fluent", "ANSYS Mechanical", "ANSYS ACP", "ANSYS CFX", "Abaqus", "Simulink", "CarSim", "XFLR5", "VSPAero"],
+      items: ["SolidWorks", "Onshape", "ANSYS Workbench", "ANSYS Fluent", "ANSYS Mechanical", "ANSYS ACP", "Abaqus", "Simulink", "XFLR5", "VSPAero"],
     },
     {
       group: "Fabrication",
-      items: ["Composite manufacturing", "3D printing", "GD&T", "Engineering drawings", "DFM/DFA", "CNC machining", "Laser cutting", "Lathe"],
+      items: ["Composite manufacturing", "3D printing", "GD&T", "Engineering drawings", "DFM/DFA", "Laser cutting"],
     },
     { group: "Programming", items: ["Python", "C++", "Fortran", "MATLAB", "NumPy"] },
   ],
