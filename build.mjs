@@ -102,11 +102,12 @@ const readouts = (r, cls) =>
   r && r.length ? `<ul class="${cls}">${r.map((x) => `<li><span class="v">${esc(x.value)}</span><span class="l">${esc(x.label)}</span></li>`).join("")}</ul>` : "";
 
 /* ---- per-page share images (assets/og/<id>.jpg, made by build_og.py) ----
-   Source: the item's real cover if the site has one, otherwise its first real figure.
+   Source: the item's ogImage if set in content.js, else its real cover, else a landscape video poster, else its first real figure.
    AI covers are never used. Items with no images at all (Rowship) keep assets/share.jpg. */
 const exists = (f) => fs.existsSync(path.join(ROOT, f));
 const ogLabel = (it) => (kindOf(it) === "Experience" ? `${it.title}, ${it.org}` : it.title);
 function ogSource(it) {
+  if (it.ogImage && exists(`assets/img/${it.ogImage}.webp`)) return `assets/img/${it.ogImage}.webp`; // chosen in content.js
   if (!it.coverAI && it.cover !== false && exists(`assets/img/${it.cover || `covers/${it.id}`}.webp`)) return `assets/img/${it.cover || `covers/${it.id}`}.webp`;
   // a landscape video poster is real media and shows the project best
   if (it.video && SIZES[it.video.poster] && SIZES[it.video.poster][0] > SIZES[it.video.poster][1]) return `assets/img/${it.video.poster}.webp`;

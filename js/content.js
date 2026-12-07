@@ -14,6 +14,7 @@
     readouts        up to 2 on the card (results with a baseline only)
     detailReadouts  optional, up to 3 in the detail sidebar (defaults to readouts)
     tools           names must match the Skills list exactly to show up in the skill filter
+    ogImage         optional: image path (one of the item's real figures) for the /work/ page's share image
 
   Detail sections: each "body" is a list of blocks:
     "text"                             -> a paragraph
@@ -179,6 +180,7 @@ window.SITE = {
     },
     {
       id: "khageshvara-aviation-technology",
+      ogImage: "khageshvara_uav/09_propeller_streamlines", // figure used for this page's link-preview image
       coverAI: "Illustration of a V-tail UAV with distributed propellers",
       code: "EXP-03",
       title: "Aerodynamics Engineer Intern",
@@ -648,6 +650,7 @@ window.SITE = {
     },
     {
       id: "cold-plate",
+      ogImage: "cold_plate_data_center/03_fluent_midplane_temperature", // figure used for this page's link-preview image
       coverAI: "Illustration of a copper microchannel cold plate on a chip",
       code: "PRJ-03",
       featured: 3,
@@ -1078,6 +1081,7 @@ window.SITE = {
     },
     {
       id: "morphing-kite",
+      ogImage: "morphing_kite_mdo/12_merged_pareto_front", // figure used for this page's link-preview image
       coverAI: "Illustration of a tethered energy-harvesting kite and its ground drum",
       code: "PRJ-08",
       title: "Multidisciplinary Optimization of Morphing Energy Harvesting Kite",
@@ -1461,6 +1465,7 @@ window.SITE = {
     },
     {
       id: "bulletproof-vest",
+      ogImage: "bulletproof_vest/09_temperature_contour", // figure used for this page's link-preview image
       coverAI: "Illustration of a layered armor panel stack-up",
       code: "PRJ-13",
       title: "Design and Analysis of a Bulletproof Vest",
