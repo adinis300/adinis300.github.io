@@ -23,7 +23,7 @@ Plain HTML, CSS and JavaScript. No build step.
 
 **Skill filter:** a skill chip counts every item whose `tools` list contains exactly the same name (e.g. `"SolidWorks"`).
 
-**Resume button:** save the PDF as `assets/Aditya_Phadnis_Resume.pdf`. The button appears automatically.
+**Resume button:** save the PDF as `assets/Aditya_Phadnis_Resume.pdf`, then set `person.resume` in `content.js` to that path. The button appears automatically (nothing is requested while `person.resume` is empty).
 
 **Email:** change `person.email` in `content.js`. Every button, link and message reads it from there.
 
@@ -44,3 +44,8 @@ git commit -m "Describe the change"
 git push
 ```
 GitHub Pages updates the live site in about a minute.
+
+## Security notes
+- `index.html` and `404.html` carry a Content Security Policy. Anything new loaded from another site (a font, script or image host) must be added to it, or the browser blocks it.
+- Fonts (`assets/fonts/`) and the GoatCounter script (`js/count.js`, GoatCounter count.v5.js) are self-hosted, so no visitor data goes to Google.
+- All content text is escaped before it is shown, so writing `<b>` in `content.js` shows the characters, not bold text.

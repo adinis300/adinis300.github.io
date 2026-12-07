@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://adityaphadnis.goatcounter.com; media-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com https://adityaphadnis.goatcounter.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Aditya Phadnis · Mechanical Engineer</title>
   <meta name="description" content="Portfolio of Aditya Tushar Phadnis, Master of Science in Engineering student in Mechanical Engineering at the University of Michigan, focused on design, thermal, CFD and structural analysis. Projects, internships, research and Formula Student work.">
   <link rel="canonical" href="https://adityaphadnis.com/">
@@ -26,10 +28,25 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Structured data for search engines (not executed, so the CSP allows it) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Aditya Tushar Phadnis",
+    "url": "https://adityaphadnis.com",
+    "jobTitle": "Mechanical Engineer",
+    "sameAs": ["https://www.linkedin.com/in/aditya-phadnis10"],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Roorkee" },
+      { "@type": "CollegeOrUniversity", "name": "University of Michigan" }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -66,6 +83,7 @@
           <h1 id="hero-name"></h1>
           <p class="hero-tag" id="hero-tag"></p>
           <div class="hero-actions" id="hero-actions"></div>
+          <p class="hero-open mono" id="hero-open" hidden></p>
           <table class="title-block" id="title-block" aria-label="Quick facts"></table>
         </div>
         <figure class="hero-photo">

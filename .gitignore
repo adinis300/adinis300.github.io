@@ -1,0 +1,12 @@
+# Keep private or bulky files out of the public repo
+*.docx
+*.doc
+*.xlsx
+*.pptx
+*.pdf.bak
+.env
+*.key
+Thumbs.db
+desktop.ini
+.DS_Store
+node_modules/

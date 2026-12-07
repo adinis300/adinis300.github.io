@@ -30,8 +30,8 @@ window.SITE = {
       "Mechanical engineer focused on design, thermal, CFD and structural analysis. Master of Science in Engineering student at the University of Michigan (4.0 GPA, graduating May 2027).",
     email: "aditya.tushar.phadnis@gmail.com", // the only place the email is written; every link and message reads it from here
     linkedin: "https://www.linkedin.com/in/aditya-phadnis10",
-    location: "Ann Arbor, MI",
-    resume: "assets/Aditya_Phadnis_Resume.pdf",
+    availability: "Open to full-time roles · May 2027",
+    resume: "", // set to "assets/Aditya_Phadnis_Resume.pdf" once the PDF is in place; the Resume button then appears
     headshot: "profile/headshot",
   },
 
@@ -111,6 +111,8 @@ window.SITE = {
     },
     {
       id: "deploynxt",
+      // short quote in the detail sidebar; the link goes to the full recommendation
+      endorsement: { quote: "I believe he has strong potential as a Mechanical Design Engineer.", by: "Kunal Naik, Co-Founder, DeployNXT" },
       code: "EXP-02",
       title: "Mechanical Product Design Intern",
       org: "DeployNXT",
@@ -452,7 +454,7 @@ window.SITE = {
   ],
 
   /* ======================================================================
-     PROJECTS. "featured: n" sets the order in the Featured row.
+     PROJECTS. "featured: n" sets the order in the Featured row; the rest show in file order (newest first).
      ====================================================================== */
   projects: [
     {
@@ -550,7 +552,6 @@ window.SITE = {
         },
       ],
     },
-
     {
       id: "fsae-aero-composites",
       code: "PRJ-02",
@@ -645,7 +646,6 @@ window.SITE = {
         },
       ],
     },
-
     {
       id: "cold-plate",
       coverAI: "Illustration of a copper microchannel cold plate on a chip",
@@ -732,7 +732,6 @@ window.SITE = {
         },
       ],
     },
-
     {
       id: "smallsat-panel",
       code: "PRJ-04",
@@ -814,7 +813,6 @@ window.SITE = {
         },
       ],
     },
-
     {
       id: "starter-generator",
       code: "PRJ-05",
@@ -896,7 +894,6 @@ window.SITE = {
         },
       ],
     },
-
     {
       id: "rail-section",
       coverAI: "Illustration of a spot-welded thin-walled steel rail section",
@@ -933,7 +930,7 @@ window.SITE = {
           h: "Engineering Problem",
           body: [
             [
-              "Loads: axial capacity above 450 kN, bending above 10 kN·m and effective stiffness (Ixx) above 2.0 x 10^6 mm⁴.",
+              "Loads: axial capacity above 450 kN, bending above 10 kN·m and effective stiffness (Ixx) above 2.0 × 10⁶ mm⁴.",
               "Package: an 80 x 160 mm envelope with 15 mm weld flanges.",
               "Manufacturing: at most 3 parts per spot weld, draft of at least 6°, radii of at least 3 mm, and forming stretch within 80% of the steel's total elongation.",
             ],
@@ -973,7 +970,7 @@ window.SITE = {
           body: [
             [
               "Cut section area 80% (2,107 to 428 mm²) from the first load-compliant design over 10 iterations.",
-              "Met all targets: 498 kN axial (450 kN minimum), 27 kN·m bending (10 kN·m minimum) and effective Ixx of 2.006 x 10^6 mm⁴.",
+              "Met all targets: 498 kN axial (450 kN minimum), 27 kN·m bending (10 kN·m minimum) and effective Ixx of 2.006 × 10⁶ mm⁴.",
               "Peak stretch of 7.8%, within the 10.4% limit for the dual-phase part, and no die lock in any of the 4 parts.",
             ],
             { img: "rail_section_optimization/08_final_design_iteration_10", cap: "Final design (iteration 10): four parts, 0.5 to 1.1 mm gauges." },
@@ -987,95 +984,9 @@ window.SITE = {
         },
       ],
     },
-
-    {
-      id: "morphing-kite",
-      coverAI: "Illustration of a tethered energy-harvesting kite and its ground drum",
-      code: "PRJ-07",
-      title: "Multidisciplinary Optimization of Morphing Energy Harvesting Kite",
-      org: "Multidisciplinary Design Optimization Course Project, University of Michigan",
-      dates: "Jan 2026 to Apr 2026",
-      location: "Ann Arbor, MI",
-      tags: ["Optimization", "Aerodynamics"],
-      role: "Coupled models, sensitivity analysis and optimization",
-      summary:
-        "Built a multidisciplinary optimization framework to maximize power and cut cost for a tethered energy-harvesting kite.",
-      inShort:
-        "I built coupled MATLAB models of a tethered kite's aerodynamics, structure, tether and power, ran sampling and two optimizers, and found a predicted 12 kW, $3,000 design at 39% below baseline cost.",
-      readouts: [{ value: "$3,000 at 12 kW", label: "predicted design, 39% below baseline cost" }],
-      detailReadouts: [
-        { value: "$3,000 at 12 kW", label: "predicted design, 39% below baseline cost" },
-        { value: "~6x", label: "faster SQP solves after design-variable scaling" },
-        { value: "within 0.1%", label: "simulated annealing vs SQP optima" },
-      ],
-      tools: ["MATLAB", "SQP (fmincon)", "Simulated annealing", "Latin Hypercube sampling", "Sensitivity analysis", "Pareto analysis"],
-      sections: [
-        {
-          h: "Project Context",
-          body: [
-            "In airborne wind energy, a tethered kite flies in strong winds at altitude and pulls its tether off a ground drum to generate power. This Multidisciplinary Design Optimization course project (Jan to Apr 2026) asked how to design such a kite for the most power at the lowest cost.",
-          ],
-        },
-        {
-          h: "Engineering Problem",
-          body: [
-            "Maximize power and minimize cost across 6 design variables: chord, tether length, angle of attack, elevation angle, beam thickness and airfoil (NACA 2412, 4412 or 6412). Constraints: stress within yield with a 1.5 factor of safety, tip deflection within 10 mm, a tether tension limit and an aspect ratio of 4 to 20, at a fixed 12 m/s wind.",
-            { img: "morphing_kite_mdo/02_mdo_architecture", cap: "MDO architecture: aerodynamics, structures, tether, power and cost models and how they connect." },
-          ],
-        },
-        {
-          h: "Approach & Methodology",
-          body: [
-            [
-              "Built coupled MATLAB models: a drag polar with stall, an Euler-Bernoulli wing beam, Loyd-type tether tension and power from spool speed and tension.",
-              "Sampled 10,000 designs by Latin Hypercube to rank which variables drive power.",
-              "Optimized with Simulated Annealing and SQP (fmincon), using multi-start runs.",
-              "Scaled the design variables using the Hessian to speed up SQP.",
-              "Built weighted-sum power-cost Pareto fronts for each airfoil and merged them into one front.",
-            ],
-            {
-              imgs: [
-                { img: "morphing_kite_mdo/06_global_sensitivity_pie", cap: "Global sensitivity from 10,000 samples: elevation angle drives power most." },
-                { img: "morphing_kite_mdo/09_optimizer_convergence", cap: "Optimizer convergence for each airfoil." },
-              ],
-            },
-          ],
-        },
-        {
-          h: "Engineering Judgement & Tradeoffs",
-          body: [
-            [
-              "One-way coupling: running the models in sequence kept each evaluation fast enough for 10,000 samples and many optimizer runs. Aero-structural feedback is the next fidelity step.",
-              "Finite differences: a forward-difference step of 1e-3 stepped over noise from table look-ups that would otherwise stall SQP.",
-              "Active constraint: tip deflection, not stress, limited the span. The limit is reached near 3.45 m, so the 3.0 m baseline sits inside the feasible region.",
-            ],
-            { img: "morphing_kite_mdo/04_span_vs_deflection_constraint", cap: "Span sweep: deflection reaches its limit near 3.45 m." },
-          ],
-        },
-        {
-          h: "Key Results",
-          body: [
-            [
-              "Identified a predicted 12 kW, $3,000 design (NACA 6412, 14° angle of attack, 49.4 m tether): 9% more power and 39% lower cost than the 10.96 kW, $4,942 baseline.",
-              "Elevation angle is the top power driver, followed by angle of attack.",
-              "Simulated Annealing and SQP converged to optima within 0.1% of each other.",
-              "Scaling the design variables cut SQP solve time ~6x (1.73 to 0.30 s).",
-            ],
-            { img: "morphing_kite_mdo/12_merged_pareto_front", cap: "Merged power-cost Pareto front across the three airfoils." },
-          ],
-        },
-        {
-          h: "Outcomes & Takeaways",
-          body: [
-            "The Pareto front gives a designer clear choices instead of one answer. Next steps would be a dynamic figure-eight flight path, control, and higher-fidelity CFD and FEA.",
-          ],
-        },
-      ],
-    },
-
     {
       id: "light-switch-actuator",
-      code: "PRJ-08",
+      code: "PRJ-07",
       title: "IR-Controlled Light Switch Actuator",
       org: "Personal Project",
       dates: "Oct 2026",
@@ -1165,53 +1076,55 @@ window.SITE = {
         },
       ],
     },
-
     {
-      id: "hydrogen-tank",
-      code: "PRJ-09",
-      title: "Design of Hydrogen ICE Fuel Tank",
-      org: "Prof. Akshay Dvivedi, IIT Roorkee",
-      dates: "Aug 2023 to Nov 2023",
-      location: "Roorkee, India",
-      tags: ["Structures/FEA", "Design & Mechanisms"],
-      role: "Tank sizing, hand calculations, FEA and material selection",
+      id: "morphing-kite",
+      coverAI: "Illustration of a tethered energy-harvesting kite and its ground drum",
+      code: "PRJ-08",
+      title: "Multidisciplinary Optimization of Morphing Energy Harvesting Kite",
+      org: "Multidisciplinary Design Optimization Course Project, University of Michigan",
+      dates: "Jan 2026 to Apr 2026",
+      location: "Ann Arbor, MI",
+      tags: ["Optimization", "Aerodynamics"],
+      role: "Coupled models, sensitivity analysis and optimization",
       summary:
-        "Sized a 350 bar hydrogen tank for 400 km of range and chose a carbon fiber design over steel and titanium using FEA and a decision matrix.",
+        "Built a multidisciplinary optimization framework to maximize power and cut cost for a tethered energy-harvesting kite.",
       inShort:
-        "I sized a 350 bar hydrogen tank for a 400 km range from a Simulink drive-cycle model, compared steel, titanium and carbon fiber designs with FEA, and selected a 5-layer carbon fiber laminate.",
-      readouts: [{ value: "FOS ~1.375", label: "chosen carbon fiber tank (steel design: 0.72, fails)" }],
+        "I built coupled MATLAB models of a tethered kite's aerodynamics, structure, tether and power, ran sampling and two optimizers, and found a predicted 12 kW, $3,000 design at 39% below baseline cost.",
+      readouts: [{ value: "$3,000 at 12 kW", label: "predicted design, 39% below baseline cost" }],
       detailReadouts: [
-        { value: "9.75 kg", label: "hydrogen for 400 km (~401 L at 350 bar)" },
-        { value: "FOS ~1.375", label: "chosen carbon fiber tank (steel design: 0.72, fails)" },
+        { value: "$3,000 at 12 kW", label: "predicted design, 39% below baseline cost" },
+        { value: "~6x", label: "faster SQP solves after design-variable scaling" },
+        { value: "within 0.1%", label: "simulated annealing vs SQP optima" },
       ],
-      tools: ["Simulink", "ANSYS Mechanical", "ANSYS ACP", "Hand calculations", "Decision matrix"],
+      tools: ["MATLAB", "SQP (fmincon)", "Simulated annealing", "Latin Hypercube sampling", "Sensitivity analysis", "Pareto analysis"],
       sections: [
         {
           h: "Project Context",
           body: [
-            "Hydrogen internal combustion engines need compact, safe, high-pressure fuel storage. This project at IIT Roorkee (Aug to Nov 2023) designed a tank for a passenger car, using BMW i3 vehicle parameters on the UDDS city drive cycle.",
+            "In airborne wind energy, a tethered kite flies in strong winds at altitude and pulls its tether off a ground drum to generate power. This Multidisciplinary Design Optimization course project (Jan to Apr 2026) asked how to design such a kite for the most power at the lowest cost.",
           ],
         },
         {
           h: "Engineering Problem",
           body: [
-            "How much hydrogen does 400 km of range need, and how do you hold it at 350 bar safely without a heavy tank?",
-            { img: "hydrogen_tank/02_tank_drawing", cap: "Tank drawing: cylindrical shell with hemispherical heads." },
+            "Maximize power and minimize cost across 6 design variables: chord, tether length, angle of attack, elevation angle, beam thickness and airfoil (NACA 2412, 4412 or 6412). Constraints: stress within yield with a 1.5 factor of safety, tip deflection within 10 mm, a tether tension limit and an aspect ratio of 4 to 20, at a fixed 12 m/s wind.",
+            { img: "morphing_kite_mdo/02_mdo_architecture", cap: "MDO architecture: aerodynamics, structures, tether, power and cost models and how they connect." },
           ],
         },
         {
           h: "Approach & Methodology",
           body: [
             [
-              "Built a Simulink vehicle model on the UDDS cycle to find the energy, and so the hydrogen, needed for 400 km.",
-              "Sized the tank volume at 350 bar using the Van der Waals equation.",
-              "Calculated wall thickness by hand for a steel tank (52 mm shell, 24 mm heads).",
-              "Ran static FEA on steel, titanium and carbon fiber designs. The carbon layup was 5 layers of 230 GSM woven fabric at 0/90° over a 2 mm polyethylene core, built in ANSYS ACP.",
+              "Built coupled MATLAB models: a drag polar with stall, an Euler-Bernoulli wing beam, Loyd-type tether tension and power from spool speed and tension.",
+              "Sampled 10,000 designs by Latin Hypercube to rank which variables drive power.",
+              "Optimized with Simulated Annealing and SQP (fmincon), using multi-start runs.",
+              "Scaled the design variables using the Hessian to speed up SQP.",
+              "Built weighted-sum power-cost Pareto fronts for each airfoil and merged them into one front.",
             ],
             {
               imgs: [
-                { img: "hydrogen_tank/04_simulink_vehicle_model", cap: "Simulink vehicle model driven by the UDDS cycle." },
-                { img: "hydrogen_tank/03_udds_drive_cycle", cap: "UDDS drive cycle: vehicle speed over time." },
+                { img: "morphing_kite_mdo/06_global_sensitivity_pie", cap: "Global sensitivity from 10,000 samples: elevation angle drives power most." },
+                { img: "morphing_kite_mdo/09_optimizer_convergence", cap: "Optimizer convergence for each airfoil." },
               ],
             },
           ],
@@ -1219,30 +1132,108 @@ window.SITE = {
         {
           h: "Engineering Judgement & Tradeoffs",
           body: [
-            "Titanium had the highest safety factor but carbon fiber was far lighter, so the choice came down to a weighted decision matrix that balanced mass against safety. A mesh convergence study made sure the FEA safety factors could be trusted before comparing materials.",
-            { img: "hydrogen_tank/06_mesh_convergence", cap: "Mesh convergence: the safety factor settles as elements are added." },
+            [
+              "One-way coupling: running the models in sequence kept each evaluation fast enough for 10,000 samples and many optimizer runs. Aero-structural feedback is the next fidelity step.",
+              "Finite differences: a forward-difference step of 1e-3 stepped over noise from table look-ups that would otherwise stall SQP.",
+              "Active constraint: tip deflection, not stress, limited the span. The limit is reached near 3.45 m, so the 3.0 m baseline sits inside the feasible region.",
+            ],
+            { img: "morphing_kite_mdo/04_span_vs_deflection_constraint", cap: "Span sweep: deflection reaches its limit near 3.45 m." },
           ],
         },
         {
           h: "Key Results",
           body: [
             [
-              "400 km needs 9.75 kg of hydrogen, about 401 L at 350 bar.",
-              "The steel design failed in FEA (FOS 0.72), titanium reached ~2.67 and the carbon fiber laminate ~1.375.",
-              "Selected the 5-layer carbon fiber laminate by decision matrix.",
+              "Identified a predicted 12 kW, $3,000 design (NACA 6412, 14° angle of attack, 49.4 m tether): 9% more power and 39% lower cost than the 10.96 kW, $4,942 baseline.",
+              "Elevation angle is the top power driver, followed by angle of attack.",
+              "Simulated Annealing and SQP converged to optima within 0.1% of each other.",
+              "Scaling the design variables cut SQP solve time ~6x (1.73 to 0.30 s).",
             ],
-            { img: "hydrogen_tank/07_fea_result", cap: "Static FEA safety factor plot on the tank." },
+            { img: "morphing_kite_mdo/12_merged_pareto_front", cap: "Merged power-cost Pareto front across the three airfoils." },
           ],
         },
         {
           h: "Outcomes & Takeaways",
           body: [
-            "The project connected a vehicle-level requirement (range) to component design (wall and layup), and showed that the strongest material isn't always the best choice once mass enters the decision.",
+            "The Pareto front gives a designer clear choices instead of one answer. Next steps would be a dynamic figure-eight flight path, control, and higher-fidelity CFD and FEA.",
           ],
         },
       ],
     },
-
+    {
+      id: "lid-driven-cavity",
+      code: "PRJ-09",
+      title: "Lid-Driven Cavity Flow Simulation",
+      org: "Computational Fluid Dynamics Course Project, IIT Roorkee",
+      dates: "Jan 2025 to May 2025",
+      location: "Roorkee, India",
+      tags: ["Thermal/CFD"],
+      role: "Solver development and parametric studies",
+      summary:
+        "Wrote a 2D CFD solver from scratch in Python for lid-driven cavity flow and mapped its stability and run-time limits.",
+      inShort:
+        "I wrote a vorticity-stream function CFD solver in Python, derived its wall conditions by hand, and mapped how lid speed and grid size change stability and run time.",
+      readouts: [],
+      tools: ["Python", "NumPy", "Vorticity-stream function", "SOR solver", "Finite differences"],
+      sections: [
+        {
+          h: "Project Context",
+          body: [
+            "The lid-driven cavity is a classic CFD test case: a square box of fluid whose top wall slides sideways, driving a large recirculating vortex. This CFD course project at IIT Roorkee (Jan to May 2025) built a solver for it from scratch.",
+          ],
+        },
+        {
+          h: "Engineering Problem",
+          body: [
+            "The class's baseline code lost lid velocity over time, which gave unphysical results. The solver needed correct wall conditions, and its limits on speed and grid size needed mapping.",
+          ],
+        },
+        {
+          h: "Approach & Methodology",
+          body: [
+            [
+              "Wrote a vorticity-stream function solver in Python for a 1 m x 1 m cavity on a 50 x 50 grid.",
+              "Used successive over-relaxation (SOR) for the stream function step and central differences for vorticity transport.",
+              "Derived the wall conditions by hand and updated the wall values of stream function, vorticity and velocity separately from the interior, which fixed the lost-lid-velocity problem.",
+              "Swept lid velocity from 1 to 20 m/s and compared grid sizes.",
+            ],
+          ],
+        },
+        {
+          h: "Engineering Judgement & Tradeoffs",
+          body: [
+            "Faster lids and finer grids both demand smaller time steps. Above 20 m/s the Courant number exceeds 1 and the explicit scheme goes unstable, so that set the practical speed limit. Finer grids resolve the corner eddies but cost run time steeply.",
+            {
+              imgs: [
+                { img: "lid_driven_cavity/06_runtime_vs_lid_velocity", cap: "Run time grows roughly linearly with lid velocity." },
+                { img: "lid_driven_cavity/09_runtime_vs_cells", cap: "Run time grows steeply with the number of cells." },
+              ],
+            },
+          ],
+        },
+        {
+          h: "Key Results",
+          body: [
+            [
+              "Stable solutions from 1 to 20 m/s, with the CFL limit (Courant number above 1) capping stable runs at 20 m/s.",
+              "Run time grows linearly with lid velocity and steeply with mesh size, as finer grids resolve the corner eddies.",
+            ],
+            {
+              imgs: [
+                { img: "lid_driven_cavity/02_lid_1ms", cap: "Streamlines at a lid velocity of 1 m/s." },
+                { img: "lid_driven_cavity/05_lid_20ms", cap: "Streamlines at 20 m/s, the stable limit." },
+              ],
+            },
+          ],
+        },
+        {
+          h: "Outcomes & Takeaways",
+          body: [
+            "Writing a solver from scratch showed how much depends on boundary conditions: the bug in the baseline code was entirely in how the walls were updated.",
+          ],
+        },
+      ],
+    },
     {
       id: "airfoil-study",
       coverAI: "Illustration of an airfoil with flow streamlines",
@@ -1321,82 +1312,82 @@ window.SITE = {
         },
       ],
     },
-
     {
-      id: "lid-driven-cavity",
+      id: "hydrogen-tank",
       code: "PRJ-11",
-      title: "Lid-Driven Cavity Flow Simulation",
-      org: "Computational Fluid Dynamics Course Project, IIT Roorkee",
-      dates: "Jan 2025 to May 2025",
+      title: "Design of Hydrogen ICE Fuel Tank",
+      org: "Prof. Akshay Dvivedi, IIT Roorkee",
+      dates: "Aug 2023 to Nov 2023",
       location: "Roorkee, India",
-      tags: ["Thermal/CFD"],
-      role: "Solver development and parametric studies",
+      tags: ["Structures/FEA", "Design & Mechanisms"],
+      role: "Tank sizing, hand calculations, FEA and material selection",
       summary:
-        "Wrote a 2D CFD solver from scratch in Python for lid-driven cavity flow and mapped its stability and run-time limits.",
+        "Sized a 350 bar hydrogen tank for 400 km of range and chose a carbon fiber design over steel and titanium using FEA and a decision matrix.",
       inShort:
-        "I wrote a vorticity-stream function CFD solver in Python, derived its wall conditions by hand, and mapped how lid speed and grid size change stability and run time.",
-      readouts: [],
-      tools: ["Python", "NumPy", "Vorticity-stream function", "SOR solver", "Finite differences"],
+        "I sized a 350 bar hydrogen tank for a 400 km range from a Simulink drive-cycle model, compared steel, titanium and carbon fiber designs with FEA, and selected a 5-layer carbon fiber laminate.",
+      readouts: [{ value: "FOS ~1.375", label: "chosen carbon fiber tank (steel design: 0.72, fails)" }],
+      detailReadouts: [
+        { value: "9.75 kg", label: "hydrogen for 400 km (~401 L at 350 bar)" },
+        { value: "FOS ~1.375", label: "chosen carbon fiber tank (steel design: 0.72, fails)" },
+      ],
+      tools: ["Simulink", "ANSYS Mechanical", "ANSYS ACP", "Hand calculations", "Decision matrix"],
       sections: [
         {
           h: "Project Context",
           body: [
-            "The lid-driven cavity is a classic CFD test case: a square box of fluid whose top wall slides sideways, driving a large recirculating vortex. This CFD course project at IIT Roorkee (Jan to May 2025) built a solver for it from scratch.",
+            "Hydrogen internal combustion engines need compact, safe, high-pressure fuel storage. This project at IIT Roorkee (Aug to Nov 2023) designed a tank for a passenger car, using BMW i3 vehicle parameters on the UDDS city drive cycle.",
           ],
         },
         {
           h: "Engineering Problem",
           body: [
-            "The class's baseline code lost lid velocity over time, which gave unphysical results. The solver needed correct wall conditions, and its limits on speed and grid size needed mapping.",
+            "How much hydrogen does 400 km of range need, and how do you hold it at 350 bar safely without a heavy tank?",
+            { img: "hydrogen_tank/02_tank_drawing", cap: "Tank drawing: cylindrical shell with hemispherical heads." },
           ],
         },
         {
           h: "Approach & Methodology",
           body: [
             [
-              "Wrote a vorticity-stream function solver in Python for a 1 m x 1 m cavity on a 50 x 50 grid.",
-              "Used successive over-relaxation (SOR) for the stream function step and central differences for vorticity transport.",
-              "Derived the wall conditions by hand and updated the wall values of stream function, vorticity and velocity separately from the interior, which fixed the lost-lid-velocity problem.",
-              "Swept lid velocity from 1 to 20 m/s and compared grid sizes.",
+              "Built a Simulink vehicle model on the UDDS cycle to find the energy, and so the hydrogen, needed for 400 km.",
+              "Sized the tank volume at 350 bar using the Van der Waals equation.",
+              "Calculated wall thickness by hand for a steel tank (52 mm shell, 24 mm heads).",
+              "Ran static FEA on steel, titanium and carbon fiber designs. The carbon layup was 5 layers of 230 GSM woven fabric at 0/90° over a 2 mm polyethylene core, built in ANSYS ACP.",
             ],
+            {
+              imgs: [
+                { img: "hydrogen_tank/04_simulink_vehicle_model", cap: "Simulink vehicle model driven by the UDDS cycle." },
+                { img: "hydrogen_tank/03_udds_drive_cycle", cap: "UDDS drive cycle: vehicle speed over time." },
+              ],
+            },
           ],
         },
         {
           h: "Engineering Judgement & Tradeoffs",
           body: [
-            "Faster lids and finer grids both demand smaller time steps. Above 20 m/s the Courant number exceeds 1 and the explicit scheme goes unstable, so that set the practical speed limit. Finer grids resolve the corner eddies but cost run time steeply.",
-            {
-              imgs: [
-                { img: "lid_driven_cavity/06_runtime_vs_lid_velocity", cap: "Run time grows roughly linearly with lid velocity." },
-                { img: "lid_driven_cavity/09_runtime_vs_cells", cap: "Run time grows steeply with the number of cells." },
-              ],
-            },
+            "Titanium had the highest safety factor but carbon fiber was far lighter, so the choice came down to a weighted decision matrix that balanced mass against safety. A mesh convergence study made sure the FEA safety factors could be trusted before comparing materials.",
+            { img: "hydrogen_tank/06_mesh_convergence", cap: "Mesh convergence: the safety factor settles as elements are added." },
           ],
         },
         {
           h: "Key Results",
           body: [
             [
-              "Stable solutions from 1 to 20 m/s, with the CFL limit (Courant number above 1) capping stable runs at 20 m/s.",
-              "Run time grows linearly with lid velocity and steeply with mesh size, as finer grids resolve the corner eddies.",
+              "400 km needs 9.75 kg of hydrogen, about 401 L at 350 bar.",
+              "The steel design failed in FEA (FOS 0.72), titanium reached ~2.67 and the carbon fiber laminate ~1.375.",
+              "Selected the 5-layer carbon fiber laminate by decision matrix.",
             ],
-            {
-              imgs: [
-                { img: "lid_driven_cavity/02_lid_1ms", cap: "Streamlines at a lid velocity of 1 m/s." },
-                { img: "lid_driven_cavity/05_lid_20ms", cap: "Streamlines at 20 m/s, the stable limit." },
-              ],
-            },
+            { img: "hydrogen_tank/07_fea_result", cap: "Static FEA safety factor plot on the tank." },
           ],
         },
         {
           h: "Outcomes & Takeaways",
           body: [
-            "Writing a solver from scratch showed how much depends on boundary conditions: the bug in the baseline code was entirely in how the walls were updated.",
+            "The project connected a vehicle-level requirement (range) to component design (wall and layup), and showed that the strongest material isn't always the best choice once mass enters the decision.",
           ],
         },
       ],
     },
-
     {
       id: "crash-test",
       code: "PRJ-12",
@@ -1468,7 +1459,6 @@ window.SITE = {
         },
       ],
     },
-
     {
       id: "bulletproof-vest",
       coverAI: "Illustration of a layered armor panel stack-up",
@@ -1630,11 +1620,19 @@ window.SITE = {
 
   /* Recommendations: real quotes only. Leave the list empty to hide the section and its nav link.
      Example: { quote: "...", name: "Jane Doe", title: "Senior Engineer, Company", relationship: "Managed Aditya at Company", link: "https://www.linkedin.com/in/..." } */
-  recommendations: [],
+  recommendations: [
+    {
+      quote: "As the founder, I had the opportunity to work closely with Aditya during his internship tenure at DeployNXT. He contributed to deployable mechanism design, precision motion concepts, and manufacturable assemblies, showing strong initiative and attention to practical engineering details. He is dependable, able to work independently when needed, and consistently delivered thoughtful, well-structured work, we enjoyed working with him. He was receptive to feedback and showed steady growth throughout his time with the team. I believe he has strong potential as a Mechanical Design Engineer.",
+      name: "Kunal Naik",
+      title: "Co-Founder, DeployNXT",
+      relationship: "Managed Aditya directly · LinkedIn recommendation, Feb 2026",
+      link: "https://www.linkedin.com/in/kunalnaik0013/",
+    },
+  ],
 
   contact: {
     heading: "Hiring for design, CAE, thermal, CFD or analysis roles?",
-    text: "I'm available for full-time roles post-graduating in May 2027. Email is the fastest way to reach me.",
+    text: "I'm available for full-time roles after I graduate in May 2027. Email is the fastest way to reach me.",
     // Web3Forms access key (public by design). Leave empty ("") to hide the contact form.
     web3formsKey: "64df48db-756d-4794-93a3-3628e25adecc",
   },

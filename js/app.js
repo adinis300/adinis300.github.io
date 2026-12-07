@@ -1,10 +1,22 @@
 /* Renders the page from window.SITE (js/content.js). You shouldn't need to edit this file for content changes. */
+
+/* Never run inside another site's frame (clickjacking): hide, then try to take over the top window */
+if (window.top !== window.self) {
+  document.documentElement.style.display = "none";
+  try { window.top.location.replace(window.self.location.href); } catch (e) { /* blocked: page stays hidden */ }
+}
+
 (function () {
   "use strict";
   const S = window.SITE;
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
-  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  /* Keep a number and its unit on one line: "58 °C", "450 kN", "2.0 × 10⁶ mm⁴" get non-breaking spaces */
+  const UNITS = ["kN·m", "N·m", "mm⁴", "mm²", "m/s", "K/W", "kWh", "Grms", "CFM", "rpm", "GSM", "MPa", "°C", "kN", "kW", "kg", "km", "mm", "Hz", "bar", "m", "g", "N", "W", "V", "L", "s"];
+  const UNIT_RE = new RegExp(`([\\d⁰¹²³⁴⁵⁶⁷⁸⁹]) (${UNITS.map((u) => u.replace(/[/]/g, "\\/")).join("|")})(?![A-Za-z0-9²³⁴⁶·/-])`, "g");
+  const keepUnits = (t) => t.replace(UNIT_RE, "$1\u00A0$2").replace(/(\d) ×/g, "$1\u00A0×").replace(/× (?=\d)/g, "×\u00A0");
+  /* Every piece of content goes through esc(): HTML is escaped, so pasted text can never inject markup */
+  const esc = (s) => keepUnits(String(s == null ? "" : s)).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const src = (p, sm) => `assets/img/${p}${sm ? "-sm" : ""}.webp`;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const BRK = '<i class="brk tl"></i><i class="brk tr"></i><i class="brk bl"></i><i class="brk br"></i>';
@@ -20,6 +32,7 @@
   const ICON = {
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>',
     in: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4v11H3v-11Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.6 4.77 5.98v5.48h-4v-4.86c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.26-1.87 2.57v4.94h-4v-11Z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></svg>',
     doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
   };
 
@@ -79,13 +92,17 @@
     $("#hero-tag").innerHTML = i > 0 ? `${esc(p.tagline.slice(0, i + 1))}<span class="sub">${esc(p.tagline.slice(i + 2))}</span>` : esc(p.tagline);
     $("#hero-photo").src = src(p.headshot);
     $("#hero-actions").innerHTML = `
-      <a class="btn primary resume-btn" href="${esc(p.resume)}" target="_blank" rel="noopener" hidden>${ICON.doc}Resume</a>
-      <a class="btn primary email-btn" href="mailto:${esc(p.email)}">${ICON.mail}Email</a>
+      ${p.resume ? `<a class="btn primary resume-btn" href="${esc(p.resume)}" target="_blank" rel="noopener" hidden>${ICON.doc}Resume</a>` : ""}
+      <span class="email-pair"><a class="btn primary email-btn" href="mailto:${esc(p.email)}">${ICON.mail}Email</a><button class="btn copy-btn icon" type="button" data-copy aria-label="Copy email address" title="Copy email address">${ICON.copy}<span class="cl"></span></button></span>
       <a class="btn" href="${esc(p.linkedin)}" target="_blank" rel="noopener">${ICON.in}LinkedIn</a>`;
+    if (p.availability) {
+      $("#hero-open").innerHTML = `<i class="dot" aria-hidden="true"></i>${esc(p.availability)}`;
+      $("#hero-open").hidden = false;
+    }
     const cells = S.stats.map((s) => `<td><span class="tb-label">${esc(s.label)}</span><span class="tb-value">${esc(s.value)}</span></td>`).join("");
     $("#title-block").innerHTML = `<tbody><tr class="tb-row">${cells}</tr></tbody>`;
-    // The Resume button appears automatically once assets/Aditya_Phadnis_Resume.pdf exists.
-    fetch(p.resume, { method: "HEAD" })
+    // The Resume button appears once person.resume is set and the PDF exists (no request while it is empty).
+    if (p.resume) fetch(p.resume, { method: "HEAD" })
       .then((r) => {
         if (!r.ok) return;
         $$(".resume-btn").forEach((b) => (b.hidden = false));
@@ -153,6 +170,12 @@
     $("#filters").innerHTML = ["All", ...S.filters]
       .map((f) => `<button class="filter" aria-pressed="${f === "All"}" data-filter="${esc(f)}">${esc(f)}</button>`)
       .join("");
+    // phones: fade the right edge while the filter row can still scroll sideways
+    const fl = $("#filters");
+    const edge = () => fl.classList.toggle("at-end", fl.scrollLeft + fl.clientWidth >= fl.scrollWidth - 4);
+    fl.addEventListener("scroll", edge, { passive: true });
+    window.addEventListener("resize", edge);
+    requestAnimationFrame(edge);
     $("#filters").addEventListener("click", (ev) => {
       const b = ev.target.closest(".filter");
       if (!b) return;
@@ -320,14 +343,19 @@
       $("#nav-recs").remove();
       return;
     }
+    const initials = (n) => n.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+    $("#recs").classList.toggle("single", R.length === 1);
     $("#recs").innerHTML = R.map(
       (r) => `<figure class="rec reveal">
         <blockquote>“${esc(r.quote)}”</blockquote>
         <figcaption>
-          <b>${esc(r.name)}</b>
-          ${r.title ? `<span class="rt">${esc(r.title)}</span>` : ""}
-          ${r.relationship ? `<span class="rt">${esc(r.relationship)}</span>` : ""}
-          ${r.link ? `<a class="rl" href="${esc(r.link)}" target="_blank" rel="noopener">${ICON.in}LinkedIn</a>` : ""}
+          <span class="av" aria-hidden="true">${esc(initials(r.name))}</span>
+          <span class="who">
+            <b>${esc(r.name)}</b>
+            ${r.title ? `<span class="rt">${esc(r.title)}</span>` : ""}
+            ${r.relationship ? `<span class="rt">${esc(r.relationship)}</span>` : ""}
+            ${r.link ? `<a class="rl" href="${esc(r.link)}" target="_blank" rel="noopener">${ICON.in}View on LinkedIn</a>` : ""}
+          </span>
         </figcaption>
       </figure>`
     ).join("");
@@ -349,9 +377,11 @@
         <p>${esc(C.text)}</p>
       </div>
       <div class="contact-actions">
-        <a class="btn primary" href="mailto:${esc(p.email)}">${ICON.mail}<span class="sub">${esc(p.email)}</span></a>
-        <a class="btn" href="${esc(p.linkedin)}" target="_blank" rel="noopener">${ICON.in}<span class="sub">linkedin.com/in/aditya-phadnis10</span></a>
-        <span class="loc">${esc(p.location)}</span>
+        <div class="email-row">
+          <a class="btn primary" href="mailto:${esc(p.email)}">${ICON.mail}<span class="sub addr">${esc(p.email).replace("@", "@<wbr>")}</span></a>
+          <button class="btn copy-btn" type="button" data-copy aria-label="Copy email address">${ICON.copy}<span class="cl">Copy</span></button>
+        </div>
+        <a class="btn" href="${esc(p.linkedin)}" target="_blank" rel="noopener">${ICON.in}<span class="sub wide-only">${esc(p.linkedin.replace(/^https?:\/\/(www\.)?/, ""))}</span><span class="narrow-only">LinkedIn</span></a>
       </div>`;
     $("#year").textContent = new Date().getFullYear();
     if (C.web3formsKey) contactForm(C.web3formsKey, p.email);
@@ -418,13 +448,40 @@
     });
   }
 
+  /* Copy the email address (webmail users often can't use mailto links) */
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise((ok, fail) => {
+      const ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      const done = document.execCommand("copy");
+      ta.remove();
+      done ? ok() : fail();
+    });
+  }
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-copy]");
+    if (!b) return;
+    const label = $(".cl", b);
+    if (b._orig == null) b._orig = label.textContent;
+    copyText(S.person.email).then(() => {
+      label.textContent = "Copied";
+      b.classList.add("done");
+      b.setAttribute("aria-label", "Email address copied");
+      track("click/copy-email", "Copy email");
+      clearTimeout(b._t);
+      b._t = setTimeout(() => { label.textContent = b._orig; b.classList.remove("done"); b.setAttribute("aria-label", "Copy email address"); }, 2000);
+    }).catch(() => { location.href = "mailto:" + S.person.email; });
+  });
+
   /* ---------------- Visitor counts (GoatCounter: no cookies, no banner) ---------------- */
   function analytics() {
     const code = S.analytics && S.analytics.goatcounter;
     if (!code) return;
     const sc = document.createElement("script");
     sc.async = true;
-    sc.src = "https://gc.zgo.at/count.js";
+    sc.src = "js/count.js"; // self-hosted copy of GoatCounter count.v5.js (sha384 checked)
     sc.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
     document.head.appendChild(sc);
     document.addEventListener("click", (ev) => {
@@ -465,8 +522,8 @@
   function blocks(body) {
     return body
       .map((b) => {
-        if (typeof b === "string") return `<p>${b}</p>`;
-        if (Array.isArray(b)) return `<ul>${b.map((li) => `<li>${li}</li>`).join("")}</ul>`;
+        if (typeof b === "string") return `<p>${esc(b)}</p>`;
+        if (Array.isArray(b)) return `<ul>${b.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>`;
         if (b.imgs) return pair(b.imgs);
         if (b.img) return single(b);
         return "";
@@ -484,6 +541,9 @@
     const ro = (it.detailReadouts || it.readouts || []).slice(0, 3);
     const secs = it.sections || [];
     const n = (i) => String(i + 1).padStart(2, "0");
+    const quote = it.endorsement && (S.recommendations || []).length
+      ? `<figure class="d-quote"><blockquote>“${esc(it.endorsement.quote)}”</blockquote><figcaption>${esc(it.endorsement.by)}</figcaption><a href="#recommendations" data-recs>Read full recommendation →</a></figure>`
+      : "";
     const toolsSec = `<section class="d-sec"><h3><span class="n">${n(secs.length)}</span>Tools &amp; Methods</h3><div class="d-tools">${(it.tools || []).map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div></section>`;
     return `
       <div class="d-top">
@@ -500,6 +560,7 @@
       <div class="d-mob">
         ${ro.length ? `<ul class="d-mob-ro">${ro.map((x) => `<li><span class="v">${esc(x.value)}</span><span class="l">${esc(x.label)}</span></li>`).join("")}</ul>` : ""}
         <p class="d-mob-meta"><b>${esc(it.role || it.title)}</b> · ${esc(it.dates)}<br><span>Tools: ${(it.tools || []).map(esc).join(", ")}</span></p>
+        ${quote}
       </div>
       <div class="d-grid">
         <div class="d-main">
@@ -516,6 +577,7 @@
             <span class="k">Tools</span>
             <div class="chips">${(it.tools || []).slice(0, 6).map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
           </div>
+          ${quote}
           ${readoutsHTML(ro, "d-readouts")}
           <nav class="d-nav" aria-label="More work">
             <button data-goto="${prev.id}"><span class="k">← Previous</span><span class="t">${esc(prev.title)}</span></button>
@@ -566,6 +628,13 @@
 
   modal.addEventListener("click", (ev) => {
     if (ev.target.closest("[data-close]")) return closeModal(false);
+    if (ev.target.closest("[data-recs]")) {
+      ev.preventDefault();
+      closeModal(false);
+      // wait for the history step to settle, then scroll to the full quote
+      setTimeout(() => { const r = $("#recommendations"); if (r) r.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); }, 150);
+      return;
+    }
     const g = ev.target.closest("[data-goto]");
     if (g) return go(g.dataset.goto);
     const z = ev.target.closest("[data-zoom]");
