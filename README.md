@@ -1,6 +1,6 @@
 # adityaphadnis.com
 
-Plain HTML, CSS and JavaScript. No build step.
+Plain HTML, CSS and JavaScript.
 
 ## Where things are
 - `js/content.js`: **all the text, numbers and image lists.** This is the only file you normally edit.

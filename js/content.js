@@ -69,7 +69,7 @@ window.SITE = {
       inShort:
         "Startup internship: I owned the design, prototyping and testing of an adhesive-free, suction-based nasal dilator. I built the molds and casting process, chose the final cup geometry and documented the work behind the patent filing.",
       readouts: [],
-      tools: ["Onshape", "3D printing", "GD&T", "Silicone casting", "Vacuum degassing", "Mold design", "Prototype testing"],
+      tools: ["SolidWorks", "Onshape", "3D printing", "GD&T", "Silicone casting", "Vacuum degassing", "Mold design", "Prototype testing"],
       sections: [
         {
           h: "Context & Scope",
