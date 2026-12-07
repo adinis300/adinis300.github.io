@@ -117,7 +117,7 @@ window.SITE = {
       dates: "May 2025 to Aug 2025",
       location: "Gujarat, India (Remote)",
       logo: "01_logos/org_deploynxt",
-      video: { src: "deploynxt/01_petal_opening_loop.mp4", poster: "deploynxt/02_petal_opening_poster", fit: "cover" },
+      video: { src: "deploynxt/01_petal_opening_loop.mp4", poster: "deploynxt/02_petal_opening_poster" },
       cardVideo: true,
       role: "Mechanism design, kinematics and FEA",
       summary:
@@ -158,6 +158,7 @@ window.SITE = {
               "A synchronized deployment concept with verified, interference-free motion through the full opening sequence.",
               "A stiffer petal, reached by adding a rib and then moving to a hexagonal petal design, checked with FEA.",
             ],
+            { img: "deploynxt/05_petal_fea_deformation", cap: "First petal design: deformation under load, before the rib was added." },
             {
               imgs: [
                 { img: "deploynxt/07_petal_with_rib_fea_deformation", cap: "Petal with a stiffening rib: deformation under load." },
@@ -170,7 +171,6 @@ window.SITE = {
           h: "Engineering Considerations",
           body: [
             "I compared the options on backlash, cam wear, assembly complexity and reliability for high-cycle outdoor use. A slotted hub needs no separate stop for each petal, but it is costly to machine and adds resisting torque once a petal reaches the end of its slot. Gearing spreads the motion evenly and lets the gear ratio manage motor torque.",
-            { img: "deploynxt/05_petal_fea_deformation", cap: "First petal design: deformation under load, before the rib was added." },
           ],
         },
       ],
@@ -913,7 +913,7 @@ window.SITE = {
       inShort:
         "I took a stamped steel rail section through 10 design iterations, replaced beads with crowns to unlock 1,350 MPa steel, and cut its area 80% (2,107 to 428 mm²) while meeting every load and manufacturing target.",
       readouts: [
-        { value: "2,107 → 428 mm²", label: "section area, 80% cut" },
+        { value: "80%", label: "lighter section (2,107 → 428 mm²)" },
         { value: "498 kN", label: "axial capacity (450 kN minimum)" },
       ],
       detailReadouts: [

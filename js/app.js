@@ -543,73 +543,83 @@
     $$("main section[id]").forEach((s) => io.observe(s));
   }
 
-  /* ---------------- Hero: faint CFD-style particle traces (flow past a cylinder) ---------------- */
+  /* ---------------- Hero: CFD-style streamlines bending around the headshot frame ----------------
+     Streamlines of potential flow past a cylinder, stretched into an ellipse around the photo frame.
+     Faint full lines are drawn once per frame, with slow brighter pulses travelling along them.
+     With prefers-reduced-motion, only the static lines are drawn. */
   function flowField() {
     const cv = $("#flow");
-    if (!cv || !cv.getContext) return;
+    const hero = $(".hero");
+    const body = $(".hero-photo .crop");
+    if (!cv || !cv.getContext || !body) return;
     const ctx = cv.getContext("2d");
-    let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 0, parts = [], running = false, raf = 0;
-    const U = 0.6;
-    function vel(x, y) {
-      const dx = x - cx, dy = y - cy, r2 = dx * dx + dy * dy;
-      if (r2 < R * R) return null;
-      const r4 = r2 * r2, R2 = R * R;
-      return [U * (1 - (R2 * (dx * dx - dy * dy)) / r4), (-U * 2 * R2 * dx * dy) / r4];
-    }
-    const seed = (p, anywhere) => {
-      p.x = anywhere ? Math.random() * W : -20 - Math.random() * 80;
-      p.y = Math.random() * H;
-      p.life = 400 + Math.random() * 600;
-      return p;
-    };
-    function size() {
-      const r = cv.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let W = 0, H = 0, lines = [], running = false, raf = 0, t0 = 0;
+    function build() {
+      const r = cv.getBoundingClientRect(), b = body.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = r.width; H = r.height;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const wide = W > 900;
-      cx = wide ? W * 0.74 : W * 0.7; cy = H * (wide ? 0.45 : 0.22); R = Math.min(W, H) * (wide ? 0.2 : 0.16);
-      const n = Math.round(Math.min(220, (W * H) / 5200));
-      parts = Array.from({ length: n }, () => seed({}, true));
-    }
-    function drawStatic() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = "rgba(79,209,232,.55)"; ctx.lineWidth = 1;
-      for (let k = 0; k < 34; k++) {
-        let x = -10, y = (H * (k + 0.5)) / 34;
-        ctx.beginPath(); ctx.moveTo(x, y);
-        for (let i = 0; i < 900 && x < W + 10; i++) {
-          const v = vel(x, y); if (!v) break;
-          x += v[0] * 2; y += v[1] * 2; ctx.lineTo(x, y);
+      const cx = b.left - r.left + b.width / 2, cy = b.top - r.top + b.height / 2;
+      const a = (b.width / 2) * 1.18, bb = (b.height / 2) * 1.08; // ellipse just outside the frame
+      lines = [];
+      const gap = W < 700 ? 18 : 22;
+      for (let y0 = gap / 2, k = 0; y0 < H; y0 += gap, k++) {
+        // integrate in the scaled (unit-circle) space, map back to the screen
+        let xs = (-40 - cx) / a, ys = (y0 - cy) / bb;
+        if (Math.abs(ys) < 0.06) continue; // skip the stagnation line
+        const pts = [];
+        const wob = 6 * Math.sin(k * 1.7);
+        for (let i = 0; i < 4000; i++) {
+          const r2 = xs * xs + ys * ys;
+          if (r2 < 1.0005) break;
+          const r4 = r2 * r2;
+          let u = 1 - (xs * xs - ys * ys) / r4, v = (-2 * xs * ys) / r4;
+          const m = Math.hypot(u, v) || 1;
+          const ds = 6 / Math.max(a, bb); // ~6 px per step
+          xs += (u / m) * ds; ys += (v / m) * ds;
+          const X = cx + xs * a, Y = cy + ys * bb + wob * Math.sin(X / 260 + k);
+          pts.push(X, Y);
+          if (X > W + 40) break;
         }
-        ctx.stroke();
+        if (pts.length > 8) lines.push({ pts, len: pts.length / 2 * 6, phase: (k * 137) % 400 });
       }
     }
-    function step() {
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.fillStyle = "rgba(0,0,0,.035)";
-      ctx.fillRect(0, 0, W, H);
-      ctx.globalCompositeOperation = "source-over";
-      ctx.strokeStyle = "rgba(79,209,232,.8)"; ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (const p of parts) {
-        const v = vel(p.x, p.y);
-        if (!v || p.x > W + 20 || --p.life < 0) { seed(p, false); continue; }
-        const nx = p.x + v[0] * 1.4, ny = p.y + v[1] * 1.4;
-        ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny);
-        p.x = nx; p.y = ny;
-      }
+    function trace(l) {
+      const p = l.pts;
+      ctx.beginPath(); ctx.moveTo(p[0], p[1]);
+      for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]);
       ctx.stroke();
-      if (running) raf = requestAnimationFrame(step);
     }
-    const start = () => { if (!running && !reduceMotion) { running = true; raf = requestAnimationFrame(step); } };
+    function draw(ts) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1;
+      ctx.setLineDash([]);
+      ctx.strokeStyle = "rgba(79,209,232,.17)";
+      lines.forEach(trace);
+      if (ts == null) return;
+      const off = -((ts - t0) / 1000) * 22; // slow: ~22 px per second
+      ctx.strokeStyle = "rgba(79,209,232,.5)";
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([140, 320]);
+      lines.forEach((l) => { ctx.lineDashOffset = off + l.phase; trace(l); });
+    }
+    let last = 0;
+    function loop(ts) {
+      if (!running) return;
+      if (ts - last > 33) { draw(ts); last = ts; } // ~30 fps is plenty for slow motion
+      raf = requestAnimationFrame(loop);
+    }
+    const start = () => { if (!running && !reduceMotion) { running = true; t0 = t0 || performance.now(); raf = requestAnimationFrame(loop); } };
     const stop = () => { running = false; cancelAnimationFrame(raf); };
-    size();
-    if (reduceMotion) drawStatic();
-    let t;
-    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { size(); if (reduceMotion) drawStatic(); }, 200); });
-    if ("IntersectionObserver" in window) new IntersectionObserver((e) => (e[0].isIntersecting ? start() : stop())).observe(cv);
+    const refresh = () => { build(); draw(reduceMotion ? null : performance.now()); };
+    refresh();
+    const img = $("#hero-photo");
+    if (img && !img.complete) img.addEventListener("load", refresh, { once: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    let tm;
+    window.addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(refresh, 150); });
+    if ("IntersectionObserver" in window) new IntersectionObserver((e) => (e[0].isIntersecting ? start() : stop())).observe(hero);
     else start();
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   }
