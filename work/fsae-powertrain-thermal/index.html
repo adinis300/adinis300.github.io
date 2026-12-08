@@ -6,13 +6,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://adityaphadnis.goatcounter.com; media-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com https://adityaphadnis.goatcounter.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Formula Student EV: Powertrain Thermal Management | Aditya Phadnis</title>
-  <meta name="description" content="Redesigned air cooling for a 756-cell race car battery pack after cells overheated on the previous car, and sized the motor and inverter coolant loop.">
+  <meta name="description" content="Redesigned air cooling for a 529 V, 756-cell race car HV battery pack after cells overheated on the previous car, and sized the motor and inverter coolant">
   <link rel="canonical" href="https://adityaphadnis.com/work/fsae-powertrain-thermal/">
   <meta name="theme-color" content="#0E1115">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Aditya Phadnis">
   <meta property="og:title" content="Formula Student EV: Powertrain Thermal Management | Aditya Phadnis">
-  <meta property="og:description" content="Redesigned air cooling for a 756-cell race car battery pack after cells overheated on the previous car, and sized the motor and inverter coolant loop.">
+  <meta property="og:description" content="Redesigned air cooling for a 529 V, 756-cell race car HV battery pack after cells overheated on the previous car, and sized the motor and inverter coolant">
   <meta property="og:url" content="https://adityaphadnis.com/work/fsae-powertrain-thermal/">
   <meta property="og:image" content="https://adityaphadnis.com/assets/og/fsae-powertrain-thermal.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Formula Student EV: Powertrain Thermal Management: project image with title">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Formula Student EV: Powertrain Thermal Management | Aditya Phadnis">
-  <meta name="twitter:description" content="Redesigned air cooling for a 756-cell race car battery pack after cells overheated on the previous car, and sized the motor and inverter coolant loop.">
+  <meta name="twitter:description" content="Redesigned air cooling for a 529 V, 756-cell race car HV battery pack after cells overheated on the previous car, and sized the motor and inverter coolant">
   <meta name="twitter:image" content="https://adityaphadnis.com/assets/og/fsae-powertrain-thermal.jpg">
   <meta name="twitter:image:alt" content="Formula Student EV: Powertrain Thermal Management: project image with title">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -34,7 +34,7 @@
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": "Formula Student EV: Powertrain Thermal Management",
-  "description": "Redesigned air cooling for a 756-cell race car battery pack after cells overheated on the previous car, and sized the motor and inverter coolant loop.",
+  "description": "Redesigned air cooling for a 529 V, 756-cell race car HV battery pack after cells overheated on the previous car, and sized the motor and inverter coolant",
   "url": "https://adityaphadnis.com/work/fsae-powertrain-thermal/",
   "author": {
     "@type": "Person",
@@ -60,10 +60,10 @@
       <p class="d-eyebrow">PRJ-01 · PROJECT · THERMAL/CFD</p>
       <h1 class="d-title">Formula Student EV: Powertrain Thermal Management</h1>
       <p class="d-org">IIT Roorkee Motorsports · Roorkee, India · Apr 2022 to Apr 2025</p>
-      <div class="d-short"><p class="k">In short</p><p>Cells overheated on the previous car. I redesigned the 756-cell accumulator's air cooling from a cell model and CFD, and logged data confirmed every cell stayed below the 60°C limit through endurance.</p></div>
+      <div class="d-short"><p class="k">In short</p><p>Cells overheated on the previous car. I redesigned the air cooling of the car's 529 V, 8.4 kWh, 756-cell HV battery pack (the accumulator) from a cell model and CFD, and logged data confirmed every cell stayed below the 60°C limit through endurance.</p></div>
       <div class="d-mob">
-        <ul class="d-mob-ro"><li><span class="v">&lt; 60°C</span><span class="l">every cell through endurance (FSAE limit), logged</span></li><li><span class="v">69 → 58°C</span><span class="l">predicted peak cell: no cooling vs 35 CFM per row</span></li><li><span class="v">1.1 kW</span><span class="l">predicted pack heat over a 22 km endurance race</span></li></ul>
-        <p class="d-mob-meta"><b>Battery cooling design, thermal modeling and coolant loop sizing</b> · Apr 2022 to Apr 2025<br><span>Tools: MATLAB, Simulink, ANSYS Fluent, Conjugate heat transfer CFD, Equivalent circuit cell model, Effectiveness-NTU, HPPC test data</span></p>
+        <ul class="d-mob-ro"><li><span class="v">&lt; 60°C</span><span class="l">every cell through endurance (FSAE limit), logged</span></li><li><span class="v">69 → 58°C</span><span class="l">predicted peak cell: natural convection vs 35 CFM per row</span></li><li><span class="v">1.1 kW</span><span class="l">predicted pack heat over a 22 km endurance race</span></li></ul>
+        <p class="d-mob-meta"><b>Battery cooling design, thermal modeling and coolant loop sizing</b> · Apr 2022 to Apr 2025<br><span>Tools: MATLAB, Simulink, ANSYS Fluent, ANSYS Icepak, Conjugate heat transfer CFD, Equivalent circuit cell model, Effectiveness-NTU, HPPC test data</span></p>
         
       </div>
       <div class="d-grid">
@@ -75,18 +75,18 @@
 </section>
 <section class="d-sec"><h2><span class="n">02</span>Engineering Problem</h2>
 <p>On the previous car, cells overheated. Formula Student rules cap cell temperature at 60°C, so the new pack had to stay below that for a full 22 km endurance race.</p>
-<p>The new accumulator holds 756 cells (126 in series, 6 in parallel, 8.4 kWh). It is air cooled, and air can only reach the cells through the gaps between modules. The motor and inverter also needed a liquid loop that keeps coolant entering them at or below 50°C.</p>
+<p>The new accumulator, a 529 V, 8.4 kWh HV battery pack, holds 756 cells (126 in series, 6 in parallel). It is air cooled, and air can only reach the cells through the gaps between modules. The motor and inverter also needed a liquid loop that keeps coolant entering them at or below 50°C.</p>
 </section>
 <section class="d-sec"><h2><span class="n">03</span>Approach &amp; Methodology</h2>
 <p>I built the analysis as one chain: cell test data, then pack heat, then airflow, then fans.</p>
-<ul><li>Cell heat model: fitted an equivalent circuit cell model in MATLAB/Simulink to HPPC (hybrid pulse power characterization) test data, then ran it over the endurance drive cycle.</li><li>Pack CFD: ran conjugate heat transfer CFD in ANSYS Fluent on a row of segments and swept the airflow rate to find the flow that keeps the hottest cell under 60°C.</li><li>Fans: sized the cooling fans with MATLAB/Simulink heat-load and pressure-drop models, using the 1.6 kPa pack losses from CFD.</li><li>Motor and inverter loop: built a transient Simulink model combining drive-cycle loss data, lumped thermal masses, an effectiveness-NTU radiator model and fan-curve airflow.</li></ul>
+<ul><li>Cell heat model: fitted an equivalent circuit cell model in MATLAB/Simulink to HPPC (hybrid pulse power characterization) test data, then ran it over the endurance drive cycle.</li><li>Pack CFD: ran conjugate heat transfer CFD on a row of segments (ANSYS Icepak on the earlier car; ANSYS Fluent with the k-omega SST model and mesh independence studies on the later car) and swept the airflow rate to find the flow that keeps the hottest cell under 60°C.</li><li>Fans: sized the cooling fans with MATLAB/Simulink heat-load and pressure-drop models, using the 1.6 kPa pack losses from CFD.</li><li>Motor and inverter loop: built a transient Simulink model combining drive-cycle loss data, lumped thermal masses, an effectiveness-NTU radiator model and fan-curve airflow.</li></ul>
 <div class="fig-row" style="--rowmax:802px"><figure class="fig" style="--a:1.5697;--nw:529px"><a href="/assets/img/fsae_powertrain_thermal/07_hppc_test_data.webp" aria-label="Open full-size figure: HPPC test data: current and voltage pulses used to fit the cell model."><img src="/assets/img/fsae_powertrain_thermal/07_hppc_test_data.webp" alt="HPPC test data: current and voltage pulses used to fit the cell model." loading="lazy" width="529" height="337"></a><figcaption><b>FIG.</b>HPPC test data: current and voltage pulses used to fit the cell model.</figcaption></figure><figure class="fig" style="--a:1.6929;--nw:408px"><a href="/assets/img/fsae_powertrain_thermal/08_cell_model_vs_experiment.webp" aria-label="Open full-size figure: Cell model voltage tracks the experimental discharge data."><img src="/assets/img/fsae_powertrain_thermal/08_cell_model_vs_experiment.webp" alt="Cell model voltage tracks the experimental discharge data." loading="lazy" width="408" height="241"></a><figcaption><b>FIG.</b>Cell model voltage tracks the experimental discharge data.</figcaption></figure></div>
 </section>
 <section class="d-sec"><h2><span class="n">04</span>Engineering Judgement &amp; Tradeoffs</h2>
 <ul><li>Airflow vs pressure drop: more air lowers cell temperature but raises pack pressure drop and fan load. The sweep found the flow that keeps the hottest cell under the limit instead of simply pushing the most air.</li><li>Fan choice: the fans had to deliver that flow against the CFD pressure loss while fitting a small frontal area behind the pack.</li><li>Model cost: the pack CFD used a steady, averaged heat load and the symmetry of each row to keep run times practical, while the cell model carried the transient behavior.</li><li>Radiator: chose an off-the-shelf radiator core by simulation, picking the most effective option with the smallest frontal area.</li></ul>
 </section>
 <section class="d-sec"><h2><span class="n">05</span>Key Results</h2>
-<ul><li>Every cell stayed below the 60°C FSAE limit across endurance, confirmed by logged data from the car.</li><li>Cell model: 1.1 kW of pack heat (1.47 W per cell) predicted over the 22 km endurance race, and a 69°C peak cell temperature without cooling.</li><li>CFD airflow sweep set 35 CFM per row, for a predicted 58°C peak cell temperature.</li><li>Motor and inverter loop sized for 1.9 kW of average losses, with the radiator core and 24 V pumps (1.05 bar at 7.5 L/min) selected from pressure-drop calculations for a 50°C inlet.</li><li>Won the MathWorks Modelling Award at Formula Bharat 2023 for the powertrain thermal model.</li></ul>
+<ul><li>Every cell stayed below the 60°C FSAE limit across endurance, confirmed by logged data from the car.</li><li>Cell model: 1.1 kW of pack heat (1.47 W per cell) predicted over the 22 km endurance race, and a 69°C peak cell temperature under natural convection.</li><li>CFD airflow sweep set 35 CFM per row, for a predicted 58°C peak cell temperature.</li><li>Motor and inverter loop sized for 1.9 kW of average losses, with the radiator core and 24 V pumps (1.05 bar at 7.5 L/min) selected from pressure-drop calculations for a 50°C inlet.</li><li>Won the MathWorks Modelling Award at Formula Bharat 2023 for the powertrain thermal model.</li></ul>
 <div class="fig-row" style="--rowmax:976px"><figure class="fig" style="--a:1.6884;--nw:569px"><a href="/assets/img/fsae_powertrain_thermal/10_cell_temperature_natural_convection.webp" aria-label="Open full-size figure: Without forced cooling, cell temperature climbs through the race toward 69°C."><img src="/assets/img/fsae_powertrain_thermal/10_cell_temperature_natural_convection.webp" alt="Without forced cooling, cell temperature climbs through the race toward 69°C." loading="lazy" width="569" height="337"></a><figcaption><b>FIG.</b>Without forced cooling, cell temperature climbs through the race toward 69°C.</figcaption></figure><figure class="fig" style="--a:1.8680;--nw:566px"><a href="/assets/img/fsae_powertrain_thermal/11_temperature_and_pressure_vs_airflow.webp" aria-label="Open full-size figure: CFD airflow sweep: 35 CFM per row brings the peak cell to 58°C."><img src="/assets/img/fsae_powertrain_thermal/11_temperature_and_pressure_vs_airflow.webp" alt="CFD airflow sweep: 35 CFM per row brings the peak cell to 58°C." loading="lazy" width="566" height="303"></a><figcaption><b>FIG.</b>CFD airflow sweep: 35 CFM per row brings the peak cell to 58°C.</figcaption></figure></div>
 </section>
 <section class="d-sec"><h2><span class="n">06</span>Outcomes &amp; Takeaways</h2>
@@ -94,7 +94,7 @@
 <p>The main lesson: treat thermal design as one connected model. Test data feeds the cell model, the cell model feeds CFD, and CFD feeds the hardware choices. Checking each link before moving to the next kept the final fan and pump choices grounded.</p>
 <figure class="fig one" style="--nw:1600px;--a:1.7429"><a href="/assets/img/fsae_powertrain_thermal/01_accumulator_cell_temperature_cfd.webp" aria-label="Open full-size figure: Pack CFD at a lower-airflow case: the hottest cells sit at the downstream end of the row."><img src="/assets/img/fsae_powertrain_thermal/01_accumulator_cell_temperature_cfd.webp" alt="Pack CFD at a lower-airflow case: the hottest cells sit at the downstream end of the row." loading="lazy" width="1600" height="918"></a><figcaption><b>FIG.</b>Pack CFD at a lower-airflow case: the hottest cells sit at the downstream end of the row.</figcaption></figure>
 </section>
-          <section class="d-sec"><h2><span class="n">07</span>Tools &amp; Methods</h2><div class="d-tools"><span class="chip">MATLAB</span><span class="chip">Simulink</span><span class="chip">ANSYS Fluent</span><span class="chip">Conjugate heat transfer CFD</span><span class="chip">Equivalent circuit cell model</span><span class="chip">Effectiveness-NTU</span><span class="chip">HPPC test data</span></div></section>
+          <section class="d-sec"><h2><span class="n">07</span>Tools &amp; Methods</h2><div class="d-tools"><span class="chip">MATLAB</span><span class="chip">Simulink</span><span class="chip">ANSYS Fluent</span><span class="chip">ANSYS Icepak</span><span class="chip">Conjugate heat transfer CFD</span><span class="chip">Equivalent circuit cell model</span><span class="chip">Effectiveness-NTU</span><span class="chip">HPPC test data</span></div></section>
         </div>
         <aside class="d-aside" aria-label="Key facts">
           <div class="d-box">
@@ -102,10 +102,10 @@
             <span class="k">Dates</span><span class="v">Apr 2022 to Apr 2025</span>
             
             <span class="k">Tools</span>
-            <div class="chips"><span class="chip">MATLAB</span><span class="chip">Simulink</span><span class="chip">ANSYS Fluent</span><span class="chip">Conjugate heat transfer CFD</span><span class="chip">Equivalent circuit cell model</span><span class="chip">Effectiveness-NTU</span></div>
+            <div class="chips"><span class="chip">MATLAB</span><span class="chip">Simulink</span><span class="chip">ANSYS Fluent</span><span class="chip">ANSYS Icepak</span><span class="chip">Conjugate heat transfer CFD</span><span class="chip">Equivalent circuit cell model</span></div>
           </div>
           
-          <ul class="d-readouts"><li><span class="v">&lt; 60°C</span><span class="l">every cell through endurance (FSAE limit), logged</span></li><li><span class="v">69 → 58°C</span><span class="l">predicted peak cell: no cooling vs 35 CFM per row</span></li><li><span class="v">1.1 kW</span><span class="l">predicted pack heat over a 22 km endurance race</span></li></ul>
+          <ul class="d-readouts"><li><span class="v">&lt; 60°C</span><span class="l">every cell through endurance (FSAE limit), logged</span></li><li><span class="v">69 → 58°C</span><span class="l">predicted peak cell: natural convection vs 35 CFM per row</span></li><li><span class="v">1.1 kW</span><span class="l">predicted pack heat over a 22 km endurance race</span></li></ul>
         </aside>
       </div>
       <nav class="work-nav" aria-label="More work">

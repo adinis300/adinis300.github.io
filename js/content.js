@@ -32,7 +32,7 @@ window.SITE = {
     email: "aditya.tushar.phadnis@gmail.com", // the only place the email is written; every link and message reads it from here
     linkedin: "https://www.linkedin.com/in/aditya-phadnis10",
     availability: "Open to full-time roles · May 2027",
-    resume: "", // set to "assets/Aditya_Phadnis_Resume.pdf" once the PDF is in place; the Resume button then appears
+    resume: "assets/Aditya_Phadnis_Resume.pdf",
     headshot: "profile/headshot",
   },
 
@@ -470,19 +470,19 @@ window.SITE = {
       tags: ["Thermal/CFD"],
       role: "Battery cooling design, thermal modeling and coolant loop sizing",
       summary:
-        "Redesigned air cooling for a 756-cell race car battery pack after cells overheated on the previous car, and sized the motor and inverter coolant loop.",
+        "Redesigned air cooling for a 529 V, 756-cell race car HV battery pack after cells overheated on the previous car, and sized the motor and inverter coolant loop.",
       inShort:
-        "Cells overheated on the previous car. I redesigned the 756-cell accumulator's air cooling from a cell model and CFD, and logged data confirmed every cell stayed below the 60°C limit through endurance.",
+        "Cells overheated on the previous car. I redesigned the air cooling of the car's 529 V, 8.4 kWh, 756-cell HV battery pack (the accumulator) from a cell model and CFD, and logged data confirmed every cell stayed below the 60°C limit through endurance.",
       readouts: [
-        { value: "69 → 58°C", label: "predicted peak cell: no cooling vs 35 CFM per row" },
+        { value: "69 → 58°C", label: "predicted peak cell: natural convection vs 35 CFM per row" },
         { value: "< 60°C", label: "every cell through endurance (FSAE limit), logged" },
       ],
       detailReadouts: [
         { value: "< 60°C", label: "every cell through endurance (FSAE limit), logged" },
-        { value: "69 → 58°C", label: "predicted peak cell: no cooling vs 35 CFM per row" },
+        { value: "69 → 58°C", label: "predicted peak cell: natural convection vs 35 CFM per row" },
         { value: "1.1 kW", label: "predicted pack heat over a 22 km endurance race" },
       ],
-      tools: ["MATLAB", "Simulink", "ANSYS Fluent", "Conjugate heat transfer CFD", "Equivalent circuit cell model", "Effectiveness-NTU", "HPPC test data"],
+      tools: ["MATLAB", "Simulink", "ANSYS Fluent", "ANSYS Icepak", "Conjugate heat transfer CFD", "Equivalent circuit cell model", "Effectiveness-NTU", "HPPC test data"],
       sections: [
         {
           h: "Project Context",
@@ -494,7 +494,7 @@ window.SITE = {
           h: "Engineering Problem",
           body: [
             "On the previous car, cells overheated. Formula Student rules cap cell temperature at 60°C, so the new pack had to stay below that for a full 22 km endurance race.",
-            "The new accumulator holds 756 cells (126 in series, 6 in parallel, 8.4 kWh). It is air cooled, and air can only reach the cells through the gaps between modules. The motor and inverter also needed a liquid loop that keeps coolant entering them at or below 50°C.",
+            "The new accumulator, a 529 V, 8.4 kWh HV battery pack, holds 756 cells (126 in series, 6 in parallel). It is air cooled, and air can only reach the cells through the gaps between modules. The motor and inverter also needed a liquid loop that keeps coolant entering them at or below 50°C.",
           ],
         },
         {
@@ -503,7 +503,7 @@ window.SITE = {
             "I built the analysis as one chain: cell test data, then pack heat, then airflow, then fans.",
             [
               "Cell heat model: fitted an equivalent circuit cell model in MATLAB/Simulink to HPPC (hybrid pulse power characterization) test data, then ran it over the endurance drive cycle.",
-              "Pack CFD: ran conjugate heat transfer CFD in ANSYS Fluent on a row of segments and swept the airflow rate to find the flow that keeps the hottest cell under 60°C.",
+              "Pack CFD: ran conjugate heat transfer CFD on a row of segments (ANSYS Icepak on the earlier car; ANSYS Fluent with the k-omega SST model and mesh independence studies on the later car) and swept the airflow rate to find the flow that keeps the hottest cell under 60°C.",
               "Fans: sized the cooling fans with MATLAB/Simulink heat-load and pressure-drop models, using the 1.6 kPa pack losses from CFD.",
               "Motor and inverter loop: built a transient Simulink model combining drive-cycle loss data, lumped thermal masses, an effectiveness-NTU radiator model and fan-curve airflow.",
             ],
@@ -531,7 +531,7 @@ window.SITE = {
           body: [
             [
               "Every cell stayed below the 60°C FSAE limit across endurance, confirmed by logged data from the car.",
-              "Cell model: 1.1 kW of pack heat (1.47 W per cell) predicted over the 22 km endurance race, and a 69°C peak cell temperature without cooling.",
+              "Cell model: 1.1 kW of pack heat (1.47 W per cell) predicted over the 22 km endurance race, and a 69°C peak cell temperature under natural convection.",
               "CFD airflow sweep set 35 CFM per row, for a predicted 58°C peak cell temperature.",
               "Motor and inverter loop sized for 1.9 kW of average losses, with the radiator core and 24 V pumps (1.05 bar at 7.5 L/min) selected from pressure-drop calculations for a 50°C inlet.",
               "Won the MathWorks Modelling Award at Formula Bharat 2023 for the powertrain thermal model.",
@@ -567,13 +567,13 @@ window.SITE = {
       summary:
         "Designed the front wing, rear wing and bodywork with CFD and wind tunnel tests, and led the carbon fiber bodywork build.",
       inShort:
-        "I designed and validated the car's wings and bodywork with ANSYS Fluent and wind tunnel testing, and led carbon fiber bodywork fabrication. The car lapped 17% faster than the previous one, with 30% less structural mass.",
+        "I designed and validated the car's wings and bodywork with ANSYS Fluent and wind tunnel testing, and led carbon fiber bodywork fabrication. The car's simulated lap time was 17% lower than the previous car's, with 30% less structural mass.",
       readouts: [
-        { value: "17%", label: "lap time cut vs the previous car" },
+        { value: "17%", label: "simulated lap time cut vs the previous car" },
         { value: "30%", label: "structural mass cut vs the previous car" },
       ],
       detailReadouts: [
-        { value: "17%", label: "lap time cut vs the previous car" },
+        { value: "17%", label: "simulated lap time cut vs the previous car" },
         { value: "30%", label: "structural mass cut vs the previous car" },
         { value: "within 7%", label: "Fluent vs measured wind tunnel forces" },
       ],
@@ -582,7 +582,7 @@ window.SITE = {
         {
           h: "Project Context",
           body: [
-            "On IIT Roorkee Motorsports' electric Formula Student car, I worked on the aerodynamic package (front wing, rear wing, bodywork and undertray) and on the carbon fiber composite bodywork, from May 2022 to April 2025. The team represented India at Formula Student UK 2023 at Silverstone, taking 1st in Engineering Design among Asian teams.",
+            "On IIT Roorkee Motorsports' electric Formula Student car, I worked on the aerodynamic package (front wing, rear wing, bodywork and undertray) and on the carbon fiber composite bodywork, from April 2022 to April 2025. The team represented India at Formula Student UK 2023 at Silverstone, taking 1st in Engineering Design among Asian teams.",
           ],
         },
         {
@@ -626,9 +626,9 @@ window.SITE = {
           h: "Key Results",
           body: [
             [
-              "Cut lap time 17% versus the previous car through a better downforce-to-drag ratio.",
+              "Achieved a 17% lower simulated lap time versus the previous car through a better downforce-to-drag ratio.",
               "Cut structural mass 30% versus the previous car with carbon fiber bodywork, while meeting stiffness and FSAE safety targets.",
-              "Fluent predictions matched measured wind tunnel forces within 7% on the 3D-printed S1223 wing section.",
+              "Mesh-independent k-omega SST Fluent CFD matched measured wing forces within 7% on the 3D-printed S1223 wing section.",
               "Optimized the undertray diffuser to a peak downforce-to-drag ratio of 4.55.",
               "Built aero maps for lap-based force prediction.",
             ],
@@ -663,14 +663,14 @@ window.SITE = {
       summary:
         "Sized a copper microchannel cold plate for a 2 kW AI chip with MATLAB models, validated against ANSYS Fluent CFD.",
       inShort:
-        "I built MATLAB thermal models to size a 75-channel copper cold plate for a 2 kW chip, validated them with Fluent CFD, and found a design with 31% lower predicted thermal resistance and 70% less pumping power.",
+        "I built MATLAB thermal models to size a 75-channel copper cold plate for a 2 kW chip, validated them with Fluent CFD, and found a design with 31% lower predicted thermal resistance that can run on warmer coolant (57°C inlet instead of 52°C).",
       readouts: [
         { value: "31%", label: "lower thermal resistance than the 0.0075 K/W baseline (predicted)" },
-        { value: "70%", label: "less plate pumping power" },
+        { value: "52 → 57°C", label: "allowable coolant inlet (95°C junction limit)" },
       ],
       detailReadouts: [
         { value: "31%", label: "lower thermal resistance than the 0.0075 K/W baseline (predicted)" },
-        { value: "70%", label: "less plate pumping power, with 66% less flow" },
+        { value: "52 → 57°C", label: "allowable coolant inlet (95°C junction limit)" },
         { value: "within 4%", label: "model vs Fluent, pressure drop and heat transfer coefficient" },
       ],
       tools: ["MATLAB", "ANSYS Fluent", "Thermal resistance networks", "Conjugate heat transfer CFD", "Parametric sweeps"],
@@ -694,7 +694,7 @@ window.SITE = {
             [
               "Built a MATLAB thermal-resistance model to size the channels, matching the 0.0075 K/W baseline at 1.1 kPa pressure drop with 75 copper microchannels.",
               "Built a 2-D marching channel model that solves the flow channel by channel along its length.",
-              "Validated both models with ANSYS Fluent conjugate heat transfer CFD of one channel cell.",
+              "Validated both models with mesh-independent ANSYS Fluent conjugate heat transfer CFD of one channel cell.",
               "Swept channel width and coolant conditions to find better designs.",
             ],
             {
@@ -709,8 +709,8 @@ window.SITE = {
           h: "Engineering Judgement & Tradeoffs",
           body: [
             [
-              "Narrower channels raise the heat transfer coefficient and lower thermal resistance, but they raise pressure drop. The sweep showed how far to go before pumping cost climbs.",
-              "Warmer coolant: allowing a hotter outlet means less flow is needed. That cuts pumping power and makes the waste heat more useful, as long as the junction stays under 95°C.",
+              "Narrower channels lower thermal resistance and allow warmer inlet coolant, but they raise pressure drop: the 0.3 mm design runs at 2.7x the baseline plate pressure drop at design flow.",
+              "Warmer coolant: a higher allowable inlet temperature lets the plate run on warm water instead of chilled water, which cuts chiller and evaporative water use, as long as the junction stays under 95°C.",
             ],
             { img: "cold_plate_data_center/05_channel_width_sweep", cap: "Channel width sweep: narrower channels lower thermal resistance but raise pressure drop." },
           ],
@@ -722,7 +722,7 @@ window.SITE = {
               "Sized a 75-channel copper microchannel cold plate that matches the 0.0075 K/W baseline at 1.1 kPa.",
               "Models matched Fluent within 4% on pressure drop and heat transfer coefficient.",
               "Narrowing the channels from 0.5 to 0.3 mm cut predicted thermal resistance 31% below the baseline.",
-              "Raised the allowable coolant outlet temperature from 64°C to 69°C at the 95°C junction limit with 66% less flow, cutting plate pumping power by 70%.",
+              "Raised the allowable coolant inlet temperature from 52°C to 57°C at the 95°C junction limit (at design flow), enabling warm-water cooling that cuts chiller and evaporative water use, at 2.7x the baseline plate pressure drop.",
             ],
             { img: "cold_plate_data_center/04_model_vs_fluent_validation", cap: "Heated-face temperature along the channel: MATLAB model against Fluent." },
           ],
@@ -730,7 +730,7 @@ window.SITE = {
         {
           h: "Outcomes & Takeaways",
           body: [
-            "The design supports warm-water cooling and waste-heat reuse, two of the main levers for data center efficiency. Validating fast MATLAB models against CFD first made it possible to sweep many designs quickly and with confidence.",
+            "The design supports warm-water cooling, one of the main levers for cutting data center chiller and water use. Validating fast MATLAB models against CFD first made it possible to sweep many designs quickly and with confidence.",
           ],
         },
       ],
@@ -911,7 +911,7 @@ window.SITE = {
       summary:
         "Cut the cross-section area of a stamped, spot-welded steel rail 80% while meeting axial, bending and stiffness targets.",
       inShort:
-        "I took a stamped steel rail section through 10 design iterations, replaced beads with crowns to unlock 1,350 MPa steel, and cut its area 80% (2,107 to 428 mm²) while meeting every load and manufacturing target.",
+        "I took a stamped steel rail section through 10 design iterations, replaced beads with crowns to make ultra-high-strength steel formable, and cut its area 80% (2,107 to 428 mm²) while meeting every load and manufacturing target.",
       readouts: [
         { value: "80%", label: "lighter section (2,107 → 428 mm²)" },
         { value: "498 kN", label: "axial capacity (450 kN minimum)" },
@@ -961,7 +961,7 @@ window.SITE = {
           h: "Engineering Judgement & Tradeoffs",
           body: [
             [
-              "Beads vs crowns: switching to 3 mm crowns cut peak forming stretch from 25% to 7.8%, which unlocked 1,350 MPa steel.",
+              "Beads vs crowns: switching to 3 mm crowns cut peak forming stretch from 25% to 7.8%, which made ultra-high-strength steel formable: CR 1350Y/1700T martensitic steel (1,350 MPa yield, 1,700 MPa tensile).",
               "Gauge distribution: the top and bottom walls carry most of the stiffness, so they got 1.1 and 1.09 mm martensitic steel while the side walls dropped to 0.5 mm.",
               "Stiffness governed: effective Ixx ended just 0.3% above its target, so it, not strength, set the final gauges.",
             ],
