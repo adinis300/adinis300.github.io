@@ -66,10 +66,10 @@ window.SITE = {
       logo: null,
       role: "Product design, prototyping and testing",
       summary:
-        "Owned design, prototyping and testing of an adhesive-free, suction-based nasal dilator, working with the founders.",
+        "Owned early design, prototyping and testing of a startup's first product, an adhesive-free, suction-based nasal dilator.",
       inShort:
-        "Startup internship: I owned the design, prototyping and testing of an adhesive-free, suction-based nasal dilator. I built the molds and casting process, chose the final cup geometry and documented the work behind the patent filing.",
-      readouts: [],
+        "Startup internship: I owned early design, prototyping and testing of the company's first product, an adhesive-free, suction-based nasal dilator. I built the molds and casting process, chose the final cup geometry and documented the work behind the patent filing.",
+      readouts: [{ value: "1 in 2 → 1 in 10", label: "cast cups with dome defects" }],
       tools: ["SolidWorks", "Onshape", "3D printing", "GD&T", "Silicone casting", "Vacuum degassing", "Mold design", "Prototype testing"],
       sections: [
         {
@@ -84,8 +84,9 @@ window.SITE = {
           body: [
             [
               "Designed two-part SLA-printed casting molds, revising draft angles, vents and hard stops to fix early tearing of the cast parts.",
-              "Built a repeatable silicone casting process using pump-driven, two-stage degassing to cut trapped-air dome defects.",
+              "Refined silicone casting with pump-driven, two-stage degassing, cutting dome defects from about 1 in 2 cups to 1 in 10.",
               "Cast and compared 5 suction-cup variants and chose a 2 mm cup geometry.",
+              "Ran 10 pull tests per condition on dry, normal and oily skin, tuning cup geometry to raise pull force and hold time.",
               "Designed a 9-cup snap-fit manifold that draws suction from a squeeze bulb.",
               "Documented the design, process and test history as the engineering record supporting the company's patent filing.",
             ],
@@ -96,7 +97,7 @@ window.SITE = {
           body: [
             [
               "Final cup geometry chosen to balance skin adhesion against moldability and bonding.",
-              "A casting process the team can repeat, with far fewer trapped-air defects.",
+              "A repeatable casting process, with dome defects cut from about 1 in 2 cups to 1 in 10.",
               "Traced the final unit's vacuum loss to a missing check valve, giving a clear next design step.",
               "A complete engineering record behind the patent filing.",
             ],
@@ -482,7 +483,7 @@ window.SITE = {
         { value: "69 → 58°C", label: "predicted peak cell: natural convection vs 35 CFM per row" },
         { value: "1.1 kW", label: "predicted pack heat over a 22 km endurance race" },
       ],
-      tools: ["MATLAB", "Simulink", "ANSYS Fluent", "ANSYS Icepak", "Conjugate heat transfer CFD", "Equivalent circuit cell model", "Effectiveness-NTU", "HPPC test data"],
+      tools: ["MATLAB", "Simulink", "ANSYS Fluent", "ANSYS Icepak", "Conjugate heat transfer CFD", "Equivalent circuit cell model", "Effectiveness-NTU", "HPPC test data", "3D printing"],
       sections: [
         {
           h: "Project Context",
@@ -506,6 +507,7 @@ window.SITE = {
               "Pack CFD: ran conjugate heat transfer CFD on a row of segments (ANSYS Icepak on the earlier car; ANSYS Fluent with the k-omega SST model and mesh independence studies on the later car) and swept the airflow rate to find the flow that keeps the hottest cell under 60°C.",
               "Fans: sized the cooling fans with MATLAB/Simulink heat-load and pressure-drop models, using the 1.6 kPa pack losses from CFD.",
               "Motor and inverter loop: built a transient Simulink model combining drive-cycle loss data, lumped thermal masses, an effectiveness-NTU radiator model and fan-curve airflow.",
+              "Segment holders: designed and 3D printed FR-ABS segment holders for the HV battery pack.",
             ],
             {
               imgs: [
@@ -531,6 +533,7 @@ window.SITE = {
           body: [
             [
               "Every cell stayed below the 60°C FSAE limit across endurance, confirmed by logged data from the car.",
+              "The FR-ABS segment holders passed FSAE technical inspection.",
               "Cell model: 1.1 kW of pack heat (1.47 W per cell) predicted over the 22 km endurance race, and a 69°C peak cell temperature under natural convection.",
               "CFD airflow sweep set 35 CFM per row, for a predicted 58°C peak cell temperature.",
               "Motor and inverter loop sized for 1.9 kW of average losses, with the radiator core and 24 V pumps (1.05 bar at 7.5 L/min) selected from pressure-drop calculations for a 50°C inlet.",
@@ -577,7 +580,7 @@ window.SITE = {
         { value: "30%", label: "structural mass cut vs the previous car" },
         { value: "within 7%", label: "Fluent vs measured wind tunnel forces" },
       ],
-      tools: ["ANSYS Fluent", "ANSYS ACP", "SolidWorks", "3D printing", "Composite manufacturing", "Laser cutting", "Wind tunnel testing", "Vacuum bagging", "Aero maps"],
+      tools: ["ANSYS Fluent", "ANSYS ACP", "SolidWorks", "3D printing", "Composite manufacturing", "Laser cutting", "Wind tunnel testing", "Vacuum bagging", "Aero maps", "Topology optimization", "Epoxy adhesives", "Materials testing (UTM)"],
       sections: [
         {
           h: "Project Context",
@@ -597,10 +600,11 @@ window.SITE = {
             [
               "Airfoil: selected the Selig S1223 for its high lift-to-drag ratio at the car's low Reynolds number.",
               "CFD: designed the wings and bodywork in SolidWorks and analyzed them, and the full car, in ANSYS Fluent.",
-              "Wind tunnel: tested a 3D-printed S1223 wing section on a force balance to check the CFD.",
+              "Wind tunnel: fabricated a 3D-printed S1223 test wing and tested it on a force balance to check the CFD.",
               "Undertray: swept diffuser angles and ground clearance in Fluent.",
+              "DRS: designed the rear wing's drag reduction system (DRS) mechanism and topology-optimized its mount.",
               "Aero maps: ran Fluent sweeps of yaw, pitch, roll, ride height and steer so lap simulations use the forces the car really sees on track.",
-              "Composites: designed the layup in ANSYS ACP and built the bodywork by vacuum bagging over a plug and mold.",
+              "Composites: tested CFRP panels for stiffness and strength on a UTM to choose woven carbon fiber on an XPS foam core, designed the layup in ANSYS ACP, and built the bodywork by vacuum bagging with 3D-printed PLA molds and epoxy adhesives.",
             ],
             {
               imgs: [
@@ -630,6 +634,7 @@ window.SITE = {
               "Cut structural mass 30% versus the previous car with carbon fiber bodywork, while meeting stiffness and FSAE safety targets.",
               "Mesh-independent k-omega SST Fluent CFD matched measured wing forces within 7% on the 3D-printed S1223 wing section.",
               "Optimized the undertray diffuser to a peak downforce-to-drag ratio of 4.55.",
+              "Topology-optimized the DRS mount, cutting 400 g.",
               "Built aero maps for lap-based force prediction.",
             ],
             {
@@ -796,8 +801,8 @@ window.SITE = {
             [
               "Reduced panel mass by 44%, from 346 g to 195 g.",
               "The 4 mm design met all requirements under 12 g launch loads, with an 85.5 Hz first mode (70 Hz minimum).",
-              "Random vibration (5.57 Grms) and thermal-stress (20 W) FEA confirmed margins of safety of 0.39 and 0.19.",
-              "Co-authored a strain-gauged shaker test plan with stepped levels and abort criteria to validate the FEA results.",
+              "Random vibration (5.57 Grms) and thermal-stress (20 W) FEA gave von Mises safety margins of 0.39 and 0.19.",
+              "Co-authored a shaker test plan with 4 accelerometers, strain gauges and abort criteria to validate the FEA.",
             ],
             {
               imgs: [
@@ -853,7 +858,7 @@ window.SITE = {
               "Simplified HAL's 3D model to the internal air domain and used a quarter model by symmetry.",
               "Built a poly-hexcore mesh of about 3.9 million cells with wall inflation layers, and ran a mesh independence study.",
               "Ran conjugate heat transfer CFD in ANSYS Fluent with a realizable k-epsilon turbulence model, air properties at 3,000 m altitude and HAL's heat loads on the brushes, commutator, rotor and windings.",
-              "Simulated the stock centrifugal fan to locate the hot spots, then replaced it with an axial fan sized from fan design relations and ran a 16-case parametric sweep of axial inflow velocity.",
+              "Simulated the stock centrifugal fan to locate the hot spots, then replaced it with an axial fan sized from turbomachinery velocity triangles and ran a 16-case parametric sweep of axial inflow velocity.",
             ],
             {
               imgs: [
@@ -1324,11 +1329,11 @@ window.SITE = {
       dates: "Aug 2023 to Nov 2023",
       location: "Roorkee, India",
       tags: ["Structures/FEA", "Design & Mechanisms"],
-      role: "Tank sizing, hand calculations, FEA and material selection",
+      role: "Tank sizing, hand calculations and material selection",
       summary:
-        "Sized a 350 bar hydrogen tank for 400 km of range and chose a carbon fiber design over steel and titanium using FEA and a decision matrix.",
+        "Sized a 350 bar hydrogen tank for 400 km of range and chose a carbon fiber design over steel and titanium using the team's FEA and a decision matrix.",
       inShort:
-        "I sized a 350 bar hydrogen tank for a 400 km range from a Simulink drive-cycle model, compared steel, titanium and carbon fiber designs with FEA, and selected a 5-layer carbon fiber laminate.",
+        "I sized a 350 bar hydrogen tank for a 400 km range from a Simulink drive-cycle model, compared steel, titanium and carbon fiber designs in the team's FEA, and selected a 5-layer carbon fiber laminate.",
       readouts: [{ value: "FOS ~1.375", label: "chosen carbon fiber tank (steel design: 0.72, fails)" }],
       detailReadouts: [
         { value: "9.75 kg", label: "hydrogen for 400 km (~401 L at 350 bar)" },
@@ -1356,7 +1361,7 @@ window.SITE = {
               "Built a Simulink vehicle model on the UDDS cycle to find the energy, and so the hydrogen, needed for 400 km.",
               "Sized the tank volume at 350 bar using the Van der Waals equation.",
               "Calculated wall thickness by hand for a steel tank (52 mm shell, 24 mm heads).",
-              "Ran static FEA on steel, titanium and carbon fiber designs. The carbon layup was 5 layers of 230 GSM woven fabric at 0/90° over a 2 mm polyethylene core, built in ANSYS ACP.",
+              "Compared steel, titanium and carbon fiber designs in the team's static FEA. The carbon layup was 5 layers of 230 GSM woven fabric at 0/90° over a 2 mm polyethylene core, built in ANSYS ACP.",
             ],
             {
               imgs: [
@@ -1551,6 +1556,8 @@ window.SITE = {
     points: [
       "Led a cross-functional team of 110+ engineers to design, integrate and test a Formula Student electric race car.",
       "Directed planning, procurement and a $65,000+ budget, delivering a race-ready car on schedule and on budget.",
+      "Settled a powertrain vs vehicle dynamics trade-off, picking 10-inch wheels over a second motor on cost and timing.",
+      "Built the costed Bill of Materials (BOM) and cost models, and managed laser, waterjet and machining job shops.",
       "Secured sponsorships from partners including Tesla and Log9 by leading the team's marketing and sponsor outreach.",
     ],
     photos: [
@@ -1648,11 +1655,11 @@ window.SITE = {
   skills: [
     {
       group: "Design & Simulation",
-      items: ["SolidWorks", "Onshape", "ANSYS Workbench", "ANSYS Fluent", "ANSYS Mechanical", "ANSYS ACP", "Abaqus", "Simulink", "XFLR5", "VSPAero"],
+      items: ["SolidWorks", "Onshape", "ANSYS Workbench", "ANSYS Fluent", "ANSYS Icepak", "ANSYS Mechanical", "ANSYS ACP", "Abaqus", "Simulink", "XFLR5", "VSPAero", "3DEXPERIENCE (PLM)"],
     },
     {
       group: "Fabrication",
-      items: ["Composite manufacturing", "3D printing", "GD&T", "Engineering drawings", "DFM/DFA", "Laser cutting"],
+      items: ["Composite manufacturing", "3D printing", "GD&T", "Engineering drawings", "DFM/DFA", "Laser cutting", "Epoxy adhesives", "Materials testing (UTM)"],
     },
     { group: "Programming", items: ["Python", "C++", "Fortran", "MATLAB", "NumPy"] },
   ],
