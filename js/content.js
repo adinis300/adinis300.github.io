@@ -1655,7 +1655,7 @@ window.SITE = {
   skills: [
     {
       group: "Design & Simulation",
-      items: ["SolidWorks", "Onshape", "ANSYS Workbench", "ANSYS Fluent", "ANSYS Icepak", "ANSYS Mechanical", "ANSYS ACP", "Abaqus", "Simulink", "XFLR5", "VSPAero", "3DEXPERIENCE (PLM)"],
+      items: ["SolidWorks", "Onshape", "ANSYS Workbench", "ANSYS Fluent", "ANSYS Icepak", "ANSYS Mechanical", "ANSYS ACP", "Abaqus", "Simulink", "XFLR5", "VSPAero"],
     },
     {
       group: "Fabrication",
