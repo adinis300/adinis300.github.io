@@ -655,7 +655,7 @@ window.SITE = {
     },
     {
       id: "cold-plate",
-      ogImage: "cold_plate_data_center/03_fluent_midplane_temperature", // figure used for this page's link-preview image
+      ogImage: "cold_plate_data_center/20_final_design_exploded", // figure used for this page's link-preview image
       coverAI: "Illustration of a copper microchannel cold plate on a chip",
       code: "PRJ-03",
       featured: 3,
@@ -664,48 +664,49 @@ window.SITE = {
       dates: "Sep 2026 to Dec 2026",
       location: "Ann Arbor, MI",
       tags: ["Thermal/CFD"],
-      role: "Thermal modeling, CFD validation and design sweeps",
+      role: "Thermal modeling, CFD validation, design sweeps and plant analysis",
       summary:
-        "Sized a copper microchannel cold plate for a 2 kW AI chip with MATLAB models, validated against ANSYS Fluent CFD.",
+        "Designed a split-flow copper microchannel cold plate for a 2 kW AI chip that lets the coolant leave at 67.5°C instead of 60.3°C at the same 90°C junction limit, hot enough for dry cooling and heat reuse.",
       inShort:
-        "I built MATLAB thermal models to size a 75-channel copper cold plate for a 2 kW chip, validated them with Fluent CFD, and found a design with 31% lower predicted thermal resistance that can run on warmer coolant (57°C inlet instead of 52°C).",
+        "I redesigned the cold plate on a 2 kW AI chip so the coolant can leave as hot as possible while the junction stays at or below 90°C. I built layered MATLAB thermal models, validated them with Fluent CFD, and swept channel width and flow layout. The final split-flow plate lets the coolant leave at 67.5°C instead of 60.3°C, at 8.3 kPa, and halves the plate's thermal resistance.",
       readouts: [
-        { value: "31%", label: "lower thermal resistance than the 0.0075 K/W baseline (predicted)" },
-        { value: "52 → 57°C", label: "allowable coolant inlet (95°C junction limit)" },
+        { value: "67.5°C", label: "coolant outlet at a 90°C junction (baseline 60.3°C)" },
+        { value: "0.0037 K/W", label: "cold plate thermal resistance, half the baseline's 0.0074 K/W" },
       ],
       detailReadouts: [
-        { value: "31%", label: "lower thermal resistance than the 0.0075 K/W baseline (predicted)" },
-        { value: "52 → 57°C", label: "allowable coolant inlet (95°C junction limit)" },
-        { value: "within 4%", label: "model vs Fluent, pressure drop and heat transfer coefficient" },
+        { value: "60.3 → 67.5°C", label: "coolant outlet at a 90°C junction: baseline vs final design" },
+        { value: "0.0037 K/W", label: "cold plate thermal resistance, half the baseline's 0.0074 K/W" },
+        { value: "8.3 kPa", label: "plate pressure drop (20 kPa limit, baseline 6.75 kPa)" },
       ],
-      tools: ["MATLAB", "ANSYS Fluent", "Thermal resistance networks", "Conjugate heat transfer CFD", "Parametric sweeps"],
+      tools: ["MATLAB", "ANSYS Fluent", "Thermal resistance networks", "Spreading resistance (Fourier series)", "Conjugate heat transfer CFD", "Parametric sweeps"],
       sections: [
         {
           h: "Project Context",
           body: [
-            "AI accelerators in data centers now dissipate kilowatts per chip, and liquid cold plates carry that heat into the coolant. This Advanced Heat Transfer course project (Sep to Dec 2026) designed one for a 2 kW chip.",
+            "AI accelerators now dissipate kilowatts per chip, and data centers carry that heat away with liquid cold plates. This Advanced Heat Transfer course project (Sep to Dec 2026) designed the cold plate for one 2 kW chip in a 10 MW facility. The spec fixed the chip, the coolant (PG25 at 0.0417 kg/s per plate, entering at 32°C) and the package (0.0075 K/W), so only the cold plate was open to design.",
+            { img: "cold_plate_data_center/10_baseline_exploded", cap: "Baseline cold plate on the 2 kW chip, exploded view (thicknesses not to scale)." },
           ],
         },
         {
           h: "Engineering Problem",
           body: [
-            "Design a single-phase copper cold plate that carries 2 kW from the chip to the coolant, keeps the junction at or below 95°C, and beats the 0.0075 K/W baseline thermal resistance without a large pumping penalty.",
-            { img: "cold_plate_data_center/01_cold_plate_control_volume", cap: "Control volume: heat flows from the die through the lid and base into 75 coolant channels." },
+            "Hotter coolant leaving the plate pays off at the plant. If it is well above the outdoor air temperature, a dry cooler can replace the evaporative cooling tower, and the heat can be reused. The goal was to maximize the coolant outlet temperature while keeping the junction at or below 90°C (5 K of margin below the 95°C limit) and the plate pressure drop at or below 20 kPa, using parts that are mass-produced today.",
+            { img: "cold_plate_data_center/11_temperature_budget", cap: "Coolant to junction: the spec baseline, and the re-sized baseline pushed to a 90°C junction." },
           ],
         },
         {
           h: "Approach & Methodology",
           body: [
             [
-              "Built a MATLAB thermal-resistance model to size the channels, matching the 0.0075 K/W baseline at 1.1 kPa pressure drop with 75 copper microchannels.",
-              "Built a 2-D marching channel model that solves the flow channel by channel along its length.",
-              "Validated both models with mesh-independent ANSYS Fluent conjugate heat transfer CFD of one channel cell.",
-              "Swept channel width and coolant conditions to find better designs.",
+              "Models in layers, all in MATLAB: a 1-D resistance network, a single-channel model (Shah and London Nusselt numbers with a Hausen entry term, fin efficiency and friction factor) for heat transfer coefficient and pressure drop, and an exact Fourier-series spreading solution for heat from the real 28 mm die.",
+              "Re-sized the baseline: with heat from the real 28 mm die, the spec plate reached 77.7°C and missed its 75°C target, so I sized a 125-channel, 0.30 mm baseline that meets it (74.7°C at 6.75 kPa).",
+              "Validated the models against published cold plate test data (Martinez et al. 2024) and against laminar Fluent CFD of one channel cell for the baseline and final channels.",
+              "Swept channel width with straight flow, then compared straight flow with split flow from a center inlet slot.",
             ],
             {
               imgs: [
-                { img: "cold_plate_data_center/02_channel_cross_section", cap: "Channel cross-section: channel and fin widths and channel depth." },
-                { img: "cold_plate_data_center/03_fluent_midplane_temperature", cap: "Fluent mid-plane temperature along one channel, flow left to right." },
+                { img: "cold_plate_data_center/12_channel_cross_sections", cap: "Channel cross-sections at true scale, baseline and final. The dotted cell was simulated in Fluent." },
+                { img: "cold_plate_data_center/13_straight_vs_split_flow", cap: "Straight flow over 75 mm (top) vs split flow from a 2 mm center slot (bottom)." },
               ],
             },
           ],
@@ -714,28 +715,42 @@ window.SITE = {
           h: "Engineering Judgement & Tradeoffs",
           body: [
             [
-              "Narrower channels lower thermal resistance and allow warmer inlet coolant, but they raise pressure drop: the 0.3 mm design runs at 2.7x the baseline plate pressure drop at design flow.",
-              "Warmer coolant: a higher allowable inlet temperature lets the plate run on warm water instead of chilled water, which cuts chiller and evaporative water use, as long as the junction stays under 95°C.",
+              "Channel width: narrowing the channels from 0.30 to 0.125 mm raised the outlet 4.6 K, because the heat transfer coefficient rose 2.4x, but straight-flow pressure drop climbed to 33 kPa. Below 0.125 mm the gain flattens: 0.10 mm adds only 0.5 K for 72% more pressure drop.",
+              "Flow path: laminar pressure drop scales with path length and speed, so split flow (two 37.5 mm paths at half the speed) cut the pressure drop from 33 to 8.3 kPa at the same outlet temperature.",
+              "Practical over best: a liquid metal TIM and a copper-diamond base would add 2.6 K, but neither is mass-producible today, so the final design uses a PTM7950 phase-change pad and a 1.5 mm copper base.",
             ],
-            { img: "cold_plate_data_center/05_channel_width_sweep", cap: "Channel width sweep: narrower channels lower thermal resistance but raise pressure drop." },
+            {
+              imgs: [
+                { img: "cold_plate_data_center/14_channel_width_sweep", cap: "Channel width sweep with straight flow: outlet temperature vs plate pressure drop." },
+                { img: "cold_plate_data_center/15_pareto_front", cap: "Split flow reaches the same outlet at about a quarter of the pressure drop." },
+              ],
+            },
           ],
         },
         {
           h: "Key Results",
           body: [
             [
-              "Sized a 75-channel copper microchannel cold plate that matches the 0.0075 K/W baseline at 1.1 kPa.",
-              "Models matched Fluent within 4% on pressure drop and heat transfer coefficient.",
-              "Narrowing the channels from 0.5 to 0.3 mm cut predicted thermal resistance 31% below the baseline.",
-              "Raised the allowable coolant inlet temperature from 52°C to 57°C at the 95°C junction limit (at design flow), enabling warm-water cooling that cuts chiller and evaporative water use, at 2.7x the baseline plate pressure drop.",
+              "Final design: 333 channels of 0.125 mm with 0.10 mm fins, split flow from a 2 mm slot, a 1.5 mm copper base and a PTM7950 TIM2.",
+              "Raised the coolant outlet at a 90°C junction from 60.3°C to 67.5°C (45°C at the spec operating point), at 8.3 kPa against the baseline's 6.75 kPa.",
+              "Halved the cold plate's thermal resistance, from 0.0074 to 0.0037 K/W; the junction-to-coolant total fell from 14.86 to 11.23 mK/W.",
+              "The MATLAB models matched Fluent CFD within 0.4 K, and the pressure drop within 3.4%.",
+              "At the plant, the hotter water lets a dry cooler replace the cooling tower: water use falls from 1.98 L/kWh to about zero at the same ~3.5% cooling energy, and the heat leaves at 65.5°C, hot enough to reuse.",
             ],
-            { img: "cold_plate_data_center/04_model_vs_fluent_validation", cap: "Heated-face temperature along the channel: MATLAB model against Fluent." },
+            {
+              imgs: [
+                { img: "cold_plate_data_center/18_gain_by_change", cap: "What each change added to the outlet temperature at a 90°C junction." },
+                { img: "cold_plate_data_center/17_temperature_maps", cap: "Coolant and plate-bottom temperatures: baseline (top) vs final split-flow design (bottom)." },
+              ],
+            },
+            { img: "cold_plate_data_center/20_final_design_exploded", cap: "Final design, exploded view: 333 channels fed from a center slot." },
           ],
         },
         {
           h: "Outcomes & Takeaways",
           body: [
-            "The design supports warm-water cooling, one of the main levers for cutting data center chiller and water use. Validating fast MATLAB models against CFD first made it possible to sweep many designs quickly and with confidence.",
+            "The package, not the plate, now sets the limit: a perfect coolant on this plate would reach only 69.9°C, and the practical design gets about 75% of that gain. Building the models in layers and checking each one against test data and CFD made it possible to sweep many designs quickly and trust the answer.",
+            { img: "cold_plate_data_center/21_plant_diagram", cap: "Plant view: the hotter coolant lets a dry cooler replace the cooling tower." },
           ],
         },
       ],
