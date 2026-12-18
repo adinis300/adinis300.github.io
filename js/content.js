@@ -665,15 +665,15 @@ window.SITE = {
       tags: ["Thermal/CFD"],
       role: "Thermal modeling, CFD validation, design sweeps and plant analysis",
       summary:
-        "Designed a split-flow copper microchannel cold plate for a 2 kW AI chip that lets the coolant leave at 67.5°C instead of 60.3°C at the same 90°C junction limit, hot enough for dry cooling and heat reuse.",
+        "Designed a split-flow copper microchannel cold plate for a 2 kW AI chip that raises the coolant return temperature from the spec's 45°C to 67.5°C with the junction held at 90°C, hot enough for dry cooling and heat reuse.",
       inShort:
-        "I redesigned the cold plate on a 2 kW AI chip so the coolant can leave as hot as possible while the junction stays at or below 90°C. I built layered MATLAB thermal models, validated them with Fluent CFD, and swept channel width and flow layout. The final split-flow plate lets the coolant leave at 67.5°C instead of 60.3°C, at 8.4 kPa, and halves the plate's thermal resistance.",
+        "I redesigned the cold plate on a 2 kW AI chip so the coolant can leave as hot as possible while the junction stays at or below 90°C. I built layered MATLAB thermal models, validated them with Fluent CFD, and swept channel width and flow layout. The final split-flow plate raises the coolant return temperature from the spec's 45°C to 67.5°C, at 8.4 kPa, and halves the plate's thermal resistance.",
       readouts: [
-        { value: "67.5°C", label: "coolant outlet at a 90°C junction (baseline 60.3°C)" },
+        { value: "67.5°C", label: "coolant return at a 90°C junction (spec baseline 45°C)" },
         { value: "0.0037 K/W", label: "cold plate thermal resistance, half the baseline's 0.0074 K/W" },
       ],
       detailReadouts: [
-        { value: "60.3 → 67.5°C", label: "coolant outlet at a 90°C junction: baseline vs final design" },
+        { value: "45 → 67.5°C", label: "coolant return: spec baseline vs final design (90°C junction)" },
         { value: "0.0037 K/W", label: "cold plate thermal resistance, half the baseline's 0.0074 K/W" },
         { value: "8.4 kPa", label: "plate pressure drop (20 kPa limit, baseline 6.75 kPa)" },
       ],
@@ -731,7 +731,7 @@ window.SITE = {
           body: [
             [
               "Final design: 333 channels of 0.125 mm with 0.10 mm fins, split flow from a 2 mm slot, a 1.5 mm copper base and a PTM7950 TIM2.",
-              "Raised the coolant outlet at a 90°C junction from 60.3°C to 67.5°C (45°C at the spec operating point), at 8.4 kPa against the baseline's 6.75 kPa.",
+              "Raised the coolant return temperature from the spec's 45°C to 67.5°C with the junction held at 90°C (a re-sized baseline plate reaches 60.3°C at the same junction), at 8.4 kPa against the baseline's 6.75 kPa.",
               "Halved the cold plate's thermal resistance, from 0.0074 to 0.0037 K/W; the junction-to-coolant total fell from 14.86 to 11.23 mK/W.",
               "The MATLAB models matched all three Fluent cases within 0.5 K on temperature and 2% on pressure drop.",
               "At the plant, the hotter water lets a dry cooler replace the cooling tower: water use falls from 1.98 L/kWh to about zero at the same ~3.5% cooling energy, and the heat leaves at 65.5°C, hot enough to reuse.",
