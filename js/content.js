@@ -656,7 +656,6 @@ window.SITE = {
     {
       id: "cold-plate",
       ogImage: "cold_plate_data_center/20_final_design_exploded", // figure used for this page's link-preview image
-      coverAI: "Illustration of a copper microchannel cold plate on a chip",
       code: "PRJ-03",
       featured: 3,
       title: "AI Data Center Chip Cooling Cold Plate Design",
@@ -668,7 +667,7 @@ window.SITE = {
       summary:
         "Designed a split-flow copper microchannel cold plate for a 2 kW AI chip that lets the coolant leave at 67.5°C instead of 60.3°C at the same 90°C junction limit, hot enough for dry cooling and heat reuse.",
       inShort:
-        "I redesigned the cold plate on a 2 kW AI chip so the coolant can leave as hot as possible while the junction stays at or below 90°C. I built layered MATLAB thermal models, validated them with Fluent CFD, and swept channel width and flow layout. The final split-flow plate lets the coolant leave at 67.5°C instead of 60.3°C, at 8.3 kPa, and halves the plate's thermal resistance.",
+        "I redesigned the cold plate on a 2 kW AI chip so the coolant can leave as hot as possible while the junction stays at or below 90°C. I built layered MATLAB thermal models, validated them with Fluent CFD, and swept channel width and flow layout. The final split-flow plate lets the coolant leave at 67.5°C instead of 60.3°C, at 8.4 kPa, and halves the plate's thermal resistance.",
       readouts: [
         { value: "67.5°C", label: "coolant outlet at a 90°C junction (baseline 60.3°C)" },
         { value: "0.0037 K/W", label: "cold plate thermal resistance, half the baseline's 0.0074 K/W" },
@@ -676,7 +675,7 @@ window.SITE = {
       detailReadouts: [
         { value: "60.3 → 67.5°C", label: "coolant outlet at a 90°C junction: baseline vs final design" },
         { value: "0.0037 K/W", label: "cold plate thermal resistance, half the baseline's 0.0074 K/W" },
-        { value: "8.3 kPa", label: "plate pressure drop (20 kPa limit, baseline 6.75 kPa)" },
+        { value: "8.4 kPa", label: "plate pressure drop (20 kPa limit, baseline 6.75 kPa)" },
       ],
       tools: ["MATLAB", "ANSYS Fluent", "Thermal resistance networks", "Spreading resistance (Fourier series)", "Conjugate heat transfer CFD", "Parametric sweeps"],
       sections: [
@@ -700,7 +699,7 @@ window.SITE = {
             [
               "Models in layers, all in MATLAB: a 1-D resistance network, a single-channel model (Shah and London Nusselt numbers with a Hausen entry term, fin efficiency and friction factor) for heat transfer coefficient and pressure drop, and an exact Fourier-series spreading solution for heat from the real 28 mm die.",
               "Re-sized the baseline: with heat from the real 28 mm die, the spec plate reached 77.7°C and missed its 75°C target, so I sized a 125-channel, 0.30 mm baseline that meets it (74.7°C at 6.75 kPa).",
-              "Validated the models against published cold plate test data (Martinez et al. 2024) and against laminar Fluent CFD of one channel cell for the baseline and final channels.",
+              "Validated the models against published cold plate test data (Martinez et al. 2024), a hand calculation of the baseline and final channels, and laminar Fluent CFD of one channel cell (up to 667,000 cells) for all three layouts.",
               "Swept channel width with straight flow, then compared straight flow with split flow from a center inlet slot.",
             ],
             {
@@ -716,7 +715,7 @@ window.SITE = {
           body: [
             [
               "Channel width: narrowing the channels from 0.30 to 0.125 mm raised the outlet 4.6 K, because the heat transfer coefficient rose 2.4x, but straight-flow pressure drop climbed to 33 kPa. Below 0.125 mm the gain flattens: 0.10 mm adds only 0.5 K for 72% more pressure drop.",
-              "Flow path: laminar pressure drop scales with path length and speed, so split flow (two 37.5 mm paths at half the speed) cut the pressure drop from 33 to 8.3 kPa at the same outlet temperature.",
+              "Flow path: laminar pressure drop scales with path length and speed, so split flow (two 37.5 mm paths at half the speed) cut the pressure drop from 33 to 8.4 kPa at the same outlet temperature. It is a proven layout, used in commercial cold plates, and needs only a slotted cover.",
               "Practical over best: a liquid metal TIM and a copper-diamond base would add 2.6 K, but neither is mass-producible today, so the final design uses a PTM7950 phase-change pad and a 1.5 mm copper base.",
             ],
             {
@@ -732,9 +731,9 @@ window.SITE = {
           body: [
             [
               "Final design: 333 channels of 0.125 mm with 0.10 mm fins, split flow from a 2 mm slot, a 1.5 mm copper base and a PTM7950 TIM2.",
-              "Raised the coolant outlet at a 90°C junction from 60.3°C to 67.5°C (45°C at the spec operating point), at 8.3 kPa against the baseline's 6.75 kPa.",
+              "Raised the coolant outlet at a 90°C junction from 60.3°C to 67.5°C (45°C at the spec operating point), at 8.4 kPa against the baseline's 6.75 kPa.",
               "Halved the cold plate's thermal resistance, from 0.0074 to 0.0037 K/W; the junction-to-coolant total fell from 14.86 to 11.23 mK/W.",
-              "The MATLAB models matched Fluent CFD within 0.4 K, and the pressure drop within 3.4%.",
+              "The MATLAB models matched all three Fluent cases within 0.5 K on temperature and 2% on pressure drop.",
               "At the plant, the hotter water lets a dry cooler replace the cooling tower: water use falls from 1.98 L/kWh to about zero at the same ~3.5% cooling energy, and the heat leaves at 65.5°C, hot enough to reuse.",
             ],
             {
@@ -749,7 +748,7 @@ window.SITE = {
         {
           h: "Outcomes & Takeaways",
           body: [
-            "The package, not the plate, now sets the limit: a perfect coolant on this plate would reach only 69.9°C, and the practical design gets about 75% of that gain. Building the models in layers and checking each one against test data and CFD made it possible to sweep many designs quickly and trust the answer.",
+            "The package, not the plate, now sets the limit: a perfect coolant on this plate would reach only 69.9°C, and the practical design gets about 75% of that gain. Building the models in layers and checking each one against test data and CFD made it possible to sweep many designs quickly and trust the answer. The next steps are a better lid and TIMs (worth up to 5.4 K) and a full-plate model and prototype to test how the flow shares across the 333 channels.",
             { img: "cold_plate_data_center/21_plant_diagram", cap: "Plant view: the hotter coolant lets a dry cooler replace the cooling tower." },
           ],
         },
