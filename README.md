@@ -27,6 +27,8 @@ Plain HTML, CSS and JavaScript.
 
 **Resume button:** save the PDF as `assets/Aditya_Phadnis_Resume.pdf`, then set `person.resume` in `content.js` to that path. The button appears automatically (nothing is requested while `person.resume` is empty).
 
+**Portfolio button:** works the same way with `assets/Aditya_Phadnis_Portfolio.pdf` and `person.portfolio`. It sits right after Resume.
+
 **Email:** change `person.email` in `content.js`. Every button, link and message reads it from there.
 
 **Recommendations:** add real quotes to `recommendations` in `content.js` as `{ quote, name, title, relationship, link }`. While the list is empty, the section and its menu link stay hidden.

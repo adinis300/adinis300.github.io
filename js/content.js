@@ -33,6 +33,7 @@ window.SITE = {
     linkedin: "https://www.linkedin.com/in/aditya-phadnis10",
     availability: "Open to full-time roles · May 2027",
     resume: "assets/Aditya_Phadnis_Resume.pdf",
+    portfolio: "assets/Aditya_Phadnis_Portfolio.pdf", // hero "Portfolio" button, shown right after Resume; "" hides it
     headshot: "profile/headshot",
   },
 
@@ -191,12 +192,12 @@ window.SITE = {
       logo: "01_logos/org_khageshvara",
       role: "Stability analysis and aircraft layout",
       summary:
-        "Stabilized a 5.5 m span, 70 kg V-tail UAV that started out statically unstable, using XFLR5 and VSPAero analysis.",
+        "Diagnosed static instability in the preliminary design of a 5.5 m span, 70 kg V-tail tilt-rotor eVTOL using XFLR5 and VSPAero, and proposed a CG shift to fix it.",
       inShort:
-        "Aerodynamics internship: I found that a 5.5 m span V-tail UAV was statically unstable, moved its center of gravity from 0.69 m to 0.35 m by relocating the motors and battery, and confirmed its dynamic stability.",
-      readouts: [{ value: "0.69 → 0.35 m", label: "center of gravity moved forward, unstable to stable" }],
+        "Aerodynamics internship: I found that the preliminary design of a 5.5 m span V-tail UAV was statically unstable, proposed moving its center of gravity from 0.69 m to 0.35 m by relocating the motors and battery, and confirmed the revised layout's dynamic stability.",
+      readouts: [{ value: "0.69 → 0.35 m", label: "proposed center of gravity shift, unstable to stable" }],
       detailReadouts: [
-        { value: "0.69 → 0.35 m", label: "center of gravity moved forward, unstable to stable" },
+        { value: "0.69 → 0.35 m", label: "proposed center of gravity shift, unstable to stable" },
         { value: "~1 s", label: "short-period and phugoid modes damp out" },
         { value: "0.5 s", label: "roll and Dutch roll modes damp out" },
       ],
@@ -205,7 +206,7 @@ window.SITE = {
         {
           h: "Context & Scope",
           body: [
-            "Khageshvara Aviation Technology is developing a 5.5 m span, ~70 kg UAV with an aspect ratio of 7 and a 43° V-tail. I worked remotely on its aerodynamics and stability.",
+            "Khageshvara Aviation Technology is developing a 5.5 m span, ~70 kg tilt-rotor eVTOL UAV with an aspect ratio of 7 and a 43° V-tail. I worked remotely on its aerodynamics and stability during preliminary design.",
           ],
         },
         {
@@ -213,8 +214,8 @@ window.SITE = {
           body: [
             [
               "Modeled the aircraft in XFLR5 and VSPAero and checked static stability. The first center of gravity (CG) sat at 0.692 m, behind the 0.466 m neutral point, so the aircraft was statically unstable.",
-              "Moved the CG forward to 0.352 m by relocating the 4 inboard and 2 outboard motors and the 25 kg battery, tracked with an Excel CG tool.",
-              "Ran dynamic stability analysis on the revised layout.",
+              "Proposed moving the CG forward to 0.352 m by relocating the 4 inboard and 2 outboard motors and the 25 kg battery, tracked with an Excel CG tool.",
+              "Ran dynamic stability analysis on the proposed layout.",
               "Switched the V-tail from a NACA 2412 to a symmetric NACA 0012/0009 airfoil to cut pitching moment.",
               "Set up rotating-mesh ANSYS Fluent CFD to study how propeller downwash shifts the wing's local angle of attack.",
             ],
@@ -230,17 +231,17 @@ window.SITE = {
           h: "Key Results",
           body: [
             [
-              "Statically stable aircraft, with the CG moved from 0.69 m to 0.35 m and trim near 47.7 m/s.",
+              "Proposed a statically stable layout, with the CG at 0.35 m instead of 0.69 m and trim near 47.7 m/s.",
               "Short-period and phugoid modes damp within ~1 s; roll and Dutch roll modes within 0.5 s.",
               "Recommended wing dihedral to fix the marginal spiral mode.",
             ],
-            { img: "khageshvara_uav/04_pitching_moment_vs_alpha", cap: "Pitching moment falls with angle of attack after the CG move, the sign of static stability." },
+            { img: "khageshvara_uav/04_pitching_moment_vs_alpha", cap: "Pitching moment falls with angle of attack with the proposed CG, the sign of static stability." },
           ],
         },
         {
           h: "Engineering Considerations",
           body: [
-            "Moving mass was the fastest fix: relocating the motors and battery shifted the CG without redesigning the wing or tail. A symmetric tail airfoil gives up some lift but removes the built-in pitching moment that was working against trim.",
+            "Moving mass was the fastest fix to propose: relocating the motors and battery shifts the CG without redesigning the wing or tail. A symmetric tail airfoil gives up some lift but removes the built-in pitching moment that was working against trim.",
             { img: "khageshvara_uav/09_propeller_streamlines", cap: "Rotating-mesh propeller CFD setup: streamlines through the propeller disk." },
           ],
         },
@@ -1485,7 +1486,6 @@ window.SITE = {
     {
       id: "bulletproof-vest",
       ogImage: "bulletproof_vest/09_temperature_contour", // figure used for this page's link-preview image
-      coverAI: "Illustration of a layered armor panel stack-up",
       code: "PRJ-13",
       title: "Design and Analysis of a Bulletproof Vest",
       org: "Engineering Analysis and Design Course Project, IIT Roorkee",
@@ -1593,7 +1593,7 @@ window.SITE = {
       location: "Ann Arbor, MI",
       readouts: [{ value: "4.0/4.0", label: "GPA" }],
       badges: ["Tau Beta Pi Engineering Honor Society"],
-      coursework: ["Advanced Heat Transfer", "Finite Element Methods", "Automotive Body Structures Design", "Multidisciplinary Design Optimization", "Fundamentals of Vehicle Dynamics", "Designing Quality (Six Sigma, Black Belt Trained)"],
+      coursework: ["Advanced Heat Transfer", "Finite Element Methods", "Structural Dynamics and Qualification", "Automotive Body Structures Design", "Multidisciplinary Design Optimization", "Fundamentals of Vehicle Dynamics", "Designing Quality (Six Sigma, Black Belt Trained)"],
     },
     {
       school: "Indian Institute of Technology Roorkee",

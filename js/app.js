@@ -34,6 +34,7 @@ if (window.top !== window.self) {
     in: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4v11H3v-11Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.6 4.77 5.98v5.48h-4v-4.86c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.26-1.87 2.57v4.94h-4v-11Z"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></svg>',
     doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6.5C9.5 4.8 6.5 4.5 3 5.5v13c3.5-1 6.5-.7 9 1 2.5-1.7 5.5-2 9-1v-13c-3.5-1-6.5-.7-9 1Z"/><path d="M12 6.5v13"/></svg>',
   };
 
   /* Neutral abstract graphic for confidential work (no hint of the design) */
@@ -91,10 +92,16 @@ if (window.top !== window.self) {
     const i = p.tagline.indexOf(". ");
     $("#hero-tag").innerHTML = i > 0 ? `${esc(p.tagline.slice(0, i + 1))}<span class="sub">${esc(p.tagline.slice(i + 2))}</span>` : esc(p.tagline);
     $("#hero-photo").src = src(p.headshot);
+    // Two groups (documents, contact) so a narrow row wraps between them, never leaving one button on its own
     $("#hero-actions").innerHTML = `
-      ${p.resume ? `<a class="btn primary resume-btn" href="${esc(p.resume)}" target="_blank" rel="noopener" hidden>${ICON.doc}Resume</a>` : ""}
-      <span class="email-pair"><a class="btn primary email-btn" href="mailto:${esc(p.email)}">${ICON.mail}Email</a><button class="btn copy-btn icon" type="button" data-copy aria-label="Copy email address" title="Copy email address">${ICON.copy}<span class="cl"></span></button></span>
-      <a class="btn" href="${esc(p.linkedin)}" target="_blank" rel="noopener">${ICON.in}LinkedIn</a>`;
+      <span class="act-group docs-group" hidden>
+        ${p.resume ? `<a class="btn primary resume-btn" href="${esc(p.resume)}" target="_blank" rel="noopener" hidden>${ICON.doc}Resume</a>` : ""}
+        ${p.portfolio ? `<a class="btn portfolio-btn" href="${esc(p.portfolio)}" target="_blank" rel="noopener" hidden>${ICON.book}Portfolio</a>` : ""}
+      </span>
+      <span class="act-group">
+        <span class="email-pair"><a class="btn primary email-btn" href="mailto:${esc(p.email)}">${ICON.mail}Email</a><button class="btn copy-btn icon" type="button" data-copy aria-label="Copy email address" title="Copy email address">${ICON.copy}<span class="cl"></span></button></span>
+        <a class="btn" href="${esc(p.linkedin)}" target="_blank" rel="noopener">${ICON.in}LinkedIn</a>
+      </span>`;
     if (p.availability) {
       $("#hero-open").innerHTML = `<i class="dot" aria-hidden="true"></i>${esc(p.availability)}`;
       $("#hero-open").hidden = false;
@@ -105,9 +112,13 @@ if (window.top !== window.self) {
     if (p.resume) fetch(p.resume, { method: "HEAD" })
       .then((r) => {
         if (!r.ok) return;
-        $$(".resume-btn").forEach((b) => (b.hidden = false));
+        $$(".resume-btn, .docs-group").forEach((b) => (b.hidden = false));
         $$(".hero .email-btn").forEach((b) => b.classList.remove("primary"));
       })
+      .catch(() => {});
+    // Same for the Portfolio button and person.portfolio.
+    if (p.portfolio) fetch(p.portfolio, { method: "HEAD" })
+      .then((r) => { if (r.ok) $$(".portfolio-btn, .docs-group").forEach((b) => (b.hidden = false)); })
       .catch(() => {});
   }
 
@@ -488,7 +499,7 @@ if (window.top !== window.self) {
       const a = ev.target.closest("a[href]");
       if (!a) return;
       const h = a.getAttribute("href");
-      const name = h.startsWith("mailto:") ? "email" : /linkedin\.com/i.test(h) ? "linkedin" : /github\.com/i.test(h) ? "github" : /resume/i.test(h) ? "resume" : "";
+      const name = h.startsWith("mailto:") ? "email" : /linkedin\.com/i.test(h) ? "linkedin" : /github\.com/i.test(h) ? "github" : /resume/i.test(h) ? "resume" : /portfolio\.pdf/i.test(h) ? "portfolio" : "";
       if (name) track("click/" + name, a.textContent.trim() || name);
     });
   }

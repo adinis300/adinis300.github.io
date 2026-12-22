@@ -111,6 +111,7 @@ body.locked { overflow: hidden; }
 .hero-tag { font-size: clamp(19px, 2.2vw, 24px); color: var(--text); margin: 0 0 26px; font-weight: 600; line-height: 1.4; }
 .hero-tag .sub { display: block; font-weight: 400; color: var(--text-2); font-size: .8em; margin-top: 8px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+.hero-actions .act-group { display: inline-flex; flex-wrap: wrap; gap: 10px; }
 .crop { position: relative; padding: 14px; }
 .crop img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border: 1px solid var(--line); }
 .cm { position: absolute; width: 22px; height: 22px; border: 0 solid var(--accent); }
@@ -484,6 +485,10 @@ body.locked { overflow: hidden; }
   .fig-row { flex-direction: column; max-width: none; align-items: center; }
   .fig-row .fig { flex: none; width: min(100%, var(--nw), calc(300px * var(--a))); }
   .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .hero-actions .act-group { flex: 1 1 auto; }
+}
+@media (max-width: 360px) {
+  .hero-actions .btn { padding-left: 12px; padding-right: 12px; gap: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
